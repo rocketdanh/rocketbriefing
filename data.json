@@ -1,0 +1,2171 @@
+{
+ "updatedAt": "2026-12-10T18:20+09:00",
+ "items": [
+  {
+   "cat": "kr",
+   "date": "2026-11-27",
+   "source": "아이뉴스24",
+   "title": "3차 ESS 중앙계약시장 우선협상대상 1,194MW 선정…전남·전북·충남·제주 14곳",
+   "url": "https://inews24.com/view/2031040",
+   "summary": "공고 물량(1,180MW)을 넘는 1,194MW가 선정됐고, 사업자는 2027년 8월까지 발전사업 허가, 2029년 2월까지 설비 구축을 마쳐야 한다. 4차 시장은 2027년 상반기 개설 예정.",
+   "related": [
+    {
+     "title": "삼성SDI 3차 ESS 물량 63% 확보…SK온 37%",
+     "source": "아이뉴스24",
+     "url": "https://inews24.com/view/2031185"
+    },
+    {
+     "title": "역대 최대 ESS 수주전…누적 삼성SDI 60%·SK온 31%·LG엔솔 9%",
+     "source": "MTN",
+     "url": "https://news.mtn.co.kr/article/2026112716535619772"
+    },
+    {
+     "title": "정부, 역대 최대 규모 ESS 사업자 선정…1194MW 물량 확보",
+     "source": "서울경제TV",
+     "url": "https://www.sentv.co.kr/article/view/sentv202611270035"
+    }
+   ],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "28d36021a923f8f8"
+  },
+  {
+   "cat": "kr",
+   "date": "2026-12-02",
+   "source": "서플(종합)",
+   "title": "올겨울 최대전력 최대 96.0GW 전망…공급능력 111.6GW 확보",
+   "url": "https://supple.kr/news/cmx5pia132pjuqv7iiu19icbj",
+   "summary": "1월 셋째 주 피크를 90.6~96.0GW로 전망. 폭설로 태양광 발전이 줄고 한파가 겹치면 상한에 이를 수 있으며, 추가 예비자원 9.4GW도 마련했다.",
+   "related": [
+    {
+     "title": "Winter power demand forecast to peak at 96.0 GW",
+     "source": "Korea Herald",
+     "url": "https://biz.heraldcorp.com/article/10956797"
+    }
+   ],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "e50233e9abef5651"
+  },
+  {
+   "cat": "kr",
+   "date": "2026-11-27",
+   "source": "전자신문",
+   "title": "내년부터 재생에너지 20년 고정가격 계약…태양광 연 4회·풍력 연 2회 입찰",
+   "url": "https://m.etnews.com/20261127000171",
+   "summary": "2027년 1월 RPS가 경쟁입찰 기반 계약시장으로 바뀐다. 5년치 원별 입찰물량 전망을 제시하고, REC 현물시장은 2029년 말까지 한시 운영한다.",
+   "related": [
+    {
+     "title": "15년 만에 막 내리는 RPS…태양광·풍력 연 최대 4회·2회 입찰",
+     "source": "데일리안",
+     "url": "https://m.dailian.co.kr/news/view/1720559/"
+    },
+    {
+     "title": "재생에너지 보급제도가 15년 만에 새롭게 바뀝니다",
+     "source": "정책브리핑",
+     "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148970412"
+    }
+   ],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "dc34ea19f6261299"
+  },
+  {
+   "cat": "kr",
+   "date": "2026-12-10",
+   "source": "솔라투데이",
+   "title": "RPS 마지막 태양광 입찰…공고물량 상한 없이 장기계약 기회 확대",
+   "url": "https://www.solartodaymag.com/news/articleView.html?idxno=21305",
+   "summary": "2026년 2차 태양광 고정가격계약 경쟁입찰은 물량 상한을 두지 않고, 적격 응찰 규모 기준 경쟁률 1.1대 1을 적용한다.",
+   "related": [
+    {
+     "title": "2026년 2차 태양광 고정가격계약 경쟁입찰 공고 분석",
+     "source": "해줌",
+     "url": "https://blog.haezoom.com/notice_62"
+    }
+   ],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "89442bde2631fe5a"
+  },
+  {
+   "cat": "corp",
+   "tag": "krco",
+   "date": "2026-11-27",
+   "source": "이코노미스트",
+   "title": "삼성SDI, ESS 중앙계약 1~3차 물량 60% 수주…LG엔솔 3차 불참",
+   "url": "https://economist.co.kr/article/view/ecn202611270056",
+   "summary": "3차 물량은 저장용량 기준 약 7.08GWh로 1·2차 합계보다 크다. LG에너지솔루션은 기존 물량 이행에 집중하겠다며 불참했다.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "76fe2cefd8da3c77"
+  },
+  {
+   "cat": "corp",
+   "tag": "hanwha",
+   "date": "2026-12-03",
+   "source": "노컷뉴스",
+   "title": "한화큐셀 한국공장, 진천 에너지 취약계층에 '사랑의 연탄' 전달",
+   "url": "https://www.nocutnews.co.kr/news/6616904",
+   "summary": "진천 한국공장 임직원이 지역 에너지 취약계층 가구에 연탄을 배달했다.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "0030d9224b183abb"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-09",
+   "source": "이투데이",
+   "title": "태양광 설치 꺾여도 ESS는 역대 최대…올해 535GWh, 내년 638GWh 전망",
+   "url": "https://news.nate.com/view/20261209n26482",
+   "summary": "수출입은행 해외경제연구소는 올해 세계 태양광 설치가 560GW로 14.5% 줄지만, ESS 신규 설치는 사상 최대를 기록할 것으로 봤다.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "92183e2397ecf8eb"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-08",
+   "source": "Energy-Storage.News",
+   "title": "브라질, 첫 배터리 저장 용량경매에서 93개 사업 약 3GW 낙찰",
+   "orig": "Brazil's government awards 3GW of battery storage power in first-ever auctions",
+   "url": "https://energy-storage.news/brazils-government-awards-3gw-of-battery-storage-power-in-first-ever-auctions",
+   "summary": "12월 2·3일 열린 예비용량 경매 결과 2,997MW가 계약됐다. 호주 CIS 9차 입찰에서도 태양광+저장 7개 사업(6.5GWh)이 선정됐다.",
+   "related": [
+    {
+     "title": "WEG, 브라질 용량경매 낙찰사업에 배터리 3.4GWh 공급…이타자이 4GWh 공장 2027년 가동",
+     "source": "ESS News",
+     "url": "https://www.ess-news.com/2026/12/09/weg-to-supply-3-4-gwh-of-battery-systems-for-brazilian-projects/"
+    },
+    {
+     "title": "브라질 2027년 송전 경매에 100MW/200MWh 배터리 사업 포함",
+     "source": "ESS News",
+     "url": "https://www.ess-news.com/2026/12/09/brazils-2027-transmission-auction-includes-100-mw-200-mwh-battery-project/"
+    }
+   ],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "725fecb6001123f7"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-08",
+   "source": "ESS News",
+   "title": "알제리 Sonelgaz, 기존 태양광 3곳에 300MW BESS 입찰",
+   "orig": "Algeria's Sonelgaz tenders for 300 MW of battery storage at solar plants",
+   "url": "https://www.ess-news.com/2026/12/08/algerias-sonelgaz-tenders-for-300-mw-of-battery-storage-at-solar-plants/",
+   "summary": "엘우에드 등 3개 태양광 발전소에 BESS를 붙이는 국제 입찰로, 마감은 12월 30일이다.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "ad745977b76b6d31"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-07",
+   "source": "Energy-Storage.News",
+   "title": "미국 Ameren Missouri, BESS 675MW·태양광 550MW 신규 사업 신청",
+   "orig": "Utility Ameren Missouri files request for 675MW of BESS and 550MW of solar",
+   "url": "https://www.energy-storage.news/the-wave-is-about-to-breach-us-bess-deployments-top-500mwh-in-more-than-12-states-in-2026/",
+   "summary": "미주리 공공요금위원회에 BESS 4건과 태양광 2건 개발 승인을 요청했다. 올해 미국은 12개 넘는 주에서 500MWh 이상 ESS가 설치될 전망이다.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "d2fd5ac7ddc78ddd"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-09",
+   "source": "TaiyangNews",
+   "title": "中 CHN에너지 6GW 모듈 입찰 사전심사, BYD 나트륨이온 ESS UL 9540A 대형화재시험 통과",
+   "orig": "China Solar PV News Snippets - December 9, 2026",
+   "url": "https://taiyangnews.info/markets/china-solar-pv-news-snippets-december-9-2026",
+   "summary": "BYD는 나트륨이온 저장장치가 시험에서 화재 확산 없이 끝났다고 밝혔다. 중국 국영 발전사의 대형 모듈 조달은 계속되고 있다.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "83faab5a5570da9f"
+  },
+  {
+   "cat": "policy",
+   "org": "기후부",
+   "date": "2026-11-23",
+   "source": "기후에너지환경부",
+   "title": "2027년부터 달라지는 재생에너지 보급 제도·정책 설명회 (11.27)",
+   "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289941",
+   "summary": "계약시장 신설, RPS 일몰, RE100 지원 방향과 2026년 2차 태양광 경쟁입찰, REC 현물설비 계약 전환시장 추진방향을 설명.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "36c14fddefb99065"
+  },
+  {
+   "cat": "policy",
+   "org": "전력거래소",
+   "date": "2026-11-26",
+   "source": "전력거래소·기후부",
+   "title": "제3차 ESS 중앙계약시장 우선협상대상자 선정 (최종 물량 12.4 확정)",
+   "url": "https://www.sentv.co.kr/article/view/sentv202611270035",
+   "summary": "전국 14곳 1,194MW. 2027년 8월까지 발전사업 허가, 2029년 2월까지 구축.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "52e8fe02a7073783"
+  },
+  {
+   "cat": "policy",
+   "org": "한국에너지공단",
+   "date": "2026-12-09",
+   "source": "기후에너지환경부·한국에너지공단",
+   "title": "2026년 제2차 태양광 고정가격계약 경쟁입찰 (RPS 마지막)",
+   "url": "https://energydaily.co.kr/news/articleView.html?idxno=205972",
+   "deadline": "2027-01-15 18:00",
+   "summary": "신규 설비 상한가 146.915원/kWh, 공고물량 상한 없음. 접수 12.9 09:00부터.",
+   "related": [
+    {
+     "title": "RPS 마지막 태양광 입찰… 공고물량 상한 없이 장기계약 기회 확대",
+     "source": "솔라투데이",
+     "url": "https://www.solartodaymag.com/news/articleView.html?idxno=21305"
+    }
+   ],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "c805dc6edde5688c"
+  },
+  {
+   "cat": "policy",
+   "org": "전력거래소",
+   "date": "2026-11-27",
+   "source": "기후에너지환경부",
+   "title": "제4차 ESS 중앙계약시장 경쟁입찰",
+   "url": "https://inews24.com/view/2031040",
+   "deadline": null,
+   "est": "2027 상반기 개설 예정",
+   "summary": "기후부가 2027년 상반기 개설 계획을 밝힘. 공고 후 마감일 갱신.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "28d36021a923f8f8"
+  },
+  {
+   "cat": "event",
+   "org": "코엑스",
+   "date": "2026-12-01",
+   "source": "한국스마트그리드협회·코엑스",
+   "title": "코리아 스마트그리드 엑스포 2027",
+   "url": "https://www.coex.co.kr/exhibitions/%EC%BD%94%EB%A6%AC%EC%95%84-%EC%8A%A4%EB%A7%88%ED%8A%B8-%EA%B7%B8%EB%A6%AC%EB%93%9C-%EC%97%91%EC%8A%A4%ED%8F%AC/",
+   "eventDate": "2027-02-02",
+   "endDate": "2027-02-04",
+   "place": "코엑스 A·B홀",
+   "summary": "에너지 스토리지·분산에너지·EV 충전 전시. 기후에너지환경부 주최.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "d44c94fb021cbfd1",
+   "kind": "expo"
+  },
+  {
+   "cat": "event",
+   "org": "한국배터리산업협회",
+   "date": "2026-12-01",
+   "source": "한국배터리산업협회·코엑스",
+   "title": "인터배터리 2027",
+   "url": "https://battery-tech.net/battery-event/interbattery-2027/",
+   "eventDate": "2027-03-10",
+   "endDate": "2027-03-12",
+   "place": "코엑스",
+   "summary": "무료 사전등록 2026.12.1~2027.1.31. 배터리 3사가 ESS 전략을 발표한다.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "cb390dc51dbaacd7",
+   "kind": "expo"
+  },
+  {
+   "cat": "event",
+   "org": "엑스코",
+   "date": "2026-12-01",
+   "source": "엑스코",
+   "title": "제24회 국제그린에너지엑스포",
+   "url": "https://www.globalexhibition.org/en/sub/exhibition_view.php?idx=22916",
+   "eventDate": "2027-04-21",
+   "endDate": "2027-04-23",
+   "place": "대구 엑스코",
+   "summary": "재생에너지 전시회. 태양광 모듈·인버터·ESS 기업이 참가한다.",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "c10de9b851f2b36e",
+   "kind": "expo"
+  },
+  {
+   "cat": "conf",
+   "org": "대한전기학회",
+   "date": "2026-12-01",
+   "source": "대한전기학회",
+   "title": "2027 하계학술대회",
+   "url": "https://www.etnews.com/20260712000068",
+   "eventDate": "2027년 7월 (예정)",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "2026년은 7월 평창 용평리조트 개최. 2027년 논문 제출일 공지 후 갱신.",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T13:30+09:00",
+   "id": "5f8f210aef8b5f85",
+   "place": "",
+   "intl": false
+  },
+  {
+   "cat": "corp",
+   "tag": "hanwha",
+   "date": "2026-12-03",
+   "source": "뉴스핌",
+   "title": "한화시스템, 1,500억원 규모 해남 400MW 태양광 구축사업 수주",
+   "url": "https://www.newspim.com/news/view/20261203000313",
+   "summary": "남동발전 주도 공공형 재생에너지 사업으로 2028년 말 준공 목표. 연 530GWh를 국내 기업 RE100용으로 공급한다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "8c28ef9b57e1cb48"
+  },
+  {
+   "cat": "corp",
+   "tag": "hanwha",
+   "date": "2026-11-11",
+   "source": "이투데이",
+   "title": "한화큐셀, 美 카터스빌 공장 2027년 생산 물량 대부분 판매 계약",
+   "url": "https://www.etoday.co.kr/news/view/2646566",
+   "summary": "잉곳~모듈 미국 일관생산 체계를 갖췄고 PVEL 평가 전 항목 최고 등급을 받았다. 2028년 이후 물량 계약을 추진 중.",
+   "related": [
+    {
+     "title": "한화솔루션 \"美 카터스빌 2027년 모듈 물량 완판\"…올해 영업익 전망은 하향",
+     "source": "이코노믹리뷰",
+     "url": "https://www.econovill.com/news/articleView.html?idxno=755342"
+    },
+    {
+     "title": "한화솔루션, 3분기 영업익 905억…미국 시장 실적 호조",
+     "source": "디일렉",
+     "url": "https://www.thelec.kr/news/articleView.html?idxno=64552"
+    }
+   ],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "31233a3f03584a64"
+  },
+  {
+   "cat": "corp",
+   "tag": "krco",
+   "date": "2026-12-03",
+   "source": "뉴스핌",
+   "title": "지투파워, 한전 논공변전소 56MW 계통안정화 ESS 227억원 공급계약",
+   "url": "https://www.newspim.com/news/view/20261203000865",
+   "summary": "회사 ESS 부문 최대 규모로 2027년 말까지 납품·시운전. 한수원 컨소시엄으로 20MW 태양광 사업도 추진한다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "45885a2a6c8a45c3"
+  },
+  {
+   "cat": "corp",
+   "tag": "krco",
+   "date": "2026-11-30",
+   "source": "이투데이",
+   "title": "서부발전, 3차 ESS 중앙계약시장 288MW 수주…육지 물량 26%",
+   "url": "https://www.etoday.co.kr/news/view/2654800",
+   "summary": "전남 신안·전북 무주·충남 논산 3곳에 각 96MW×6시간(576MWh) ESS를 2029년 2월까지 구축한다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "865beacd886176d4"
+  },
+  {
+   "cat": "corp",
+   "tag": "krco",
+   "date": "2026-11-05",
+   "source": "세계타임즈(SAT경제)",
+   "title": "효성중공업·LS일렉트릭·HD현대일렉트릭 3분기 수주잔고 합계 38조원 돌파",
+   "url": "https://sateconomy.co.kr/news/view/1065577086302724",
+   "summary": "효성중공업 중공업부문 18.9조원, LS일렉트릭 7.0조원, HD현대일렉트릭 88.4억달러(약 12.2조원). 3사 모두 분기 영업이익 2천억원대.",
+   "related": [
+    {
+     "title": "전력기기 3사 3분기 합산 매출 4.25조·영업익 7,537억",
+     "source": "비즈워치",
+     "url": "https://news.bizwatch.co.kr/article/industry/2026/11/04/0040"
+    }
+   ],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "5de6572ce516821f"
+  },
+  {
+   "cat": "corp",
+   "tag": "glco",
+   "date": "2026-12-09",
+   "source": "Yahoo Finance(Simply Wall St)",
+   "title": "테슬라, 메가팩 2027년 물량 사실상 매진…텍사스 메가팩토리 증설",
+   "orig": "Tesla Megapack orders nearly sold out for 2027",
+   "url": "https://finance.yahoo.com/energy/articles/tesla-tsla-signaling-megapack-demand-150930911.html",
+   "summary": "AI 데이터센터용 그리드 배터리 주문이 늘어 2027년 공급분이 거의 소진됐다.",
+   "related": [
+    {
+     "title": "BESS 시장 보고서: 테슬라 3Q 13.7GWh 설치, 플루언스 수주잔고 64억달러",
+     "source": "GlobeNewswire",
+     "url": "https://www.globenewswire.com/news-release/2026/12/01/3413254/0/en/battery-energy-storage-system-market-to-reach-usd-102-69-billion-by-2035-as-renewable-integration-data-center-power-demand-and-new-megafactories-accelerate-grid-storage.html"
+    }
+   ],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "35ece05d4d44a959"
+  },
+  {
+   "cat": "corp",
+   "tag": "glco",
+   "date": "2026-11-15",
+   "source": "GreentechLead",
+   "title": "우드맥킨지 2026 BESS 통합사 순위: 선그로우·테슬라·CATL·BYD 순, LG엔솔 8위",
+   "orig": "Top 15 Battery Energy Storage System Integrators",
+   "url": "https://greentechlead.com/renewable-energy/top-15-battery-energy-storage-system-integrators-sungrow-tesla-catl-byd-and-fluence-lead-global-bess-competition-56535",
+   "summary": "엔비전·트리나스토리지 공동 5위, 플루언스·LG에너지솔루션·캐나디안솔라·바르질라가 10위권.",
+   "related": [
+    {
+     "title": "Tesla and Fluence rank in top ten global battery integrators",
+     "source": "pv magazine USA",
+     "url": "https://pv-magazine-usa.com/2026/07/14/tesla-and-fluence-rank-in-top-ten-global-battery-integrators-as-china-dominates/"
+    }
+   ],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "3ae0a82657b300e4"
+  },
+  {
+   "cat": "corp",
+   "tag": "glco",
+   "date": "2026-10-29",
+   "source": "Quartr",
+   "title": "퍼스트솔라 3Q: 수주잔고 44.0GW(약 135억달러), 연간 가이던스 하향",
+   "orig": "First Solar (FSLR) Q3 2026 earnings summary",
+   "url": "https://quartr.com/events/first-solar-inc-fslr-q3-2026_3PLkBxLz",
+   "summary": "매출 12.3억달러(-23%)·총이익률 58%. 섹션232 관세 불확실성으로 2026년 판매량 전망을 16~17GW로 낮췄다.",
+   "related": [
+    {
+     "title": "First Solar sales down 23% year-on-year, cuts full-year revenue guidance",
+     "source": "PV Tech",
+     "url": "https://www.pv-tech.org/first-solar-sales-down-23-year-on-year-cuts-full-year-revenue-guidance/"
+    }
+   ],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "6eb2d8c52b018d22"
+  },
+  {
+   "cat": "corp",
+   "tag": "glco",
+   "date": "2026-10-28",
+   "source": "Mercom India",
+   "title": "넥스트파워(옛 넥스트래커) 분기 매출 11.1억달러, 수주잔고 60억달러 돌파",
+   "orig": "Strong Tracker Demand Lifts Nextpower's Q2 Revenue by 23%",
+   "url": "https://mercomindia.com/strong-tracker-demand-lifts-nextpowers-q2-revenue-by-23",
+   "summary": "트래커 외 ESS·인버터·eBOS 비중이 22%로 커졌고, AI 데이터센터용 BTM 저장 사업 매출도 반영됐다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "e8bc5e060b10ca00"
+  },
+  {
+   "cat": "corp",
+   "tag": "glco",
+   "date": "2026-11-03",
+   "source": "PV Tech",
+   "title": "LONGi, 3분기 모듈 출하 세계 1위…누적 48.61GW",
+   "orig": "LONGi tops global module shipments in Q3 2026",
+   "url": "https://www.pv-tech.org/industry-updates/longi-tops-global-module-shipments-in-q3-2026/",
+   "summary": "3분기에만 18.68GW를 출하했다. 같은 분기 징코 15GW, JA솔라 13.97GW.",
+   "related": [
+    {
+     "title": "Jinko module shipments drop 25% YoY in Q3 2026",
+     "source": "PV Tech",
+     "url": "https://www.pv-tech.org/jinko-module-shipments-drop-25-yoy-in-q3-2026/"
+    },
+    {
+     "title": "JA's Q3 Module Shipments Rise 35% To 13.97 GW",
+     "source": "TaiyangNews",
+     "url": "https://taiyangnews.info/business/ja-q3-2026-financial-results"
+    }
+   ],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "f806ef434cc6d728"
+  },
+  {
+   "cat": "event",
+   "kind": "forum",
+   "org": "E-world energy & water",
+   "date": "2026-12-10",
+   "source": "E-world energy & water",
+   "title": "E-world 2027 'Flexibility & Storage' 포럼",
+   "url": "https://e-world-essen.com/en/program/",
+   "eventDate": "2027-02-16",
+   "endDate": null,
+   "place": "독일 에센",
+   "summary": "유럽 저장시장·유연성·계통요금 논의 세션(전시 첫날).",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "73f888a7aebe0bc7"
+  },
+  {
+   "cat": "event",
+   "kind": "expo",
+   "org": "ASEE",
+   "date": "2026-12-10",
+   "source": "ASEE",
+   "title": "ASEAN Solar PV & Energy Storage Expo 2027",
+   "url": "https://www.eco-business.com/events/asean-solar-pv-energy-storage-expo-2027/",
+   "eventDate": "2027-03-17",
+   "endDate": "2027-03-19",
+   "place": "태국",
+   "summary": "동남아 태양광·BESS 시장 전문 전시.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "3535023a3e6e9f2f"
+  },
+  {
+   "cat": "conf",
+   "org": "Tohoku Univ.",
+   "date": "2026-12-10",
+   "source": "Tohoku Univ.",
+   "title": "ICP Conference 2027 on SolarEV City",
+   "url": "https://web.tohoku.ac.jp/tkobashi/web/?p=1312",
+   "eventDate": "2027-03-18",
+   "endDate": "2027-03-20",
+   "place": "일본 센다이",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "태양광+EV(V2G) 도시 탈탄소 국제학회. 등록 공지 전.",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "ef52002ac9364829",
+   "intl": true
+  },
+  {
+   "cat": "event",
+   "kind": "expo",
+   "org": "SNEC",
+   "date": "2026-12-10",
+   "source": "SNEC",
+   "title": "SNEC PV & ES 2027 (상하이)",
+   "url": "https://news.metal.com/newscontent/104067954-snec-20th-international-solar-pv-and-smart-energy-energy-storage-and-battery-shanghai-conference-and-exhibition",
+   "eventDate": "2027-06-02",
+   "endDate": "2027-06-04",
+   "place": "상하이 NECC",
+   "summary": "태양광·ESS 전시. 중국 업체 신제품과 가격 동향을 볼 수 있다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "25cfb90b6610b213"
+  },
+  {
+   "cat": "event",
+   "kind": "expo",
+   "org": "The smarter E",
+   "date": "2026-12-10",
+   "source": "The smarter E",
+   "title": "Intersolar·ees Europe 2027 (The smarter E)",
+   "url": "https://www.intersolar.de/en/about",
+   "eventDate": "2027-06-08",
+   "endDate": "2027-06-10",
+   "place": "독일 뮌헨",
+   "summary": "유럽 태양광·저장 전시. 컨퍼런스는 6/7~8 ICM.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "15234ae130df4001"
+  },
+  {
+   "cat": "event",
+   "kind": "expo",
+   "org": "코엑스",
+   "date": "2026-12-10",
+   "source": "코엑스",
+   "title": "제48회 국제환경산업기술&그린에너지전",
+   "url": "https://www.coex.co.kr/exhibitions/%EC%A0%9C48%ED%9A%8C-%EA%B5%AD%EC%A0%9C%ED%99%98%EA%B2%BD%EC%82%B0%EC%97%85%EA%B8%B0%EC%88%A0%EA%B7%B8%EB%A6%B0%EC%97%90%EB%84%88%EC%A7%80%EC%A0%84/",
+   "eventDate": "2027-06-09",
+   "endDate": "2027-06-11",
+   "place": "코엑스 A홀",
+   "summary": "환경·탈탄소 B2B 전시.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "fb951dcd60b03b7e"
+  },
+  {
+   "cat": "conf",
+   "org": "한국태양에너지학회",
+   "date": "2026-12-10",
+   "source": "한국태양에너지학회",
+   "title": "창립 50주년 기념 학술대회",
+   "url": "https://www.kharn.kr/mobile/article.html?no=29900",
+   "eventDate": "2027-10-20",
+   "endDate": "2027-10-22",
+   "place": "서울",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "한·중·일 해외 과학자 특별세션. 논문 제출일 공지 후 갱신.",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "a00c3019792603f4",
+   "intl": false
+  },
+  {
+   "cat": "conf",
+   "org": "PVSEC",
+   "date": "2026-12-10",
+   "source": "PVSEC",
+   "title": "PVSEC-38",
+   "url": "https://www.showsbee.com/fairs/74181-SNEC-PV-POWER-EXPO-2027.html",
+   "eventDate": "2027-11-08",
+   "endDate": "2027-11-12",
+   "place": "중국 허페이",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "아시아 대표 태양광 학술대회.",
+   "summary": "아시아 지역 태양광 학술대회.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "5faf83df15c6b2c2",
+   "intl": true
+  },
+  {
+   "cat": "event",
+   "kind": "expo",
+   "org": "SEIA·SEPA",
+   "date": "2026-12-10",
+   "source": "SEIA·SEPA",
+   "title": "RE+ 2027",
+   "url": "https://www.re-plus.com/?p=1695",
+   "eventDate": "2027-11-15",
+   "endDate": "2027-11-18",
+   "place": "미국 라스베이거스",
+   "summary": "북미 태양광·저장 전시.",
+   "related": [],
+   "addedAt": "2026-12-10T14:10+09:00",
+   "id": "f47cac480d910fe0"
+  },
+  {
+   "cat": "conf",
+   "org": "한국환경법학회",
+   "title": "법원 환경법분야연구회 공동 정기학술대회",
+   "url": "https://www.lawtimes.co.kr/news/articleViewAmp.html?idxno=229057",
+   "eventDate": "2026-12-18",
+   "endDate": null,
+   "place": "서울법원종합청사",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "주제: 환경소송에서 과학적 판단과 법적 판단(기후변화영향평가와 사법심사 등).",
+   "intl": false,
+   "field": "환경·법",
+   "date": "2026-12-10",
+   "source": "한국환경법학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "23c40bfbfa5fee60"
+  },
+  {
+   "cat": "conf",
+   "org": "AGU",
+   "title": "AGU26 Annual Meeting",
+   "url": "https://www.agu.org/Fall-Meeting",
+   "eventDate": "2026-12-07",
+   "endDate": "2026-12-11",
+   "place": "미국 샌프란시스코",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "세계 최대 지구·기후과학 학회. AGU27은 2027.12.13~17 워싱턴DC.",
+   "intl": true,
+   "field": "기후·지구과학",
+   "date": "2026-12-10",
+   "source": "AGU",
+   "summary": "지구·기후과학 학회. AGU27은 2027.12.13~17 워싱턴DC.",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "0423dc2fd9099656"
+  },
+  {
+   "cat": "conf",
+   "org": "한국환경경제학회·한국자원경제학회",
+   "title": "2027 경제학 공동학술대회",
+   "url": "https://www.lawtimes.co.kr/news/articleView.html?idxno=229119",
+   "eventDate": "2027-02-03",
+   "endDate": "2027-02-04",
+   "place": "고려대학교",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "60여 개 경제학회 공동 개최. 발표 신청 마감은 학회별로 다름(법경제학회는 12/11).",
+   "intl": false,
+   "field": "경제·정책",
+   "date": "2026-12-10",
+   "source": "한국환경경제학회·한국자원경제학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "fe86b5cee301dabb"
+  },
+  {
+   "cat": "conf",
+   "org": "IAEE",
+   "title": "4th IAEE MENA Conference",
+   "url": "https://iaee.org/events",
+   "eventDate": "2027-03-24",
+   "endDate": "2027-03-25",
+   "place": "사우디 리야드",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "에너지안보·경제 회복력 주제(일정 재조정 회차).",
+   "intl": true,
+   "field": "에너지경제",
+   "date": "2026-12-10",
+   "source": "IAEE",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "be0da0caf4ac8521"
+  },
+  {
+   "cat": "conf",
+   "org": "LMU München",
+   "title": "iCARE 2027 국제 기후회복력 학회",
+   "url": "https://www.geo.lmu.de/geographie/en/research/human-environment-relations/climate-resilience-conference-2027-icare/",
+   "eventDate": "2027-03-31",
+   "endDate": "2027-04-02",
+   "place": "독일 뮌헨",
+   "firstDeadline": "2026-12-15",
+   "confirmed": true,
+   "note": "초록 마감 12/15, 채택 통보 1/31. 대면 전용.",
+   "intl": true,
+   "field": "기후",
+   "date": "2026-12-10",
+   "source": "LMU München",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "185336e4adfb90c1"
+  },
+  {
+   "cat": "conf",
+   "org": "EGU",
+   "title": "EGU General Assembly 2027",
+   "url": "https://world-wide.org/conference/egu-general-assembly-2027",
+   "eventDate": "2027-04-04",
+   "endDate": "2027-04-09",
+   "place": "오스트리아 빈·온라인",
+   "firstDeadline": "2027-01-12",
+   "confirmed": true,
+   "note": "유럽 최대 지구과학·기후 학회. 초록 마감 1/12.",
+   "intl": true,
+   "field": "기후·지구과학",
+   "date": "2026-12-10",
+   "source": "EGU",
+   "summary": "유럽 지구과학·기후 학회. 초록 마감 1/12.",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "a45f1b0007251d0d"
+  },
+  {
+   "cat": "conf",
+   "org": "MDPI Energies",
+   "title": "IOCEN 2027 (온라인 에너지 학회)",
+   "url": "https://sciforum.net/event/IOCEN2027/home",
+   "eventDate": "2027-05-11",
+   "endDate": "2027-05-14",
+   "place": "온라인",
+   "firstDeadline": "2027-01-11",
+   "confirmed": true,
+   "note": "초록 마감 1/11, 채택 통보 2/15.",
+   "intl": true,
+   "field": "에너지",
+   "date": "2026-12-10",
+   "source": "MDPI Energies",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "59cf217e22b078b2"
+  },
+  {
+   "cat": "conf",
+   "org": "전력전자학회·IEEE PELS",
+   "title": "ICPE 2027-ECCE Asia",
+   "url": "https://www.ieee-pels.org/?p=14",
+   "eventDate": "2027-05-23",
+   "endDate": "2027-05-26",
+   "place": "서울 코엑스 마곡",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "전력전자 국제학회(인버터·ESS·계통연계). 논문 마감 공지 후 갱신.",
+   "intl": false,
+   "field": "전력",
+   "date": "2026-12-10",
+   "source": "전력전자학회·IEEE PELS",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "05f6dcfe9d056118"
+  },
+  {
+   "cat": "conf",
+   "org": "AERE",
+   "title": "AERE Summer Conference 2027",
+   "url": "https://aere.org/summer",
+   "eventDate": "2027-06-09",
+   "endDate": "2027-06-11",
+   "place": "미국 포틀랜드",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "환경·자원경제학 대표 학회. 초록 12/1부터 1월 중순까지 접수.",
+   "intl": true,
+   "field": "환경경제",
+   "date": "2026-12-10",
+   "source": "AERE",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "b2b22b8fbefc2660"
+  },
+  {
+   "cat": "conf",
+   "org": "IAEE",
+   "title": "20th IAEE European Conference",
+   "url": "https://iaee.org/events",
+   "eventDate": "2027-06-23",
+   "endDate": "2027-06-26",
+   "place": "스페인 마드리드",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "유럽 에너지 탈탄소 주제. IAEE 사이트 내 일정 표기가 6/21~24로도 나와 있어 확인 필요.",
+   "intl": true,
+   "field": "에너지경제",
+   "date": "2026-12-10",
+   "source": "IAEE",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "151959f9622f778d"
+  },
+  {
+   "cat": "conf",
+   "org": "EAERE",
+   "title": "31st EAERE Annual Conference",
+   "url": "https://www.eaere.org/?p=16756",
+   "eventDate": "2027-06-28",
+   "endDate": "2027-07-01",
+   "place": "스페인 마드리드",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "유럽 환경·자원경제학회 연차대회.",
+   "intl": true,
+   "field": "환경경제",
+   "date": "2026-12-10",
+   "source": "EAERE",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "78aa746c43184adb"
+  },
+  {
+   "cat": "conf",
+   "org": "IAEE",
+   "title": "48th IAEE International Conference",
+   "url": "https://iaee.org/events/48th-iaee-international-conference",
+   "eventDate": "2027-08-15",
+   "endDate": "2027-08-18",
+   "place": "중국 난징",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "세계 최대 에너지경제 학회. 초록 마감 공지 후 갱신(2026년 회차는 2월 마감).",
+   "intl": true,
+   "field": "에너지경제",
+   "date": "2026-12-10",
+   "source": "IAEE",
+   "summary": "IAEE 연차 국제학회. 초록 마감은 공지 후 갱신(2026년 회차는 2월 마감).",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "5278bab79d119e43"
+  },
+  {
+   "cat": "conf",
+   "org": "WMO",
+   "title": "WWRP Conference 2027",
+   "url": "https://wmo.int/ar/node/38721",
+   "eventDate": "2027-08-23",
+   "endDate": "2027-08-25",
+   "place": "중국 난징·온라인",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "극한기상·조기경보 등 기상·기후 리스크 학술회의.",
+   "intl": true,
+   "field": "기후",
+   "date": "2026-12-10",
+   "source": "WMO",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "977887241f4c6585"
+  },
+  {
+   "cat": "conf",
+   "org": "AGU",
+   "title": "AGU27 Annual Meeting",
+   "url": "https://agu.org/Plan-for-a-Meeting/AGUMeetings",
+   "eventDate": "2027-12-13",
+   "endDate": "2027-12-17",
+   "place": "미국 워싱턴DC",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "초록 마감은 통상 8월.",
+   "intl": true,
+   "field": "기후·지구과학",
+   "date": "2026-12-10",
+   "source": "AGU",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "fa9f2cc3c14d6121"
+  },
+  {
+   "cat": "conf",
+   "org": "한국신·재생에너지학회",
+   "title": "2027 춘계학술대회",
+   "url": "https://www.kharn.kr/news/article.html?no=30865",
+   "eventDate": "2027년 5월 말 (예정)",
+   "endDate": null,
+   "place": "",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "2026년은 5/27~29 개최. 공지 후 갱신.",
+   "intl": false,
+   "field": "에너지",
+   "date": "2026-12-10",
+   "source": "한국신·재생에너지학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "dbf6089bd2ee5871"
+  },
+  {
+   "cat": "conf",
+   "org": "한국수소및신에너지학회",
+   "title": "2027 춘계학술대회",
+   "url": "https://kr.linkedin.com/in/jongsoohwang",
+   "eventDate": "2027년 5월 (예정)",
+   "endDate": null,
+   "place": "",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "2026년은 5월 경주 HICO 개최. 공지 후 갱신.",
+   "intl": false,
+   "field": "에너지",
+   "date": "2026-12-10",
+   "source": "한국수소및신에너지학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "1f91df6d95168fbe"
+  },
+  {
+   "cat": "conf",
+   "org": "한국원자력학회",
+   "title": "2027 춘계학술발표회",
+   "url": "https://www.kns.org/boards/download/33773",
+   "eventDate": "2027년 5월 (예정)",
+   "endDate": null,
+   "place": "",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "2026년은 5/6~8 제주 ICC 개최.",
+   "intl": false,
+   "field": "에너지",
+   "date": "2026-12-10",
+   "source": "한국원자력학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "6bc9d2ab6de17641"
+  },
+  {
+   "cat": "conf",
+   "org": "한국전과정평가학회",
+   "title": "2027 하계학술발표대회",
+   "url": "https://www.etnews.com/20260604000407",
+   "eventDate": "2027년 6월 (예정)",
+   "endDate": null,
+   "place": "",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "LCA·탄소규제·순환경제. 2026년은 6/11~12 aT센터.",
+   "intl": false,
+   "field": "환경",
+   "date": "2026-12-10",
+   "source": "한국전과정평가학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "4ed622f973c0bed8"
+  },
+  {
+   "cat": "conf",
+   "org": "한국기후변화학회",
+   "title": "2027 학술대회",
+   "url": "https://m-economynews.com/news/article.html?no=68148",
+   "eventDate": "2027년 6월 (예정)",
+   "endDate": null,
+   "place": "",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "2026년은 6/25~26 세종대 개최.",
+   "intl": false,
+   "field": "기후",
+   "date": "2026-12-10",
+   "source": "한국기후변화학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "92e8014471426d32"
+  },
+  {
+   "cat": "conf",
+   "org": "한국에너지학회",
+   "title": "2027 춘계·추계학술발표회",
+   "url": "https://www.yu.ac.kr/anchor/board/promotion.do",
+   "eventDate": "2027년 (예정)",
+   "endDate": null,
+   "place": "",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "2026 추계는 10/15 제주 개최. 공지 후 갱신.",
+   "intl": false,
+   "field": "에너지",
+   "date": "2026-12-10",
+   "source": "한국에너지학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "b9cf2e1a4e1fcc79"
+  },
+  {
+   "cat": "conf",
+   "org": "한국지열·수열에너지학회",
+   "title": "2027 추계학술발표대회",
+   "url": "https://www.kharn.kr/news/article.html?no=32321",
+   "eventDate": "2027년 10월 (예정)",
+   "endDate": null,
+   "place": "",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "2026년은 10/29~30 고려대 하나스퀘어.",
+   "intl": false,
+   "field": "에너지",
+   "date": "2026-12-10",
+   "source": "한국지열·수열에너지학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "d200e52dcb0fe5b4"
+  },
+  {
+   "cat": "conf",
+   "org": "한국환경과학회",
+   "title": "2027 정기학술대회",
+   "url": "https://environment.pusan.ac.kr/bbs/environment/10695/970584/download.do",
+   "eventDate": "2027년 11월 (예정)",
+   "endDate": null,
+   "place": "",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "기후·대기·탄소중립. 2025년은 11/13~15 제주.",
+   "intl": false,
+   "field": "환경·대기",
+   "date": "2026-12-10",
+   "source": "한국환경과학회",
+   "summary": "",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "ac152a8da47d5797"
+  },
+  {
+   "cat": "event",
+   "kind": "expo",
+   "org": "머니투데이·코엑스",
+   "title": "스마트에너지플러스 2027",
+   "url": "https://www.coex.co.kr/?p=62887",
+   "eventDate": "2027-09-22",
+   "endDate": "2027-09-24",
+   "place": "코엑스 D홀",
+   "summary": "에너지 전환·AI 시대 에너지 안보 전시·컨퍼런스.",
+   "date": "2026-12-10",
+   "source": "코엑스",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "9d9e37d8becba715"
+  },
+  {
+   "cat": "event",
+   "kind": "forum",
+   "org": "IEA",
+   "title": "IEA Energy Innovation Forum 2027",
+   "url": "https://www.iea.org/events/iea-energy-innovation-forum-2027",
+   "eventDate": "2027-04-06",
+   "endDate": null,
+   "place": "오스트리아 빈",
+   "summary": "초청제 포럼. 4/5·4/7 부대행사.",
+   "date": "2026-12-10",
+   "source": "IEA",
+   "related": [],
+   "addedAt": "2026-12-10T14:40+09:00",
+   "id": "18b4859060f1f37b"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-10",
+   "source": "뉴스트리",
+   "title": "독일 재생에너지 비중 58.6% 역대 최고…태양광 18.7GW 신규 설치",
+   "url": "https://www.newstree.kr/article/view/ntr202612100010",
+   "summary": "BDEW·ZSW 잠정치 기준 2026년 재생에너지 발전량은 307TWh로 6.2% 늘었다. 태양광 발전량은 12.6%, 해상풍력은 15.4% 증가했지만 2030년 80% 목표까지는 4년 새 20%p 이상 끌어올려야 한다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:55+09:00",
+   "id": "95566932b73d1193"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-07",
+   "source": "뉴스트리",
+   "title": "COP31 화석연료 감축 합의 불발, 재생에너지 신규 설치는 증가",
+   "url": "https://www.newstree.kr/article/view/ntr202612070003",
+   "summary": "중국의 1~10월 신규 태양광은 123.69GW로 51.1% 줄었지만, IEA는 중국 외 지역 재생에너지 신규 설치가 7% 늘 것으로 본다. 미국은 올해 신규 설비의 51%가 태양광이다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:55+09:00",
+   "id": "65c39aeb07e320c6"
+  },
+  {
+   "cat": "kr",
+   "date": "2026-11-26",
+   "source": "뉴스트리",
+   "title": "제주, 2035년 재생에너지 100% 도전…태양광·풍력 5.5GW, ESS 1.7GW 확충",
+   "url": "https://www.newstree.kr/article/view/ntr202611260027",
+   "summary": "태양광 3GW·풍력 2.5GW를 추가하고 ESS를 현재 68MW에서 2030년 0.6GW, 2035년 1.7GW로 늘린다. 12월부터 발전량에 맞춘 소비를 유도하는 '탐라는 전기예보'를 시행한다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:55+09:00",
+   "id": "c48c7086140d31a7"
+  },
+  {
+   "cat": "kr",
+   "date": "2026-12-10",
+   "source": "서울경제TV",
+   "title": "함평군 추진위, 군 전역 8GW 재생에너지 생산기지 구상…345kV 변전소 유치 요구",
+   "url": "https://www.sentv.co.kr/article/view/sentv202612100106",
+   "summary": "태양광·풍력·ESS·송전망·RE100 산단을 묶은 군 단위 모델. 인근 변전소 접속대기 470MW에 여유용량이 0MW여서 12차 전력망 계획에 변전소 신설 반영을 요구했다.",
+   "related": [],
+   "addedAt": "2026-12-10T14:55+09:00",
+   "id": "f5da081b5e93f305"
+  },
+  {
+   "cat": "kr",
+   "date": "2026-12-10",
+   "source": "에너지신문",
+   "title": "에너지공기업, 중소·중견기업에 기술 123건 무상 이전…태양광 발전량 추정기술 관심 최다",
+   "url": "https://energy-news.co.kr/news/articleView.html?idxno=230501",
+   "summary": "다수 태양광 설비와 부하 데이터를 모아 전체 발전량을 추정하는 기술 등 70개사에 이전됐다. 2018년 이후 누적 911건.",
+   "related": [],
+   "addedAt": "2026-12-10T14:55+09:00",
+   "id": "69da7b6fee8cbe24"
+  },
+  {
+   "cat": "kr",
+   "date": "2026-12-07",
+   "source": "정책브리핑(기후부)",
+   "title": "2027년 재생에너지 예산 1조6,994억원…올해보다 58% 증가",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148977431",
+   "summary": "재생에너지 금융지원 1조1,108억원(+71%), 무탄소에너지보증 949억원(+90%)으로 늘었다. 가정형 태양광 보급지원은 국회 심의에서 750억원→375억원으로 조정됐다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "b3a40821375c1ad5"
+  },
+  {
+   "cat": "corp",
+   "tag": "krco",
+   "date": "2026-12-02",
+   "source": "톱스타뉴스",
+   "title": "서진시스템, SK온과 1,303억원 규모 국내 ESS 공급계약…매출 12.2%",
+   "url": "https://www.topstarnews.net/news/articleView.html?idxno=16291398",
+   "summary": "계약기간은 2026년 12월 2일~2027년 10월 1일. 최근 매출액 대비 12.22% 규모다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "1c3b454b5c66ae95"
+  },
+  {
+   "cat": "corp",
+   "tag": "krco",
+   "date": "2026-12-10",
+   "source": "투데이에너지",
+   "title": "이온어스, 이동형 ESS 시장 개척으로 산업통상부 장관 표창",
+   "url": "https://www.todayenergy.kr/news/articleView.html?idxno=306793",
+   "summary": "2021년 규제샌드박스 실증특례를 받았고, 이후 이동식 배터리 안전인증 기준이 마련됐다. 일본·미국 실증과 대용량 제품 확대를 추진한다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "c615dc6626ec4b48"
+  },
+  {
+   "cat": "corp",
+   "tag": "krco",
+   "date": "2026-12-10",
+   "source": "투데이에너지",
+   "title": "채비, 1.2MW급 MCS 충전 실증 완료…내년 ESS 결합 실증",
+   "url": "https://www.todayenergy.kr/news/articleView.html?idxno=306779",
+   "summary": "한국전기연구원 안산분원에서 기능시험·안전점검을 마쳤다. 내년 대구에서 ESS 결합 실증으로 계약전력·피크 부하 저감을 검증할 계획.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "8b178bf73d57db61"
+  },
+  {
+   "cat": "corp",
+   "tag": "krco",
+   "date": "2026-12-06",
+   "source": "글로벌이코노믹",
+   "title": "변압기 납기 지연 속 2034년 82조 시장…국내 중전 3사 수주잔고 32조 돌파",
+   "url": "https://www.g-enews.com/article/World/2026/12/202612060519421111fbbec65dfb_1",
+   "summary": "미국 변압기 평균 대기 약 128주, 가격은 2019년 대비 77% 상승. 세계 전력 변압기 시장은 2034년 약 624억달러로 전망됐다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "8eac8ddf011fc739"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-08",
+   "source": "Canary Media",
+   "title": "올해 세계 태양광 설치 15% 감소에도 0.5TW 넘어…ESS는 45% 증가",
+   "orig": "Global solar growth slumped this year — but the boom isn't over",
+   "url": "https://www.canarymedia.com/articles/solar/global-solar-growth-slumped",
+   "summary": "BNEF 전망에 따르면 중국 설치가 약 37% 줄어 세계 태양광 설치는 감소하지만, 신규 전원 가운데 여전히 가장 많다. 정치형 ESS는 188GW(536GWh)로 출력 기준 45% 늘 것으로 봤다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "7511c6844afd575f"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-10",
+   "source": "ESS News",
+   "title": "호주 FRV, 140MW/1.2GWh 구눔블라 BESS로 NSW 장기에너지서비스계약 확보",
+   "orig": "FRV Australia secures 1.2 GWh battery storage deal",
+   "url": "https://www.ess-news.com/2026/12/10/frv-australia-secures-1-2-gwh-battery-storage-deal/",
+   "summary": "NSW 파크스 인근 기존 구눔블라 태양광 단지 옆에 짓는 8시간급 저장 사업이다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "364edecc10d022f1"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-09",
+   "source": "SMM",
+   "title": "인도 SECI, 태양광 6GW+ESS 24GWh 피크공급 입찰",
+   "orig": "India's SECI launches 6 GW solar tender with 24 GWh of peak supply",
+   "url": "https://news.metal.com/newscontent/USON7EVANTJDJAQM7JCPEQYYLTZAMYA4H2RV4QA-smm-pv-ess-flash-indias-seci-launches-6-gw-solar-tender-with-24-gwh-of-peak-supply",
+   "summary": "12월 7일 공고. MW당 4MWh를 하루 4시간 피크에 공급하는 조건의 25년 PPA다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "820f659d5a599126"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-09",
+   "source": "Utility Dive",
+   "title": "美 매사추세츠 공영전력 VPP, FranklinWH 가정용 배터리 추가",
+   "orig": "Massachusetts municipal VPP adds another battery option",
+   "url": "https://www.utilitydive.com/news/massachusetts-municipal-vpp-adds-another-battery-option/876824/",
+   "summary": "20개 지자체 전력사가 참여하는 MMWEC VPP로, 피크 이벤트 참여 시 월 30달러 요금 크레딧(10년 최대 3,600달러)을 준다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "5dac26d5c50e7227"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-09",
+   "source": "Philstar",
+   "title": "필리핀 비사야 전력난에 태양광·배터리 보급 가속 요구",
+   "orig": "Power woes spur calls for faster solar, battery rollout",
+   "url": "https://www.philstar.com/business/2026/12/09/2575473/power-woes-spur-calls-faster-solar-battery-rollout",
+   "summary": "에너지부는 배터리 200MW로 계통 경보를 절반가량 줄일 수 있다고 추산했다. 11월 24일 기준 적색경보 56회·황색경보 137회.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "5a2338be78ae843c"
+  },
+  {
+   "cat": "corp",
+   "tag": "glco",
+   "date": "2026-12-08",
+   "source": "Utility Dive",
+   "title": "TXU Energy·엔페이즈, 텍사스 배터리 VPP 요금제 'Battery Saver 60' 출시",
+   "orig": "TXU Energy taps Enphase for battery-based retail choice plan",
+   "url": "https://www.utilitydive.com/news/txu-energy-taps-enphase-for-battery-based-retail-choice-plan/876714/",
+   "summary": "가입자에게 5년간 월 35달러를 보장하고, 배터리를 계통 지원에 쓰되 20%는 비상용으로 남긴다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "4b76ee8ac3eac575"
+  },
+  {
+   "cat": "corp",
+   "tag": "glco",
+   "date": "2026-12-04",
+   "source": "Evertiq",
+   "title": "선그로우·Actuate, 스페인 380MW(1.5GWh) BESS 계약",
+   "orig": "Sungrow, Actuate announce 380 MW storage BESS transaction in Spain",
+   "url": "https://evertiq.com/news/2026-12-04-sungrow-actuate-announce-380-mw-storage-bess-transaction-in-spain",
+   "summary": "스페인 배터리 저장 사업 계약으로, 관련 보도는 용량을 약 1.5GWh로 전했다.",
+   "related": [],
+   "addedAt": "2026-12-10T18:20+09:00",
+   "id": "054394f216015969"
+  }
+ ],
+ "demand": {
+  "rows": [
+   {
+    "k": "올겨울 최대전력 전망",
+    "v": "90.6~96.0GW",
+    "n": "2027년 1월 3주 · 폭설로 태양광 감소+한파 시 상한",
+    "src": "기후부 12.2",
+    "url": "https://supple.kr/news/cmx5pia132pjuqv7iiu19icbj"
+   },
+   {
+    "k": "겨울 피크 공급능력",
+    "v": "111.6GW",
+    "n": "추가 예비자원 9.4GW 별도 · 상한 시 예비율 16.3%",
+    "src": "기후부 12.2",
+    "url": "https://supple.kr/news/cmx5pia132pjuqv7iiu19icbj"
+   },
+   {
+    "k": "2026 여름 최대 시장수요",
+    "v": "95.3GW",
+    "n": "8월 1주 · 휴가철 조업감소 없었다면 시장 100.1GW · 계통 106.8GW 추정",
+    "src": "기후부 9.1",
+    "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=286122"
+   },
+   {
+    "k": "폭염기 낮 태양광 분담",
+    "v": "약 25%",
+    "n": "2026년 여름 폭염 기간 낮 시간 총수요 대비",
+    "src": "기후부 9.1",
+    "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=286122"
+   },
+   {
+    "k": "역대 최대전력",
+    "v": "97.1GW",
+    "n": "2024.8.20 · 겨울 역대 최대 94.5GW(2022.12.23)",
+    "src": "기후부 6.25",
+    "url": "https://wikidocs.net/blog/@newssignal/26342"
+   },
+   {
+    "k": "재생에너지 출력제어율",
+    "v": "0.3%",
+    "n": "2026년 상반기 · 11차 전기본 관리 목표 3% 이내",
+    "src": "기후부",
+    "url": "http://www.the-biz.co.kr/news/articleView.html?idxno=727648"
+   }
+  ],
+  "btm": {
+   "a": "2022.1.19",
+   "b": "2026.1.22",
+   "total": [
+    93.7,
+    95.8
+   ],
+   "market": [
+    86.1,
+    82.1
+   ],
+   "reserve": [
+    19.7,
+    24.2
+   ],
+   "src": "기후부 12.2",
+   "url": "https://supple.kr/news/cmx5pia132pjuqv7iiu19icbj"
+  },
+  "ess": [
+   {
+    "k": "1차 (2025)",
+    "v": 563
+   },
+   {
+    "k": "2차 (2026.2)",
+    "v": 565
+   },
+   {
+    "k": "3차 (2026.11)",
+    "v": 1194
+   }
+  ],
+  "essGoal": {
+   "v": 2220,
+   "t": "11차 전기본 2029년 ESS 목표 2.22GW"
+  }
+ },
+ "roadmap": {
+  "docs": [
+   {
+    "id": "d11",
+    "short": "11차 전기본",
+    "date": "2025-02",
+    "body": "산업통상자원부",
+    "kind": "official",
+    "title": "제11차 전력수급기본계획 (2025.2 확정)",
+    "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/170769/view",
+    "points": [
+     "2029년까지 ESS 총 2.22GW 구축 목표",
+     "ESS 중앙계약시장을 전국 단위로 확대(2025 1차 540MW 공고)"
+    ]
+   },
+   {
+    "id": "dre",
+    "short": "재생e 기본계획",
+    "date": "2026-05-19",
+    "body": "기후에너지환경부",
+    "kind": "official",
+    "title": "2030년 100GW 보급 조기 달성 세부전략 · 제1차 재생에너지 기본계획('26~'35)",
+    "url": "https://mcee.go.kr/home/web/board/read.do?boardCategoryId=&boardId=1864660&boardMasterId=939&decorator=&maxIndexPages=10&maxPageItems=10&menuId=10598&orgCd=&pagerOffset=0&searchKey=&searchValue=",
+    "points": [
+     "재생에너지 2030년 100GW, 2035년 발전비중 30% 이상",
+     "2035년까지 계약단가 태양광 80원·육상풍력 120원·해상풍력 150원/kWh 이하",
+     "배전망 ESS 등으로 분산형 전력망 전환, RPS를 장기 고정가격 계약시장으로 개편"
+    ]
+   },
+   {
+    "id": "dess",
+    "short": "ESS 3차 공고",
+    "date": "2026-09-22",
+    "body": "기후에너지환경부",
+    "kind": "official",
+    "title": "2026년 ESS 중앙계약시장 개설, 1,180MW 입찰 공고",
+    "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=287332",
+    "points": [
+     "2029년 2월까지 육지 1,100MW·제주 80MW 구축",
+     "변전소별 계통 과부하 완화 효과 반영, 제주 25년 계약 신설"
+    ]
+   },
+   {
+    "id": "dgrid",
+    "short": "전력망 대책",
+    "date": "2026-09-29",
+    "body": "기후에너지환경부 (보도 기준)",
+    "kind": "news",
+    "title": "재생에너지 100GW 수용 전력망 혁신대책",
+    "url": "https://zdnet.co.kr/view/?no=20260929164203",
+    "points": [
+     "계통 포화 시간에만 출력을 줄이는 유연접속 2027년 1월 도입",
+     "망 증설 없이 배전망·변전소 ESS 2030년까지 5GW 확보",
+     "전체 ESS 총량은 12차 전기본에서 제시"
+    ]
+   },
+   {
+    "id": "drps",
+    "short": "보급제도 개편",
+    "date": "2026-11-23",
+    "body": "기후에너지환경부",
+    "kind": "official",
+    "title": "2027년부터 변화되는 재생에너지 보급 제도와 정책",
+    "url": "https://eiec.kdi.re.kr/policy/materialView.do?num=289941",
+    "points": [
+     "2027.1.1 RPS → 경쟁입찰 계약시장 전환, 한전과 장기 고정가격 계약",
+     "REC 현물시장 2029.12.31까지 유예 운영",
+     "2026년 2차 태양광 경쟁입찰이 RPS 마지막 입찰"
+    ]
+   },
+   {
+    "id": "d12",
+    "short": "12차 잠정안",
+    "date": "2026-08-26",
+    "body": "12차 전기본 총괄위원회 (정부안 아님)",
+    "kind": "draft",
+    "title": "제12차 전기본 재생에너지 보급 전망 잠정안 (6차 공개토론회)",
+    "url": "https://view.asiae.co.kr/article/2026082615391640267",
+    "points": [
+     "사업용 재생에너지 2030년 100GW → 2035년 163GW → 2040년 220GW",
+     "사업용 태양광 2030년 86.7GW → 2040년 155.3GW",
+     "원전 공론화 반영으로 정부안은 연말로 조정"
+    ]
+   }
+  ],
+  "milestones": [
+   {
+    "year": "2026",
+    "items": [
+     {
+      "t": "3차 ESS 중앙계약시장 1,194MW 우선협상 선정",
+      "doc": "dess"
+     },
+     {
+      "t": "RPS 마지막 태양광 경쟁입찰 (~2027.1.15)",
+      "doc": "drps"
+     },
+     {
+      "t": "12차 전기본 정부안 마련 예정(연말)",
+      "doc": "d12"
+     }
+    ]
+   },
+   {
+    "year": "2027",
+    "items": [
+     {
+      "t": "재생에너지 계약시장 시행 · RPS 일몰 시작 (1.1)",
+      "doc": "drps"
+     },
+     {
+      "t": "유연접속 제도 도입 (1월)",
+      "doc": "dgrid"
+     }
+    ]
+   },
+   {
+    "year": "2029",
+    "items": [
+     {
+      "t": "3차 ESS 1.18GW 구축 기한 (2월)",
+      "doc": "dess"
+     },
+     {
+      "t": "ESS 누적 2.22GW 구축 목표",
+      "doc": "d11"
+     },
+     {
+      "t": "REC 현물시장 운영 종료 (12.31)",
+      "doc": "drps"
+     }
+    ]
+   },
+   {
+    "year": "2030",
+    "items": [
+     {
+      "t": "재생에너지 100GW",
+      "doc": "dre"
+     },
+     {
+      "t": "배전망·변전소 ESS 5GW",
+      "doc": "dgrid"
+     }
+    ]
+   },
+   {
+    "year": "2035",
+    "items": [
+     {
+      "t": "재생에너지 발전비중 30% 이상",
+      "doc": "dre"
+     },
+     {
+      "t": "태양광 계약단가 80원/kWh 이하",
+      "doc": "dre"
+     },
+     {
+      "t": "재생에너지 163GW (잠정)",
+      "doc": "d12"
+     }
+    ]
+   },
+   {
+    "year": "2040",
+    "items": [
+     {
+      "t": "재생에너지 220GW · 태양광 155GW (잠정)",
+      "doc": "d12"
+     }
+    ]
+   }
+  ]
+ },
+ "market": {
+  "asOf": "2026-12-10T12:57+09:00",
+  "src": "Yahoo Finance 시세(국내는 장중, 미국·유럽은 12/9 종가)",
+  "srcUrl": "https://finance.yahoo.com/",
+  "fx": {
+   "KRW": 1318.91,
+   "CNY": 6.67,
+   "HKD": 7.83,
+   "INR": 92.56,
+   "EUR": 0.92,
+   "CHF": 0.85,
+   "JPY": 161.1,
+   "USD": 1
+  },
+  "groups": [
+   {
+    "k": "grid",
+    "t": "송·변전 기기",
+    "rows": [
+     {
+      "n": "효성중공업",
+      "c": "298040",
+      "cur": "KRW",
+      "p": 2161000,
+      "ch": 1.12,
+      "cap": 20123000000000.0,
+      "note": ""
+     },
+     {
+      "n": "HD현대일렉트릭",
+      "c": "267260",
+      "cur": "KRW",
+      "p": 524000,
+      "ch": 3.14,
+      "cap": 18860000000000.0,
+      "note": ""
+     },
+     {
+      "n": "LS ELECTRIC",
+      "c": "010120",
+      "cur": "KRW",
+      "p": 153900,
+      "ch": 0.59,
+      "cap": 22888000000000.0,
+      "note": ""
+     },
+     {
+      "n": "일진전기",
+      "c": "103590",
+      "cur": "KRW",
+      "p": 62100,
+      "ch": 0.81,
+      "cap": 2961000000000.0,
+      "note": ""
+     },
+     {
+      "n": "제룡전기",
+      "c": "033100",
+      "cur": "KRW",
+      "p": 39300,
+      "ch": -0.51,
+      "cap": 631000000000.0,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "k": "cable",
+    "t": "전선",
+    "rows": [
+     {
+      "n": "가온전선",
+      "c": "000500",
+      "cur": "KRW",
+      "p": 266000,
+      "ch": 3.3,
+      "cap": 7915000000000.0,
+      "note": ""
+     },
+     {
+      "n": "LS",
+      "c": "006260",
+      "cur": "KRW",
+      "p": 227500,
+      "ch": -2.15,
+      "cap": 6208000000000.0,
+      "note": ""
+     },
+     {
+      "n": "대한전선",
+      "c": "001440",
+      "cur": "KRW",
+      "p": 21300,
+      "ch": 0.95,
+      "cap": 4161000000000.0,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "k": "gen",
+    "t": "발전·전력",
+    "rows": [
+     {
+      "n": "두산에너빌리티",
+      "c": "034020",
+      "cur": "KRW",
+      "p": 50100,
+      "ch": 0.5,
+      "cap": 32021000000000.0,
+      "note": ""
+     },
+     {
+      "n": "한국전력",
+      "c": "015760",
+      "cur": "KRW",
+      "p": 27050,
+      "ch": 0.93,
+      "cap": null,
+      "note": ""
+     },
+     {
+      "n": "한전기술",
+      "c": "052690",
+      "cur": "KRW",
+      "p": 76200,
+      "ch": 0.0,
+      "cap": 2899000000000.0,
+      "note": ""
+     },
+     {
+      "n": "한전KPS",
+      "c": "051600",
+      "cur": "KRW",
+      "p": 36100,
+      "ch": 0.0,
+      "cap": 1624000000000.0,
+      "note": ""
+     },
+     {
+      "n": "SK이터닉스",
+      "c": "475150",
+      "cur": "KRW",
+      "p": 31950,
+      "ch": 0.47,
+      "cap": 1088000000000.0,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "k": "pv",
+    "t": "태양광·풍력",
+    "rows": [
+     {
+      "n": "한화솔루션",
+      "c": "009830",
+      "cur": "KRW",
+      "p": 23500,
+      "ch": 2.17,
+      "cap": 5287000000000.0,
+      "note": ""
+     },
+     {
+      "n": "OCI홀딩스",
+      "c": "010060",
+      "cur": "KRW",
+      "p": 185800,
+      "ch": 1.75,
+      "cap": 3455000000000.0,
+      "note": ""
+     },
+     {
+      "n": "씨에스윈드",
+      "c": "112610",
+      "cur": "KRW",
+      "p": 44050,
+      "ch": -2.65,
+      "cap": 1833000000000.0,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "k": "ess",
+    "t": "배터리·ESS",
+    "rows": [
+     {
+      "n": "LG에너지솔루션",
+      "c": "373220",
+      "cur": "KRW",
+      "p": 341000,
+      "ch": 2.56,
+      "cap": 79677000000000.0,
+      "note": ""
+     },
+     {
+      "n": "삼성SDI",
+      "c": "006400",
+      "cur": "KRW",
+      "p": 475750,
+      "ch": 2.75,
+      "cap": 37478000000000.0,
+      "note": ""
+     },
+     {
+      "n": "SK이노베이션",
+      "c": "096770",
+      "cur": "KRW",
+      "p": 99200,
+      "ch": -0.4,
+      "cap": 16881000000000.0,
+      "note": ""
+     },
+     {
+      "n": "서진시스템",
+      "c": "178320",
+      "cur": "KRW",
+      "p": 29900,
+      "ch": -0.33,
+      "cap": 1903000000000.0,
+      "note": ""
+     }
+    ]
+   },
+   {
+    "k": "glgrid",
+    "t": "해외 전력망·발전",
+    "rows": [
+     {
+      "n": "GE Vernova",
+      "c": "GEV",
+      "cur": "USD",
+      "p": 741.49,
+      "ch": -0.96,
+      "cap": 196255000000.0,
+      "note": ""
+     },
+     {
+      "n": "NextEra Energy",
+      "c": "NEE",
+      "cur": "USD",
+      "p": 84.91,
+      "ch": -0.25,
+      "cap": 178082000000.0,
+      "note": ""
+     },
+     {
+      "n": "Schneider Electric",
+      "c": "SU.PA",
+      "cur": "EUR",
+      "p": 229.9,
+      "ch": 1.34,
+      "cap": 135097000000.0,
+      "note": ""
+     },
+     {
+      "n": "Eaton",
+      "c": "ETN",
+      "cur": "USD",
+      "p": 336.56,
+      "ch": 1.28,
+      "cap": 130754000000.0,
+      "note": ""
+     },
+     {
+      "n": "ABB",
+      "c": "ABBN.SW",
+      "cur": "CHF",
+      "p": 69.6,
+      "ch": 0.58,
+      "cap": 125511000000.0,
+      "note": ""
+     },
+     {
+      "n": "Hitachi",
+      "c": "6501.T",
+      "cur": "JPY",
+      "p": 5559,
+      "ch": -0.05,
+      "cap": 24656000000000.0,
+      "note": ""
+     },
+     {
+      "n": "Siemens Energy",
+      "c": "ENR.DE",
+      "cur": "EUR",
+      "p": 128.7,
+      "ch": 1.76,
+      "cap": 109504000000.0,
+      "note": ""
+     },
+     {
+      "n": "Quanta Services",
+      "c": "PWR",
+      "cur": "USD",
+      "p": 640.31,
+      "ch": 1.53,
+      "cap": 96480000000.0,
+      "note": ""
+     },
+     {
+      "n": "Prysmian",
+      "c": "PRY.MI",
+      "cur": "EUR",
+      "p": 102.25,
+      "ch": -1.21,
+      "cap": 30607000000.0,
+      "note": ""
+     }
+    ]
+   }
+  ],
+  "rank": [
+   {
+    "n": "Sungrow",
+    "ctry": "중국",
+    "c": "300274.SZ",
+    "cur": "CNY",
+    "usd": 21.4,
+    "ch": 3.96,
+    "seg": "인버터·ESS",
+    "note": "우드맥킨지 2026 BESS 통합사 1위"
+   },
+   {
+    "n": "First Solar",
+    "ctry": "미국",
+    "c": "FSLR",
+    "cur": "USD",
+    "usd": 15.73,
+    "ch": -0.37,
+    "seg": "모듈(CdTe)",
+    "note": "수주잔고 44.0GW · 약 135억달러(3Q)"
+   },
+   {
+    "n": "LONGi",
+    "ctry": "중국",
+    "c": "601012.SS",
+    "cur": "CNY",
+    "usd": 12.28,
+    "ch": 1.03,
+    "seg": "웨이퍼·모듈",
+    "note": "3Q 모듈 출하 세계 1위(누적 48.61GW)"
+   },
+   {
+    "n": "Nextpower",
+    "ctry": "미국",
+    "c": "NXT",
+    "cur": "USD",
+    "usd": 11.05,
+    "ch": 0.13,
+    "seg": "트래커·eBOS·ESS",
+    "note": "수주잔고 60억달러 이상(FY27 2Q)"
+   },
+   {
+    "n": "Tongwei",
+    "ctry": "중국",
+    "c": "600438.SS",
+    "cur": "CNY",
+    "usd": 7.7,
+    "ch": 1.33,
+    "seg": "폴리실리콘·셀",
+    "note": ""
+   },
+   {
+    "n": "Waaree Energies",
+    "ctry": "인도",
+    "c": "WAAREEENER.NS",
+    "cur": "INR",
+    "usd": 7.5,
+    "ch": 1.37,
+    "seg": "모듈",
+    "note": ""
+   },
+   {
+    "n": "JinkoSolar",
+    "ctry": "중국",
+    "c": "688223.SS",
+    "cur": "CNY",
+    "usd": 5.71,
+    "ch": 0.81,
+    "seg": "모듈",
+    "note": "3Q 출하 15GW"
+   },
+   {
+    "n": "Premier Energies",
+    "ctry": "인도",
+    "c": "PREMIERENE.NS",
+    "cur": "INR",
+    "usd": 4.11,
+    "ch": 0.95,
+    "seg": "셀·모듈",
+    "note": ""
+   },
+   {
+    "n": "한화솔루션",
+    "ctry": "한국",
+    "c": "009830",
+    "cur": "KRW",
+    "usd": 4.01,
+    "ch": 2.17,
+    "seg": "모듈·셀(케미칼 포함)",
+    "note": "카터스빌 2027년 물량 대부분 계약"
+   },
+   {
+    "n": "Trina Solar",
+    "ctry": "중국",
+    "c": "688599.SS",
+    "cur": "CNY",
+    "usd": 3.0,
+    "ch": 4.66,
+    "seg": "모듈·ESS",
+    "note": ""
+   },
+   {
+    "n": "Enphase",
+    "ctry": "미국",
+    "c": "ENPH",
+    "cur": "USD",
+    "usd": 2.74,
+    "ch": -2.42,
+    "seg": "마이크로인버터",
+    "note": ""
+   },
+   {
+    "n": "OCI홀딩스",
+    "ctry": "한국",
+    "c": "010060",
+    "cur": "KRW",
+    "usd": 2.62,
+    "ch": 1.75,
+    "seg": "폴리실리콘·발전(지주)",
+    "note": ""
+   },
+   {
+    "n": "JA Solar",
+    "ctry": "중국",
+    "c": "002459.SZ",
+    "cur": "CNY",
+    "usd": 2.6,
+    "ch": 3.98,
+    "seg": "모듈",
+    "note": "3Q 출하 13.97GW"
+   },
+   {
+    "n": "Xinyi Solar",
+    "ctry": "홍콩",
+    "c": "0968.HK",
+    "cur": "HKD",
+    "usd": 1.94,
+    "ch": -0.3,
+    "seg": "태양광 유리",
+    "note": ""
+   },
+   {
+    "n": "GCL Tech",
+    "ctry": "홍콩",
+    "c": "3800.HK",
+    "cur": "HKD",
+    "usd": 1.82,
+    "ch": 1.12,
+    "seg": "폴리실리콘",
+    "note": ""
+   },
+   {
+    "n": "Sunrun",
+    "ctry": "미국",
+    "c": "RUN",
+    "cur": "USD",
+    "usd": 1.76,
+    "ch": 4.95,
+    "seg": "주택용 태양광",
+    "note": ""
+   },
+   {
+    "n": "SolarEdge",
+    "ctry": "미국",
+    "c": "SEDG",
+    "cur": "USD",
+    "usd": 1.24,
+    "ch": -0.79,
+    "seg": "인버터",
+    "note": ""
+   },
+   {
+    "n": "Fluence",
+    "ctry": "미국",
+    "c": "FLNC",
+    "cur": "USD",
+    "usd": 1.07,
+    "ch": 5.06,
+    "seg": "ESS 통합",
+    "note": "수주잔고 64억달러"
+   },
+   {
+    "n": "Array Technologies",
+    "ctry": "미국",
+    "c": "ARRY",
+    "cur": "USD",
+    "usd": 0.69,
+    "ch": -0.42,
+    "seg": "트래커",
+    "note": ""
+   },
+   {
+    "n": "Daqo",
+    "ctry": "미국상장(중국)",
+    "c": "DQ",
+    "cur": "USD",
+    "usd": 0.61,
+    "ch": 4.05,
+    "seg": "폴리실리콘",
+    "note": ""
+   },
+   {
+    "n": "Canadian Solar",
+    "ctry": "미국상장",
+    "c": "CSIQ",
+    "cur": "USD",
+    "usd": 0.26,
+    "ch": 15.41,
+    "seg": "모듈·ESS",
+    "note": "e-STORAGE 수주잔고 31억달러"
+   }
+  ],
+  "storage": [
+   {
+    "n": "CATL",
+    "ctry": "중국",
+    "c": "300750.SZ",
+    "usd": 141.4,
+    "ch": 2.14
+   },
+   {
+    "n": "LG에너지솔루션",
+    "ctry": "한국",
+    "c": "373220",
+    "usd": 60.4,
+    "ch": 2.56
+   },
+   {
+    "n": "삼성SDI",
+    "ctry": "한국",
+    "c": "006400",
+    "usd": 28.4,
+    "ch": 2.75
+   },
+   {
+    "n": "Sungrow",
+    "ctry": "중국",
+    "c": "300274.SZ",
+    "usd": 21.4,
+    "ch": 3.96
+   },
+   {
+    "n": "Fluence",
+    "ctry": "미국",
+    "c": "FLNC",
+    "usd": 1.1,
+    "ch": 5.06
+   }
+  ],
+  "backlog": [
+   {
+    "n": "효성중공업(중공업부문)",
+    "v": "18.9조원",
+    "won": 18.9,
+    "src": "3Q26 실적",
+    "url": "https://sateconomy.co.kr/news/view/1065577086302724"
+   },
+   {
+    "n": "First Solar",
+    "v": "135억달러(44GW)",
+    "won": 17.8,
+    "src": "3Q26",
+    "url": "https://quartr.com/events/first-solar-inc-fslr-q3-2026_3PLkBxLz"
+   },
+   {
+    "n": "HD현대일렉트릭",
+    "v": "88.4억달러",
+    "won": 12.2,
+    "src": "3Q26 실적",
+    "url": "https://sateconomy.co.kr/news/view/1065577086302724"
+   },
+   {
+    "n": "Fluence",
+    "v": "64억달러",
+    "won": 8.4,
+    "src": "최근 분기",
+    "url": "https://www.globenewswire.com/news-release/2026/12/01/3413254/0/en/battery-energy-storage-system-market-to-reach-usd-102-69-billion-by-2035-as-renewable-integration-data-center-power-demand-and-new-megafactories-accelerate-grid-storage.html"
+   },
+   {
+    "n": "Nextpower",
+    "v": "60억달러+",
+    "won": 7.9,
+    "src": "FY27 2Q",
+    "url": "https://mercomindia.com/strong-tracker-demand-lifts-nextpowers-q2-revenue-by-23"
+   },
+   {
+    "n": "LS ELECTRIC",
+    "v": "7.0조원",
+    "won": 7.0,
+    "src": "3Q26 실적",
+    "url": "https://sateconomy.co.kr/news/view/1065577086302724"
+   },
+   {
+    "n": "Canadian Solar e-STORAGE",
+    "v": "31억달러",
+    "won": 4.1,
+    "src": "3Q26",
+    "url": "https://www.energy-storage.news/canadian-solar-bess-backlog-hits-us3-1-billion-shipments-rise-29-but-developer-subsidiarys-challenges-take-toll/"
+   }
+  ]
+ }
+}

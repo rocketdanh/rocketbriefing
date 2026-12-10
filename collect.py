@@ -1,0 +1,441 @@
+"""발사체 브리핑 수집기: Google 뉴스 RSS + 우주항공청 게시판 → data.json
+실행: python collect.py   (GitHub Actions에서 하루 2회)
+"""
+import json, re, time, hashlib, html, datetime as dt, urllib.request, urllib.parse, difflib, os, sys
+import xml.etree.ElementTree as ET
+
+KST = dt.timezone(dt.timedelta(hours=9))
+NOW = dt.datetime.now(KST)
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "data.json")
+KEEP_DAYS = 45
+UA = {"User-Agent": "Mozilla/5.0 (compatible; LVBriefing/1.0)"}
+
+# 카테고리별 검색어 (Google 뉴스 RSS)
+QUERIES = {
+    "hanwha": [("한화에어로스페이스", "ko"), ("한화에어로", "ko")],
+    "kr": [("누리호", "ko"), ("차세대발사체", "ko"), ("재사용발사체", "ko"), ("우주발사체", "ko"),
+           ("나로우주센터", "ko"), ("제2우주센터", "ko"), ("이노스페이스 발사", "ko"), ("메탄엔진 발사체", "ko"),
+           ("고체발사체", "ko"), ("페리지 발사체", "ko")],
+    "intl": [("rocket launch", "en"), ("SpaceX Starship", "en"), ("Falcon 9 launch", "en"),
+             ("Rocket Lab Neutron", "en"), ("Blue Origin New Glenn", "en"), ("Ariane 6", "en"),
+             ("ULA Vulcan", "en"), ("China rocket launch", "en"), ("H3 rocket JAXA", "en"), ("ISRO launch", "en")],
+    "kasa": [("우주항공청 공고", "ko"), ("우주항공청 발표", "ko")],
+}
+EXCLUDE = {  # 카테고리별 제외어 (발사체와 무관한 기사 줄이기)
+    "kr": ["한화에어로", "한화에어로스페이스"],
+    "kasa": ["채용", "표창", "드론 배송"],
+}
+MAX_PER_CAT = {"hanwha": 200, "kr": 120, "intl": 120, "kasa": 60}
+
+
+def fetch(url, timeout=20):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def gnews(q, lang):
+    hl, gl, ceid = ("ko", "KR", "KR:ko") if lang == "ko" else ("en-US", "US", "US:en")
+    url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+        {"q": q + " when:" + os.environ.get("WINDOW", "3d"), "hl": hl, "gl": gl, "ceid": ceid})
+    out = []
+    try:
+        root = ET.fromstring(fetch(url))
+    except Exception as e:
+        print("  ! RSS 실패", q, e, file=sys.stderr)
+        return out
+    for it in root.iter("item"):
+        title = html.unescape(it.findtext("title") or "").strip()
+        src_el = it.find("source")
+        source = (src_el.text if src_el is not None else "").strip()
+        if source and title.endswith(" - " + source):
+            title = title[: -len(" - " + source)].strip()
+        link = (it.findtext("link") or "").strip()
+        try:
+            pub = dt.datetime.strptime(it.findtext("pubDate"), "%a, %d %b %Y %H:%M:%S %Z").replace(
+                tzinfo=dt.timezone.utc).astimezone(KST)
+        except Exception:
+            pub = NOW
+        if title and link:
+            out.append({"title": title, "source": source or "뉴스", "url": link,
+                        "date": pub.strftime("%Y-%m-%d"), "ts": pub.isoformat()})
+    return out
+
+
+def norm(t):
+    t = re.sub(r"\[[^\]]*\]|\([^)]*\)|【[^】]*】", " ", t)
+    t = re.sub(r"[^\w가-힣 ]", " ", t.lower())
+    return re.sub(r"\s+", " ", t).strip()
+
+
+COMMON = set("""한화에어로스페이스 한화에어로 한화 발사체 우주 우주항공청 우주청 누리호 로켓 발사 개발 추진 국내 한국 정부 기업 확대 위한 대한 한화그룹 방위산업 방산업계 우주항공 글로벌 2026년 2027년
+spacex rocket launch launches launched the a of to for in on and with its first new s nasa""".split())
+
+GENERIC_EN = set('space falcon rocket launch starship spacex booster first with from that this will mission flight orbit satellite satellites launches'.split())
+
+def toks(t):
+    ws = set()
+    for w in norm(t).split():
+        ws.add(w)
+        ws.update(re.findall('[a-z0-9]{3,}', w))
+    return {w for w in ws if len(w) >= 2 and w not in COMMON}
+
+def bigrams(t):
+    t = norm(t).replace(" ", "")
+    return {t[i:i+2] for i in range(len(t) - 1)}
+
+def similar(a, b):
+    na, nb = norm(a), norm(b)
+    if not na or not nb:
+        return False
+    if difflib.SequenceMatcher(None, na, nb).ratio() >= 0.6:
+        return True
+    ba, bb = bigrams(a), bigrams(b)
+    if len(ba & bb) / max(1, len(ba | bb)) >= 0.38:
+        return True
+    common = toks(a) & toks(b)
+    if any((len(w) >= 4 and re.search('[가-힣]', w)) or (len(w) >= 4 and re.fullmatch('[a-z0-9]+', w) and w not in GENERIC_EN) for w in common):
+        return True
+    return len(common) >= 3 or (len(common) >= 2 and len(ba & bb) / max(1, len(ba | bb)) >= 0.22)
+
+
+def hid(s):
+    return hashlib.sha1(s.encode()).hexdigest()[:16]
+
+
+def group(items, existing):
+    """같은 사건 기사 묶기: 대표 1건 + related"""
+    reps = [x for x in existing]
+    for a in sorted(items, key=lambda x: x["ts"]):
+        if any(a["url"] == r["url"] or any(a["url"] == z["url"] for z in r.get("related", [])) for r in reps):
+            continue
+        hit = None
+        for r in reps:
+            if r["cat"] == a["cat"] and abs((dt.date.fromisoformat(r["date"][:10]) - dt.date.fromisoformat(a["date"])).days) <= 2 \
+                    and similar(r["title"], a["title"]):
+                hit = r
+                break
+        if hit:
+            hit.setdefault("related", []).append({"title": a["title"], "source": a["source"], "url": a["url"]})
+        else:
+            reps.append({"id": hid(a["url"]), "cat": a["cat"], "date": a["date"], "source": a["source"],
+                         "title": a["title"], "url": a["url"], "summary": "", "related": [],
+                         "addedAt": NOW.isoformat(timespec="minutes")})
+    return reps
+
+
+OTHER_HANWHA = ["한화시스템", "한화오션", "한화생명", "한화솔루션", "한화손해", "한화투자", "한화이글스", "한화호텔", "한화갤러리아", "한화큐셀", "한화토탈", "한화건설", "한화엔진", "한화비전"]
+KR_WORDS = ["발사체", "누리호", "로켓", "우주센터", "발사", "엔진", "우주수송", "이노스페이스", "페리지", "우나스텔라", "발사장", "발사대"]
+FOREIGN = ["스페이스X", "스페이스x", "머스크", "블루오리진", "로켓랩", "중국", "일본", "미국", "아리안"]
+INTL_WORDS = ["launch", "rocket", "starship", "falcon", "neutron", "booster", "engine", "vulcan", "ariane", "new glenn",
+              "long march", "h3", "pslv", "gslv", "static fire", "pad", "orbit", "liftoff", "spaceport", "electron", "soyuz", "kairos", "zhuque"]
+INTL_BAD = ["korea", "goheung", "nuri", "innospace", "kasa", "missile", "ballistic", "strike", "stock", "shares", "ipo", "lockup", "price target", "investor", "earnings", "buy ", "sell "]
+
+def relevant(cat, a):
+    t = a["title"]; tl = t.lower()
+    if cat == "hanwha":
+        return "한화에어로" in t or ("한화" in t and not any(w in t for w in OTHER_HANWHA))
+    if cat == "kr":
+        if not any(w in t for w in KR_WORDS):
+            return False
+        if any(w in t for w in FOREIGN) and not any(w in t for w in ["한국", "국내", "누리호", "우주청", "우주항공청", "K-"]):
+            a["cat"] = "intl"
+        return True
+    if cat == "intl":
+        return any(w in tl for w in INTL_WORDS) and not any(w in tl for w in INTL_BAD)
+    if cat == "kasa":
+        return ("우주항공청" in t or "우주청" in t) and any(w in t for w in ["공고", "공모", "설명회", "발표", "계획", "위원회", "선정", "지원", "사업"])
+    return True
+
+def kasa_board():
+    """우주항공청 공지·사업공고·보도자료 게시판 (실패하면 건너뜀)"""
+    out = []
+    boards = [("https://www.kasa.go.kr/bbs/BBSMSTR_000000000016/list.do", "우주항공청 공지사항"),
+              ("https://www.kasa.go.kr/bbs/BBSMSTR_000000000018/list.do", "우주항공청 사업공고"),
+              ("https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/list.do", "우주항공청 보도자료")]
+    for url, src in boards:
+        try:
+            h = fetch(url).decode("utf-8", "ignore")
+        except Exception as e:
+            print("  ! 우주청 게시판 실패", src, e, file=sys.stderr)
+            continue
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S):
+            a = re.search(r'href="([^"]*(?:nttId|plcyBrfNo)=[^"]+)"[^>]*>(.*?)</a>', row, re.S)
+            d = re.search(r"(20\d\d[.-]\d\d[.-]\d\d)", row)
+            if not a or not d:
+                continue
+            title = html.unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", a.group(2)))).strip()
+            if any(w in title for w in EXCLUDE["kasa"] + ["채용", "임기제", "면접"]):
+                continue
+            link = urllib.parse.urljoin(url, html.unescape(a.group(1)))
+            link = re.sub(r";jsessionid=[^?]*", "", link)
+            out.append({"cat": "kasa", "title": title, "source": src, "url": link,
+                        "date": d.group(1).replace(".", "-"), "ts": d.group(1)})
+    return out
+
+
+GLOSSARY = [("Starship", "스타십", ["우주선", "스타쉽"]), ("Super Heavy", "슈퍼헤비", ["슈퍼 헤비", "초중량"]),
+            ("Neutron", "뉴트론", ["중성자"]), ("Electron", "일렉트론", ["전자"]), ("New Glenn", "뉴글렌", ["뉴 글렌", "새로운 글렌"]),
+            ("Vulcan", "벌컨", ["불칸", "발칸"]), ("Falcon", "팰컨", ["팔콘", "매"]), ("Blue Origin", "블루오리진", ["블루 오리진"]),
+            ("Rocket Lab", "로켓랩", ["로켓 랩", "로켓 연구소"]), ("Long March", "창정", ["장정", "롱 마치", "대장정"]),
+            ("Firefly", "파이어플라이", ["반딧불이"]), ("Kairos", "카이로스", []), ("Ariane", "아리안", []),
+            ("static fire", "정적연소시험", ["정적 화재", "정전기 화재"]), ("booster", "부스터", []), ("scrub", "발사 연기", ["문지르"])]
+
+
+FIXES = [("launch", ["출시"], "발사"), ("fire", ["해고", "화재"], "점화"), ("scrub", ["스크럽"], "발사 연기"),
+         ("pad", ["패드"], "발사대"), ("payload", ["페이로드"], "탑재체"), ("stack", ["스택"], "결합")]
+
+
+def _fix(en, ko):
+    low = en.lower()
+    for k, kr, wrong in GLOSSARY:
+        if k.lower() in low and kr not in ko:
+            for w in wrong:
+                if w in ko:
+                    ko = ko.replace(w, kr, 1)
+                    break
+    for k, wrong, kr in FIXES:
+        if k in low:
+            for w in wrong:
+                ko = ko.replace(w, kr)
+    ko = ko.replace("발사 연기 발사", "발사 연기").replace("발사 발사", "발사")
+    return ko.strip()
+
+
+def translate_many(texts):
+    """여러 제목을 줄바꿈으로 묶어 한 번에 번역 (요청 수 절약)"""
+    out = list(texts)
+    idx = [i for i, t in enumerate(texts) if t and not re.search("[가-힣]", t)]
+    for k in range(0, len(idx), 25):
+        chunk = idx[k:k + 25]
+        q = "\n".join(texts[i].replace("\n", " ") for i in chunk)
+        url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ko&dt=t&q=" + urllib.parse.quote(q)
+        for attempt in range(3):
+            try:
+                data = json.loads(fetch(url, timeout=20).decode("utf-8"))
+                joined = "".join(seg[0] for seg in data[0] if seg and seg[0])
+                lines = [l for l in joined.split("\n")]
+                if len(lines) == len(chunk):
+                    for i, l in zip(chunk, lines):
+                        out[i] = _fix(texts[i], l)
+                break
+            except Exception as e:
+                print("  ! 번역 재시도", e, file=sys.stderr)
+                time.sleep(3 * (attempt + 1))
+        time.sleep(1.2)
+    return out
+
+
+KARI_BOARDS = [("https://www.kari.re.kr/kor/article/ATCL90a22172e", "항우연 공지사항"),
+               ("https://www.kari.re.kr/kor/article/ATCLd4f64ac47", "항우연 연구사업공고")]
+KARI_SPACE = re.compile("우주|발사체|위성|누리호|나로|달 착륙|궤도|탐사|추진기관|엔진")
+KARI_SKIP = re.compile("채용|명절|청탁|친인척|인사|직원|휴무|개인정보")
+DATE_RE = r"(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})"
+
+
+def find_deadline(text):
+    for m in re.finditer(r"(제출\s*기한|제출\s*기간|접수\s*기간|신청\s*기간|접수\s*마감|마감\s*일|공모\s*기간|모집\s*기간)", text):
+        seg = text[m.end(): m.end() + 80]
+        ds = re.findall(DATE_RE, seg)
+        if ds:
+            y, mo, d = ds[-1] if len(ds) > 1 and ("~" in seg or "∼" in seg) else ds[0]
+            return "%s-%02d-%02d" % (y, int(mo), int(d))
+    return None
+
+
+EVENT_RE = re.compile("설명회|포럼|컨퍼런스|콘퍼런스|세미나|워크숍|심포지엄|공청회|간담회|발표회|교류회|박람회|전시회")
+
+
+def find_event_date(text):
+    m = re.search(r"(일\s*시|일\s*정|개최\s*일|기\s*간)\s*[:：]?[^0-9]{0,15}" + DATE_RE, text)
+    if m:
+        y, mo, d = m.group(2), m.group(3), m.group(4)
+        return "%s-%02d-%02d" % (y, int(mo), int(d))
+    return None
+
+
+def make_events(cands, known_events):
+    """우주청·항우연 공지 중 포럼·설명회 등 행사 → 일정(event) 항목"""
+    out = []
+    for c in cands:
+        if not EVENT_RE.search(c["title"]):
+            continue
+        ev = known_events.get(c["url"])
+        if ev is None:
+            try:
+                body = re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", " ", fetch(c["url"]).decode("utf-8", "ignore"))))
+            except Exception:
+                continue
+            d = find_event_date(body)
+            if not d:
+                continue
+            ev = {"id": hid("ev" + c["url"]), "cat": "event", "date": c["date"], "source": c["source"], "title": c["title"],
+                  "url": c["url"], "eventDate": d, "summary": "", "related": [], "addedAt": NOW.isoformat(timespec="minutes")}
+        out.append(ev)
+    return out
+
+
+def kari_boards(known):
+    out = []
+    for url, src in KARI_BOARDS:
+        try:
+            h = fetch(url).decode("utf-8", "ignore")
+        except Exception as e:
+            print("  ! 항우연 게시판 실패", src, e, file=sys.stderr)
+            continue
+        for m in re.finditer(r'href="(/kor/article/ATCL[0-9a-f]+/\d+)"[^>]*>\s*(?:<strong[^>]*>)?(.*?)</', h, re.S):
+            link = "https://www.kari.re.kr" + m.group(1)
+            title = html.unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", m.group(2)))).strip()
+            if not title or KARI_SKIP.search(title):
+                continue
+            tail = h[m.end(): m.end() + 800]
+            d = re.search(r"(20\d\d-\d\d-\d\d)", tail)
+            if not d or dt.date.fromisoformat(d.group(1)) < (NOW - dt.timedelta(days=KEEP_DAYS)).date():
+                continue
+            item = known.get(link)
+            if item is None:
+                body = ""
+                try:
+                    body = re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", " ", fetch(link).decode("utf-8", "ignore"))))
+                except Exception:
+                    pass
+                if not (KARI_SPACE.search(title) or KARI_SPACE.search(body[:4000])):
+                    continue
+                item = {"id": hid(link), "cat": "kari", "date": d.group(1), "source": src, "title": title, "url": link,
+                        "summary": "", "deadline": find_deadline(body), "related": [], "addedAt": NOW.isoformat(timespec="minutes")}
+            out.append(item)
+    return out
+
+
+def dday_iso(s):
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", s or "")
+    return dt.date.fromisoformat(m.group(1)) if m else None
+
+
+EVENT_WORDS = re.compile("설명회|포럼|컨퍼런스|콘퍼런스|세미나|공청회|심포지엄|워크숍|간담회|교류회|박람회|전시회|토론회")
+
+
+def find_event(text):
+    """본문에서 '일시' 날짜·시간과 '장소' 추출"""
+    m = re.search(r"일\s*시\s*[:：]?\s*" + DATE_RE + r"[^0-9]{0,12}(\d{1,2}:\d{2})?", text)
+    if not m:
+        return None
+    d = "%s-%02d-%02d" % (m.group(1), int(m.group(2)), int(m.group(3)))
+    p = re.search(r"장\s*소\s*[:：]?\s*([^\n※]{2,40}?)(?:\s{2,}|\s\d\.|\s[가-하]\.|$)", text)
+    return {"eventDate": d, "eventTime": m.group(4) or "", "place": (p.group(1).strip() if p else "")}
+
+
+def kasa_events(kasa_items, known):
+    out = []
+    for x in kasa_items:
+        if not EVENT_WORDS.search(x["title"]) or "kasa.go.kr" not in x["url"]:
+            continue
+        key = x["url"]
+        if key in known:
+            continue
+        try:
+            body = re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", " ", fetch(x["url"]).decode("utf-8", "ignore"))))
+        except Exception:
+            continue
+        ev = find_event(body)
+        if ev and (dday_iso(ev["eventDate"]) or NOW.date()) >= NOW.date():
+            out.append({"id": hid(key + "ev"), "cat": "event", "date": x["date"], "source": "우주항공청", "title": re.sub(r"\s*개최\s*안내$", "", x["title"]),
+                        "url": x["url"], "summary": "", "related": [], "addedAt": NOW.isoformat(timespec="minutes"), **ev})
+    return out
+
+
+def main():
+    try:
+        old = json.load(open(DATA, encoding="utf-8"))
+    except Exception:
+        old = {"items": []}
+    items = old.get("items", [])
+    cutoff = (NOW - dt.timedelta(days=KEEP_DAYS)).date()
+
+    keep = []
+    for x in items:
+        if x["cat"] == "event":
+            if (dday_iso(x.get("eventDate")) or NOW.date()) >= NOW.date():
+                keep.append(x)  # 지난 행사는 정리
+        elif x["cat"] in ("conf", "g2b", "kari"):
+            keep.append(x)
+        elif x["cat"] == "event":
+            if dt.date.fromisoformat(x["eventDate"]) >= NOW.date():
+                keep.append(x)  # 학회·나라장터는 수동/별도 관리
+        elif dt.date.fromisoformat(x["date"][:10]) >= cutoff:
+            keep.append(x)
+    items = keep
+
+    fresh = []
+    for cat, qs in QUERIES.items():
+        for q, lang in qs:
+            for a in gnews(q, lang):
+                a["cat"] = cat
+                if any(w in a["title"] for w in EXCLUDE.get(cat, [])):
+                    continue
+                if not relevant(cat, a):
+                    continue
+                fresh.append(a)
+    kb = kasa_board()
+    fresh += kb
+    known_ev = {x["url"] for x in items if x["cat"] == "event"}
+    new_events = kasa_events(kb, known_ev)
+
+    # 카테고리 간 중복 제거: 한화 > 국내 > 우주청 > 해외 순으로 우선
+    seen, uniq = set(), []
+    for a in sorted(fresh, key=lambda x: ["hanwha", "kr", "kasa", "intl"].index(x["cat"])):
+        k = norm(a["title"])
+        if a["url"] in seen or k in seen:
+            continue
+        seen.update([a["url"], k])
+        uniq.append(a)
+
+    known_events = {x["url"]: x for x in items if x["cat"] == "event"}
+    existing = [x for x in items if x["cat"] not in ("conf", "g2b", "kari", "event")]
+    others = [x for x in items if x["cat"] in ("conf", "g2b", "event")]
+    known_kari = {x["url"]: x for x in items if x["cat"] == "kari"}
+    kari = kari_boards(known_kari)
+    if not kari:  # 접속 실패 시 기존 유지
+        kari = [x for x in known_kari.values() if dt.date.fromisoformat(x["date"]) >= cutoff]
+    others += kari + new_events
+    evs = make_events([a for a in uniq if a["cat"] == "kasa" and a["source"].startswith("우주항공청")] + kari, known_events)
+    got = {e["url"] for e in evs}
+    evs += [e for e in known_events.values() if e["url"] not in got and dt.date.fromisoformat(e["eventDate"]) >= NOW.date()]
+    others += [e for e in evs if dt.date.fromisoformat(e["eventDate"]) >= NOW.date()]
+    merged = group(uniq, existing)
+
+    res = others[:]
+    for cat, n in MAX_PER_CAT.items():
+        c = sorted([x for x in merged if x["cat"] == cat], key=lambda x: x["date"], reverse=True)[:n]
+        res += c
+    # g2b 마감 7일 지난 공고 정리
+    def g2b_ok(x):
+        m = re.match(r"(\d{4}-\d{2}-\d{2})", x.get("deadline") or "")
+        return not m or dt.date.fromisoformat(m.group(1)) >= (NOW - dt.timedelta(days=7)).date()
+    res = [x for x in res if x["cat"] != "g2b" or g2b_ok(x)]
+
+    # 해외 기사 번역 (새 항목만)
+    slots = []
+    for x in res:
+        if x["cat"] != "intl":
+            continue
+        if not x.get("orig"):
+            slots.append(x)
+        slots += [r for r in x.get("related", []) if not r.get("orig")]
+    if slots:
+        ko = translate_many([z["title"] for z in slots])
+        for z, t in zip(slots, ko):
+            if t != z["title"]:
+                z["orig"], z["title"] = z["title"], t
+
+    out = {"updatedAt": NOW.isoformat(timespec="minutes"), "items": res}
+    if old.get("roadmap"):
+        out["roadmap"] = old["roadmap"]  # 로드맵은 직접 관리
+    json.dump(out, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    cnt = {c: sum(1 for x in res if x["cat"] == c) for c in ["kr", "intl", "hanwha", "kasa", "kari", "event", "g2b", "conf"]}
+    print("완료", cnt)
+
+
+if __name__ == "__main__":
+    main()

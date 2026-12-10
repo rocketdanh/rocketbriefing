@@ -1,0 +1,791 @@
+{
+ "updatedAt": "2026-12-10T09:50+09:00",
+ "items": [
+  {
+   "cat": "kr",
+   "date": "2026-12-10",
+   "source": "일간투데이",
+   "title": "한국형 재사용발사체 2033년 회수 실증…고흥 제2우주센터 2034년 완공",
+   "url": "https://www.dtoday.co.kr/news/articleView.html?idxno=809558",
+   "summary": "제6회 국가우주위원회가 우주수송 역량 확대 전략과 제2우주센터 구축계획을 의결. 차세대발사체는 2027 예비설계·2028 상세설계·2031 첫 시험발사, 건립지는 고흥 봉래면으로 확정.",
+   "related": [
+    {
+     "title": "우주항공청, 제6회 국가우주위원회 개최",
+     "source": "시사일보",
+     "url": "http://www.koreasisailbo.com/2502930"
+    },
+    {
+     "title": "우주항공청, 제6회 국가우주위원회 개최",
+     "source": "케이에스피뉴스",
+     "url": "https://kspnews.com/2924257"
+    },
+    {
+     "title": "우주항공청, 제6회 국가우주위원회 개최",
+     "source": "더시그널뉴스",
+     "url": "https://www.signalnews.co.kr/2561163"
+    },
+    {
+     "title": "우주항공청, 제6회 국가우주위원회 개최",
+     "source": "뉴스팸",
+     "url": "https://www.newspem.com/32788"
+    }
+   ],
+   "id": "e5ed2512543c241b",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-08",
+   "source": "Space.com",
+   "title": "SpaceX, Starship Flight 16용 Ship 43 6엔진 완전연소 정적시험 완료",
+   "url": "https://space.com/space-exploration/launches-spacecraft/spacex-gets-fired-up-for-its-next-starship-launch-with-full-duration-upper-stage-engine-test-video",
+   "summary": "12/6 텍사스 Massey에서 시험. Flight 16은 텍사스 마지막 발사가 될 전망이며, 이후 플로리다 LC-39A 첫 발사 예정.",
+   "related": [
+    {
+     "title": "Space weekly recap Nov 28–Dec 4: Florida Starship pad 시험(캐치 암·워터 디루지)",
+     "source": "Starlust",
+     "url": "https://starlust.org/space-weekly-recap-november-28-december-4-2026-key-stories-you-may-have-missed/"
+    }
+   ],
+   "id": "f97a53625745ced9",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-07",
+   "source": "Barchart / Yahoo Finance",
+   "title": "Rocket Lab Neutron, 교체 전방 돔 경화 후 검사 통과…첫 비행은 2027년",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/little-bit-reliable-rocket-lab-165327270.html",
+   "summary": "12/3 발표. 1단 탱크 전방 조립 결합 후 중간·후방부 완료되면 수압시험 착수. 첫 비행 NET 2027.",
+   "related": [
+    {
+     "title": "SpaceX Q3 vs Rocket Lab Neutron 2027 연기 비교",
+     "source": "24/7 Wall St.",
+     "url": "https://247wallst.com/investing/2026/12/03/spacex-prints-4-4b-in-q3-profit-while-rocket-lab-pushes-neutron-to-2027-choose-proven-scale-or-challenger-upside/"
+    },
+    {
+     "title": "Berenberg: Falcon 9 2028년까지 예약 포화, Rocket Lab 최대 수혜",
+     "source": "24/7 Wall St.",
+     "url": "https://247wallst.com/investing/2026/12/09/berenberg-just-named-rocket-lab-the-best-placed-public-play-on-launch-as-spacexs-falcon-9-is-booked-through-2028-heres-what-it-means-for-a-65-year-old-with-150000-in-rocket-lab/"
+    },
+    {
+     "title": "Deutsche Bank: 2029~2031 상업 발사 공급 부족 가능성",
+     "source": "Unusual Whales",
+     "url": "https://unusualwhales.com/news/rocket-lab-stock-rises-deutsche-bank-spacex-launch-gap-2026-12-01"
+    }
+   ],
+   "id": "486e0d6992e30ed7",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "intl",
+   "date": "2026-12-07",
+   "source": "Astronomy",
+   "title": "Falcon 9, 반덴버그에서 OneWeb 21 발사…OneWeb 위성군 교체 착수",
+   "url": "https://www.astronomy.com/whats-launching-this-week/falcon-9-kicks-off-onewebs-fleet-renewal/",
+   "summary": "같은 날 러시아 소유스-2.1b 플레세츠크 발사 등 주간 발사 일정 포함.",
+   "related": [],
+   "id": "b48cc442d5013655",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "hanwha",
+   "date": "2026-12-09",
+   "source": "이데일리",
+   "title": "한화에어로, 노르웨이 KSAT과 맞손…우주발사체 운용 역량 강화",
+   "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=03499766645676880",
+   "summary": "K-DEX 2026에서 글로벌 지상국 네트워크 보유 KSAT과 협력의향서(LOI) 체결. 발사체 비행 추적 등 발사 운용 단계까지 서비스 역량 확대.",
+   "related": [
+    {
+     "title": "한화에어로스페이스, KSAT와 손잡고 우주수송망 구축",
+     "source": "비즈니스코리아",
+     "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=283305"
+    },
+    {
+     "title": "한화에어로, 노르웨이 위성지상국 기업과 우주발사체 운용 협력",
+     "source": "연합뉴스(서플)",
+     "url": "https://supple.kr/news/cmxfqnx063km843tgz7k20c1s"
+    }
+   ],
+   "id": "570ec549774a6963",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "hanwha",
+   "date": "2026-12-09",
+   "source": "아시아뉴스통신",
+   "title": "한화에어로스페이스 주가 1,000원 상승 후 장마감",
+   "url": "https://www.anewsa.com/detail.php?number=3226668",
+   "summary": "9일 0.56% 상승 마감.",
+   "related": [
+    {
+     "title": "한화에어로스페이스 주가 상승 중(장중)",
+     "source": "아시아뉴스통신",
+     "url": "https://www.anewsa.com/detail.php?number=3226410"
+    }
+   ],
+   "id": "e6064fbf36dbc8d8",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "hanwha",
+   "date": "2026-11-05",
+   "source": "인사이트",
+   "title": "한화, 순천사업장 준공…2029년 자체 로켓 발사 목표",
+   "url": "https://www.insight.co.kr/news/580768",
+   "summary": "율촌산단 우주발사체 제조센터 준공. 2029년 자체 발사체로 글로벌 시장 진입, 2033년 누리호·차세대발사체 활용 상용 발사서비스 목표.",
+   "related": [],
+   "id": "ca219225c1cffd13",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "kasa",
+   "date": "2026-12-09",
+   "source": "우주항공청 보도자료",
+   "title": "제6회 국가우주위원회 사전브리핑",
+   "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=580",
+   "summary": "",
+   "related": [],
+   "id": "47f00c32cab0ef6d",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "kasa",
+   "date": "2026-12-09",
+   "source": "우주항공청 공지사항",
+   "title": "2027년 신규프로젝트 탐색연구 사전설명회 개최 안내",
+   "url": "https://www.kasa.go.kr/bbs/BBSMSTR_000000000016/view.do?nttId=B000000003806Ou1vP0",
+   "summary": "",
+   "related": [],
+   "id": "c00b149f89deab0b",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "kasa",
+   "date": "2026-12-09",
+   "source": "우주항공청 공지사항",
+   "title": "항공우주산업개발 촉진법 시행령 일부개정령 공포",
+   "url": "https://www.kasa.go.kr/bbs/BBSMSTR_000000000016/view.do?nttId=B000000003804Dy9yH0",
+   "summary": "",
+   "related": [],
+   "id": "999387dd52d04982",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "kasa",
+   "date": "2026-12-07",
+   "source": "우주항공청 보도자료",
+   "title": "'제2우주센터 건립지' 관련, 우주청은 확정에 필요한 행정절차를 진행 중입니다",
+   "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=578",
+   "summary": "12/9 국가우주위원회에서 고흥 봉래면으로 최종 확정됨.",
+   "related": [],
+   "id": "797312b7f8ba1445",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "kasa",
+   "date": "2026-12-04",
+   "source": "우주항공청 보도자료",
+   "title": "차세대발사체의 심장, '80톤급 메탄 엔진' 개발 가속",
+   "url": "https://www.kasa.go.kr/",
+   "summary": "",
+   "related": [],
+   "id": "11bdb08dd6fe06b4",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "kasa",
+   "date": "2026-11-26",
+   "source": "우주항공청 공지사항",
+   "title": "제3차 우주신기술 지정 공고",
+   "url": "https://www.kasa.go.kr/bbs/BBSMSTR_000000000016/view.do?nttId=B000000003765Bs3kY4",
+   "summary": "",
+   "related": [],
+   "id": "810d69ff0c100a4e",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "kasa",
+   "date": "2026-10-28",
+   "source": "우주항공청 사업공고",
+   "title": "2026년도 우주기술 상용화 실증 지원(Space-MaCS)사업 탑재체 선정 공고",
+   "url": "https://www.kasa.go.kr/bbs/BBSMSTR_000000000018/view.do?nttId=B000000003603My7xF0",
+   "summary": "",
+   "related": [],
+   "id": "f0a194d87e2fa5d4",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "g2b",
+   "date": "2026-12",
+   "source": "나라장터",
+   "title": "차세대발사체 이동형 온도제어 유닛 및 발전기 시스템 설계/제작/설치",
+   "url": "https://findbid.it/bids/R26BK01804038-000",
+   "summary": "물품",
+   "bidNo": "R26BK01804038-000",
+   "agency": "한국항공우주연구원",
+   "deadline": "2026-12-14 10:00",
+   "related": [],
+   "id": "1e5d79c288975480",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "conf",
+   "date": "2026-12-10",
+   "source": "한국항공우주학회",
+   "title": "2027년도 춘계학술대회",
+   "url": "https://ksas.or.kr/",
+   "org": "한국항공우주학회(KSAS)",
+   "eventDate": "2027년 4월 초 예상",
+   "firstDeadline": "2027-02-13",
+   "confirmed": false,
+   "note": "아직 공지 전. 2026년 춘계는 1/2~2/13 접수(2/23 연장), 4/1~3 개최. 2027 춘계부터 OS 신청서 부문위원장 서명 필수.",
+   "related": [
+    {
+     "title": "2026년도 춘계학술대회 발표논문 제출 안내(전년 기준)",
+     "source": "KSAS",
+     "url": "https://ksas.or.kr/Conference/ConferencePaper.asp?AC=0&CODE=CC20251202&CpPage=P"
+    }
+   ],
+   "id": "e58854424956bf19",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "conf",
+   "date": "2026-12-10",
+   "source": "한국항공우주학회",
+   "title": "2027년도 우주학술대회",
+   "url": "https://ksas.or.kr/",
+   "org": "한국항공우주학회(KSAS)",
+   "eventDate": "2027년 6월 예상",
+   "firstDeadline": "2027-05-08",
+   "confirmed": false,
+   "note": "아직 공지 전. 2026년은 발표논문 마감 5/8 → 5/15 연장, 6월 개최.",
+   "related": [
+    {
+     "title": "2026년도 우주학술대회 논문모집(전년 기준)",
+     "source": "KSAS",
+     "url": "https://ksas.or.kr/Conference/ConferenceView.asp?AC=0&CODE=CC20260301"
+    }
+   ],
+   "id": "20594546fb6b5a55",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "conf",
+   "date": "2026-12-10",
+   "source": "한국추진공학회",
+   "title": "2027년도 춘계학술대회",
+   "url": "https://www.kspe.org/",
+   "org": "한국추진공학회(KSPE)",
+   "eventDate": "2027년 5월 하순 예상(제주)",
+   "firstDeadline": null,
+   "confirmed": false,
+   "note": "아직 공지 전. 2026년 춘계는 5/20~22 롯데호텔 제주. 논문 마감일은 공지 후 갱신.",
+   "related": [
+    {
+     "title": "2026년도 학술행사 안내",
+     "source": "KSPE",
+     "url": "https://www.kspe.org/sub7/7_1.php?mode=view&number=2304&page=1&b_name=notice"
+    }
+   ],
+   "id": "13d90c06cd56ab83",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "conf",
+   "date": "2026-12-10",
+   "source": "AIAA",
+   "title": "AIAA SciTech Forum 2028",
+   "url": "https://scitech.aiaa.org/about/future-scitech-dates/",
+   "org": "AIAA",
+   "eventDate": "2028-01-10 ~ 01-14, Orlando",
+   "firstDeadline": "2027-05-20",
+   "confirmed": false,
+   "note": "Call for Papers 미공개. 2027 행사 기준 초록 접수 3월 말 시작·5월 21일 마감.",
+   "related": [],
+   "id": "33922851e4290174",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "conf",
+   "date": "2026-12-10",
+   "source": "AIAA",
+   "title": "AIAA SciTech Forum 2027",
+   "url": "https://scitech.aiaa.org/",
+   "org": "AIAA",
+   "eventDate": "2027-01-11 ~ 01-15, Orlando",
+   "firstDeadline": "2026-05-21",
+   "confirmed": true,
+   "note": "초록 마감 지남. 최종원고 12/1 마감 지남, 조기등록 할인 12/14까지.",
+   "related": [],
+   "id": "588a7ccf085a4c20",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "conf",
+   "date": "2026-12-10",
+   "source": "AIAA",
+   "title": "AIAA ASCEND 2027",
+   "url": "https://www.ascend.events/presenters/submission-guide/",
+   "org": "AIAA",
+   "eventDate": "2027년 (일정 미확인)",
+   "firstDeadline": "2026-10-08",
+   "confirmed": true,
+   "note": "초록 마감 지남. 저자 통보 2027-01-19, 최종원고 2027-04-13.",
+   "related": [],
+   "id": "16f1bbf4b72a098e",
+   "addedAt": "2026-12-10T09:50+09:00"
+  },
+  {
+   "cat": "kari",
+   "date": "2026-12-03",
+   "source": "항우연 공지사항",
+   "title": "한국항공우주연구원 단기 연구지도 여대생 모집 공고",
+   "url": "https://www.kari.re.kr/kor/article/ATCL90a22172e/18763",
+   "summary": "우주발사체·위성·우주탐사 분야별 1명, 8주 인턴(12/28~2/19).",
+   "deadline": "2026-12-09",
+   "id": "59d1ca60a461a4b0",
+   "related": [],
+   "addedAt": "2026-12-10T10:20+09:00"
+  },
+  {
+   "cat": "kari",
+   "date": "2026-11-17",
+   "source": "항우연 공지사항",
+   "title": "대전 우주기술 연구 · 활용 규제자유특구 실증특례 이용자고지",
+   "url": "https://www.kari.re.kr/kor/article/ATCL90a22172e/18752",
+   "summary": "",
+   "deadline": null,
+   "id": "6ebe83288e66b90a",
+   "related": [],
+   "addedAt": "2026-12-10T10:20+09:00"
+  },
+  {
+   "cat": "kari",
+   "date": "2026-10-20",
+   "source": "항우연 연구사업공고",
+   "title": "2026년도 대전규제자유특구 연구개발사업 2차 신규 위탁연구과제 공모",
+   "url": "https://www.kari.re.kr/kor/article/ATCLd4f64ac47/18742",
+   "summary": "인공위성 고압부품 기술기준 정립 연구 1개 과제.",
+   "deadline": "2026-11-03",
+   "id": "742f3064db1dee81",
+   "related": [],
+   "addedAt": "2026-12-10T10:20+09:00"
+  },
+  {
+   "cat": "event",
+   "date": "2026-12-09",
+   "source": "우주항공청",
+   "title": "2027년 신규프로젝트 탐색연구 사전설명회",
+   "url": "https://www.kasa.go.kr/bbs/BBSMSTR_000000000016/view.do?nttId=B000000003806Ou1vP0",
+   "eventDate": "2026-12-16",
+   "eventTime": "13:30~16:30",
+   "place": "대전 KW컨벤션 3층",
+   "summary": "사전등록 없이 현장등록",
+   "id": "75be545d1197a54c",
+   "related": [],
+   "addedAt": "2026-12-10T10:40+09:00"
+  },
+  {
+   "cat": "event",
+   "date": "2026-12-06",
+   "source": "우주항공청",
+   "title": "대한민국 우주수송 컨퍼런스 2026",
+   "url": "https://www.kspacetransport.org/",
+   "eventDate": "2026-12-17",
+   "eventTime": "~ 12-18 (2일간)",
+   "place": "대전컨벤션센터",
+   "summary": "발사체·우주수송 산업 전문가 컨퍼런스, 사전등록 진행 중",
+   "id": "969587005d6d0861",
+   "related": [],
+   "addedAt": "2026-12-10T10:40+09:00"
+  },
+  {
+   "cat": "event",
+   "date": "2026-11-30",
+   "source": "연구개발특구진흥재단·대덕넷",
+   "title": "띵동! 우주항공 협의체 5회차 — 우주산업 투자 확대, 기업 성장의 기회로",
+   "url": "https://www.hellodd.com/news/articleView.html?idxno=114040",
+   "eventDate": "2026-12-10",
+   "eventTime": "15:00",
+   "place": "대덕테크비즈센터 1층 콜라보홀",
+   "summary": "컴퍼니케이·인터그래비티 발표, 패널토의",
+   "id": "9ebdb0d72cf8a63f",
+   "related": [],
+   "addedAt": "2026-12-10T11:25+09:00"
+  },
+  {
+   "cat": "event",
+   "date": "2026-12-10",
+   "source": "AIAA",
+   "title": "AIAA SciTech Forum 2027",
+   "url": "https://scitech.aiaa.org/",
+   "eventDate": "2027-01-11",
+   "eventTime": "~ 01-15",
+   "place": "미국 올랜도",
+   "summary": "조기등록 할인 12/14까지",
+   "id": "4524d88fbc25a326",
+   "related": [],
+   "addedAt": "2026-12-10T11:25+09:00"
+  },
+  {
+   "cat": "event",
+   "date": "2026-12-10",
+   "source": "Commercial Space Week",
+   "title": "Space Mobility Conference 2027 (SpaceCom 공동 개최)",
+   "url": "https://www.spaceagenda.com/event/space-mobility-conference-2027/",
+   "eventDate": "2027-01-12",
+   "eventTime": "~ 01-14",
+   "place": "미국 올랜도",
+   "summary": "우주 물류·궤도상 서비스·대응형 발사",
+   "id": "b4ef489d013ea172",
+   "related": [],
+   "addedAt": "2026-12-10T11:25+09:00"
+  },
+  {
+   "cat": "event",
+   "date": "2026-12-10",
+   "source": "EU·ESA",
+   "title": "19th European Space Conference",
+   "url": "https://www.euspa.europa.eu/newsroom-events/events/19th-european-space-conference",
+   "eventDate": "2027-01-26",
+   "eventTime": "~ 01-27",
+   "place": "벨기에 브뤼셀",
+   "summary": "EU 우주정책 연례 회의",
+   "id": "1ea374e39aa7c309",
+   "related": [],
+   "addedAt": "2026-12-10T11:25+09:00"
+  },
+  {
+   "cat": "event",
+   "date": "2026-12-10",
+   "source": "Space Foundation",
+   "title": "42nd Space Symposium",
+   "url": "https://www.spacefoundation.org/events/space-symposium/",
+   "eventDate": "2027-04-12",
+   "eventTime": "~ 04-15",
+   "place": "미국 콜로라도스프링스",
+   "summary": "등록 진행 중",
+   "id": "5d46d1777ab60b61",
+   "related": [],
+   "addedAt": "2026-12-10T11:25+09:00"
+  },
+  {
+   "cat": "event",
+   "date": "2026-12-10",
+   "source": "IAF",
+   "title": "IAC 2027 (78th International Astronautical Congress)",
+   "url": "https://www.iafastro.org/events/iac/",
+   "eventDate": "2027-09-27",
+   "eventTime": "~ 10-01",
+   "place": "폴란드 포즈난",
+   "summary": "",
+   "id": "ccaa998e5b16f546",
+   "related": [],
+   "addedAt": "2026-12-10T11:25+09:00"
+  },
+  {
+   "cat": "conf",
+   "date": "2026-12-10",
+   "source": "IAF",
+   "title": "IAC 2027 초록 제출",
+   "url": "https://www.iafastro.org/events/iac/",
+   "org": "IAF (IAC)",
+   "eventDate": "2027-09-27 ~ 10-01, 포즈난",
+   "firstDeadline": "2027-02-28",
+   "confirmed": false,
+   "note": "Call for Abstracts 공지 전. IAC 2026은 2/28 마감 → 3/6 연장.",
+   "id": "0e3577f0f65305d8",
+   "related": [],
+   "addedAt": "2026-12-10T11:25+09:00"
+  }
+ ],
+ "roadmap": {
+  "docs": [
+   {
+    "id": "d6",
+    "title": "우주수송 역량 확대 전략 · 제2우주센터 구축계획",
+    "date": "2026-12-09",
+    "body": "제6회 국가우주위원회 사전브리핑",
+    "points": [
+     "2030년대 중반 연 20회 발사 가능한 우주수송 역량 확보",
+     "2030년부터 누리호 추가 발사로 연 2회 이상 다회 발사, 발사수요 관리협의체 구성",
+     "재사용 기술 단계 실증: 2028 시연체 수직이착륙 → 2032 차세대발사체 1단 엔진 기반 수직이착륙 → 2033~ 1단 해상 회수",
+     "제2우주센터: 2028 착수, 2030 설계 완료, 2034 완공"
+    ],
+    "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=580",
+    "link": "보도자료"
+   },
+   {
+    "id": "dnl",
+    "title": "우리 발사체로, 더 큰 우주로 — 누리호 반복 발사 계획",
+    "date": "2026-10-21",
+    "body": "우주항공청 정책브리핑",
+    "points": [
+     "'27~'32년 국가 위성 연 1회 이상 누리호 발사 추진, 누적 성공률 90% 이상 목표",
+     "6차('27) 초소형군집위성 7~11호 · 7차('28) 차세대중형위성 5호 · 8차('29) 달 궤도 통신위성",
+     "9차('30) 저궤도 통신위성 2기 · 10차('30) 소형 달 착륙선",
+     "11차('31) 초소형 위성체계 EO위성 4기 · 12차('32) 다목적실용위성 8호·동반위성 3기",
+     "추가 발사도 적극 검토"
+    ],
+    "url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148974012",
+    "link": "공식발표"
+   },
+   {
+    "id": "dn5",
+    "title": "누리호 5차 발사 성공",
+    "date": "2026-10-07",
+    "body": "우주항공청 보도자료",
+    "points": [
+     "2026년 10월 7일 누리호 5차 발사 성공 — 초소형군집위성 2~6호 5기와 큐브위성 9기 목표 궤도 투입",
+     "2027년 하반기 누리호 6차 발사 목표로 준비",
+     "2032년까지 매년 1회 이상 누리호 발사 추진",
+     "누리호를 민간주도 상업 발사서비스 체제로 전환"
+    ],
+    "url": "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156784534",
+    "link": "보도자료"
+   },
+   {
+    "id": "d5",
+    "title": "대한민국 우주항공 산업육성 전략",
+    "date": "2026-07-03",
+    "body": "제5회 국가우주위원회 의결",
+    "points": [
+     "2035년 글로벌 우주항공 시장 3% 점유 '우주항공 산업강국'",
+     "한국형 저궤도 위성통신망 구축",
+     "2030년 민관협업 소형 달 착륙선 발사",
+     "누리호 반복발사 및 재사용발사체 개발, 남해안 우주항공 벨트"
+    ],
+    "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=437",
+    "link": "보도자료"
+   },
+   {
+    "id": "dk3",
+    "title": "K-스페이스 원팀으로 재사용 차세대발사체 본격 개발",
+    "date": "2026-06-30",
+    "body": "차세대발사체 산·학·연 간담회",
+    "points": [
+     "2031년 발사체 성능검증선 발사",
+     "2032년 달 연착륙 검증선·달 착륙선 발사 — 달 착륙선 자력 발사"
+    ],
+    "url": "https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/view.do?plcyBrfNo=435",
+    "link": "보도자료"
+   },
+   {
+    "id": "dre",
+    "title": "차세대발사체, 재사용발사체로 개발 확정",
+    "date": "2025-12-22",
+    "body": "기획재정부 사업계획 적정성 재검토 의결",
+    "points": [
+     "메탄 추진제 기반 재사용 차세대발사체로 전환",
+     "총사업비 2조 2,921억 원",
+     "2032년 달 착륙선 발사 임무 수행, 재사용발사체 단계적 확보"
+    ],
+    "url": "https://www.kasa.go.kr/bbs/BBSMSTR_000000000010/view.do?nttId=B000000002608Fs8lN0",
+    "link": "보도자료"
+   },
+   {
+    "id": "d26",
+    "title": "2026년 우주항공청 업무계획",
+    "date": "2025-12-12",
+    "body": "우주항공청 발표",
+    "points": [
+     "누리호 5차 발사 및 누리호 반복 발사 일괄계약 추진",
+     "저궤도 위성통신망 확보 타당성 검토(관계부처 협업)",
+     "2026년 국내 주요 위성·발사체 발사 계획 수립"
+    ],
+    "url": "https://www.kasa.go.kr/bbs/BBSMSTR_000000000010/view.do?nttId=B000000002579Ec2zP0",
+    "link": "보도자료"
+   },
+   {
+    "id": "d4",
+    "title": "제4차 우주개발진흥 기본계획('23~'27) 수정계획",
+    "date": "2025-11-25",
+    "body": "제4회 국가우주위원회 확정",
+    "points": [
+     "저비용·고빈도 재사용발사체 개발",
+     "첨단 위성개발 기술 확보, 민간중심 우주개발",
+     "대한민국 우주과학탐사 로드맵 수립",
+     "군 주요 안보위성 및 체계 개발 착수"
+    ],
+    "url": "https://www.kasa.go.kr/prog/bbsArticle/BBSMSTR_000000000010/view.do?bbsId=BBSMSTR_000000000010&nttId=B000000002432Ie6lP9",
+    "link": "보도자료"
+   },
+   {
+    "id": "dv",
+    "title": "우주항공청 비전 및 목표",
+    "date": "2024-05-27",
+    "body": "우주항공청 누리집",
+    "points": [
+     "2045년 우주항공 5대 강국 실현",
+     "정부 예산 1조 5천억 원('27), 국가 투자 100조 원('45)",
+     "우주항공산업 삼각 클러스터 구축('28)"
+    ],
+    "url": "https://www.kasa.go.kr/kor/sub02_01.do",
+    "link": "공식발표"
+   }
+  ],
+  "milestones": [
+   {
+    "year": "2026",
+    "items": [
+     {
+      "t": "누리호 5차 발사 성공 (10.7) — 초소형군집위성 2~6호 궤도 투입",
+      "doc": "dn5"
+     }
+    ]
+   },
+   {
+    "year": "2027",
+    "items": [
+     {
+      "t": "누리호 6차 발사 (하반기 목표) — 초소형군집위성 7~11호",
+      "doc": "dnl"
+     },
+     {
+      "t": "나로우주센터 민간 발사장 1단계 구축·개방",
+      "doc": "d6"
+     },
+     {
+      "t": "고체발사체 개발 완료 (민간 기술이전은 시기 미정)",
+      "doc": "d6"
+     },
+     {
+      "t": "정부 우주항공 예산 1조 5천억 원",
+      "doc": "dv"
+     }
+    ]
+   },
+   {
+    "year": "2028",
+    "items": [
+     {
+      "t": "누리호 7차 발사 — 차세대중형위성 5호",
+      "doc": "dnl"
+     },
+     {
+      "t": "재사용 시연체 저고도 수직이착륙 시험(1단계)",
+      "doc": "d6"
+     },
+     {
+      "t": "제2우주센터 사업 착수",
+      "doc": "d6"
+     },
+     {
+      "t": "우주항공산업 삼각 클러스터 구축",
+      "doc": "dv"
+     }
+    ]
+   },
+   {
+    "year": "2029",
+    "items": [
+     {
+      "t": "누리호 8차 발사 — 달 궤도 통신위성",
+      "doc": "dnl"
+     }
+    ]
+   },
+   {
+    "year": "2030",
+    "items": [
+     {
+      "t": "누리호 9차 발사 — 저궤도 통신위성 2기",
+      "doc": "dnl"
+     },
+     {
+      "t": "누리호 10차 발사 — 소형 달 착륙선",
+      "doc": "dnl"
+     },
+     {
+      "t": "누리호 추가 발사로 연간 2회 이상 다회 발사",
+      "doc": "d6"
+     },
+     {
+      "t": "'발사수요 관리협의체' 구성 — 공공위성 수요와 발사서비스 기업 연계",
+      "doc": "d6"
+     },
+     {
+      "t": "제2우주센터 기본·실시설계 완료",
+      "doc": "d6"
+     }
+    ]
+   },
+   {
+    "year": "2031",
+    "items": [
+     {
+      "t": "누리호 11차 발사 — 초소형 위성체계 EO위성 4기",
+      "doc": "dnl"
+     },
+     {
+      "t": "차세대발사체 1차 발사 — 발사체 성능검증선",
+      "doc": "dk3"
+     }
+    ]
+   },
+   {
+    "year": "2032",
+    "items": [
+     {
+      "t": "누리호 12차 발사 — 다목적실용위성 8호·동반위성 3기",
+      "doc": "dnl"
+     },
+     {
+      "t": "차세대발사체 2차 발사 — 달 연착륙 검증선",
+      "doc": "dk3"
+     },
+     {
+      "t": "차세대발사체 3차 발사 — 달 착륙선",
+      "doc": "dk3"
+     },
+     {
+      "t": "차세대발사체 1단 엔진 기반 수직이착륙 시험(2단계)",
+      "doc": "d6"
+     }
+    ]
+   },
+   {
+    "year": "2033",
+    "items": [
+     {
+      "t": "1단 해상 회수 시험(위성 투입 임무와 병행)",
+      "doc": "d6"
+     }
+    ]
+   },
+   {
+    "year": "2034",
+    "items": [
+     {
+      "t": "고흥 제2우주센터 완공",
+      "doc": "d6"
+     }
+    ]
+   },
+   {
+    "year": "2035",
+    "items": [
+     {
+      "t": "2030년대 중반 연 20회 발사 가능한 수송 역량",
+      "doc": "d6"
+     },
+     {
+      "t": "글로벌 우주항공 시장 3% 점유",
+      "doc": "d5"
+     }
+    ]
+   },
+   {
+    "year": "2045",
+    "items": [
+     {
+      "t": "우주항공 5대 강국 · 국가 투자 100조 원",
+      "doc": "dv"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>태양광·ESS 브리핑</title>
-<meta name="claude:search" content="태양광과 ESS를 전력수요 관점에서 모아 보는 모바일 앱 스타일 브리핑. 국내·해외 소식과 한화·국내외 기업 기사, 송배전·발전·태양광·ESS 주요 종목 시세와 세계 태양광 업체 시총 순위·수주잔고, 포럼·전시·학회 일정, 전력수급 수치와 덕커브 개념도, 정부 재생에너지·ESS 로드맵을 하늘색 히어로 카드와 하단 탭 바로 보여준다.">
-<meta name="theme-color" content="#1677e8">
+<title>발사체 브리핑</title>
+<meta name="claude:search" content="발사체 국내·해외 뉴스, 한화에어로스페이스 기사, 우주항공청·항우연 공지, 나라장터 공고, 학회 논문 마감과 행사 일정을 한곳에서 봅니다.">
+<meta name="theme-color" content="#f37321">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="태양광·ESS 브리핑">
+<meta name="apple-mobile-web-app-title" content="발사체 브리핑">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* VOICE: 동료와 함께 보는 에너지 모바일 앱 — 깔끔하고 친절하게
-   IDEA: 커뮤니티 앱 홈 화면 — 히어로 카드 + 섹션 카드 + 하단 탭 바 (발사체 브리핑 자매 앱)
-   PICTURE: 하늘색 히어로 위로 해, 태양광 패널, 충전 중인 배터리
-   COLOUR and TYPE: 흰 바탕·쿨그레이 면, 하늘색 주색, 햇빛 노랑 강조 / Pretendard
+/* VOICE: 사내 동료용 모바일 앱 — 깔끔하고 친절하게
+   IDEA: 커뮤니티 앱 홈 화면 — 히어로 카드 + 섹션 카드 + 하단 탭 바
+   PICTURE: 오렌지 히어로 카드 위로 솟는 발사체와 궤적
+   COLOUR and TYPE: 흰 바탕·웜그레이 면, 한화 오렌지 주색 / Pretendard
    LAYOUT: 520px 앱 셸 가운데 정렬, 하단 고정 탭 */
-:root{color-scheme:light dark;--bg:light-dark(#f4f7fb,#0e1319);--card:light-dark(#fff,#18202a);--ink:light-dark(#14202e,#e9eef5);--sub:light-dark(#67717e,#9aa6b4);--line:light-dark(#e6ebf1,#28323e);--pri:light-dark(#1468d6,#6cb2ff);--pri-bg:light-dark(#e8f2ff,#132a45);--sun:#ffc21a;--sun-ink:light-dark(#9a6a00,#ffd257);--sun-bg:light-dark(#fff6da,#3a2f0c);--hot:#e5484d;--shadow:light-dark(0 1px 2px rgba(17,24,39,.04),0 2px 10px rgba(17,24,39,.06),0 0 0 transparent)}
+:root{color-scheme:light dark;--bg:light-dark(#f7f5f3,#141110);--card:light-dark(#fff,#1f1a17);--ink:light-dark(#1a1714,#f1ece7);--sub:light-dark(#76706a,#a8a09a);--line:light-dark(#ece7e2,#332b26);--pri:light-dark(#e8600f,#ff9a52);--pri-bg:light-dark(#fff1e6,#33200f);--hot:#d9480f;--shadow:light-dark(0 1px 2px rgba(17,24,39,.04),0 2px 10px rgba(17,24,39,.06),0 0 0 transparent)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
@@ -29,9 +29,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;color:inherit}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.6M12 19.4V22M2 12h2.6M19.4 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
-<symbol id="bat" viewBox="0 0 24 24"><rect x="3" y="6.5" width="16" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="19.6" y="10" width="2" height="4" rx=".8" fill="currentColor"/><path d="M11.8 8.6l-3 4.2h2.6l-.9 3.4 3.4-4.6h-2.7z" fill="currentColor"/></symbol>
-<symbol id="pv" viewBox="0 0 24 24"><path d="M5 5h14l2.5 10H2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 5v10M3.8 10h16.4M8.5 5l-1.2 10M15.5 5l1.2 10" stroke="currentColor" stroke-width="1.2"/><path d="M12 15v4M8 19.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+<symbol id="lv" viewBox="0 0 24 24"><path d="M12 1.5c1.7 1.4 2.6 3.4 2.6 5.6v10.4H9.4V7.1c0-2.2.9-4.2 2.6-5.6z" fill="currentColor"/><rect x="9.4" y="11.2" width="5.2" height="0.9" fill="currentColor" opacity=".35"/><path d="M9.4 13.5L6.6 17.3v1.4h2.8zM14.6 13.5l2.8 3.8v1.4h-2.8z" fill="currentColor" opacity=".75"/><path d="M10.2 18.7h3.6l-.6 1.6h-2.4z" fill="currentColor"/><path d="M12 20.6c.9 0 1.3 1 0 2.9-1.3-1.9-.9-2.9 0-2.9z" fill="#ffb25c"/></symbol>
 </defs></svg>
 <div class="app">
 <style>
@@ -44,54 +42,57 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;color:inherit}
 .ib:focus-visible,.tb button:focus-visible,.chip:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 </style>
 <header class="top">
- <div class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1677e8"/><use href="#sun" x="5" y="5" width="18" height="18" style="color:#ffc21a"/></svg>태양광·ESS <span>브리핑</span></div>
+ <div class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#f37321"/><use href="#lv" x="4" y="3" width="20" height="22" style="color:#fff"/></svg>발사체 <span>브리핑</span></div>
  <button class="ib" id="searchBtn" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </header>
 
 <style>
 .sbox{display:none;padding:0 18px 8px}.sbox.on{display:block}
-.sbox input{width:100%;font-size:16px;font-family:inherit;padding:12px 14px;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+.sbox input{width:100%;font:16px inherit;font-family:inherit;padding:12px 14px;min-height:46px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
 .sbox input:focus{outline:2px solid var(--pri);border-color:transparent}
 main{padding:4px 18px 0}
 .view{display:none}.view.on{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 </style>
-<div class="sbox" id="sbox"><input id="q" type="search" placeholder="ESS, 한화큐셀, 인터솔라…" aria-label="전체 검색"></div>
+<div class="sbox" id="sbox"><input id="q" type="search" placeholder="누리호, 메탄엔진, SpaceX…" aria-label="전체 검색"></div>
 <main>
 
 <style>
-.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 18px;color:#fff;background:linear-gradient(150deg,#3aa0ff 0%,#1677e8 55%,#0f5cc4 100%);box-shadow:0 10px 30px rgba(22,119,232,.28)}
-.hero svg.art{position:absolute;right:-6px;top:-6px;width:150px;height:150px;pointer-events:none}
-.hero h1,.hero p,.eye{padding-right:104px}
-.eye{font-size:12px;font-weight:700;opacity:.8}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 20px 18px;color:#fff;background:linear-gradient(135deg,#f37321 0%,#ef5f1a 55%,#e14b12 100%);box-shadow:0 10px 30px rgba(243,115,33,.3)}
+.hero svg.orb{position:absolute;right:-8px;top:-18px;width:140px;height:154px;pointer-events:none}
+.hero h1,.hero p,.eye{padding-right:96px}
+.eye{font-size:12px;font-weight:700;letter-spacing:.06em;opacity:.75}
 .hero h1{font-size:24px;line-height:1.25;margin:6px 0 4px;letter-spacing:-.02em;position:relative;text-wrap:balance}
-.hero p{margin:0;font-size:14px;opacity:.85;position:relative}
+.hero p{margin:0;font-size:14px;opacity:.8;position:relative}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px;position:relative}
 .stat{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:14px;padding:10px 12px;cursor:pointer;border:0;color:#fff;text-align:left}
 .stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
-.stat span{font-size:12px;opacity:.88;white-space:nowrap}
+.stat span{font-size:12px;opacity:.85;white-space:nowrap}
 </style>
 <section class="view on" id="v-home">
  <div class="hero">
-  <svg class="art" viewBox="0 0 150 150" aria-hidden="true">
-   <circle cx="104" cy="40" r="30" fill="rgba(255,226,120,.25)"/>
-   <circle cx="104" cy="40" r="18" fill="#ffc21a"/>
-   <g stroke="#ffd257" stroke-width="3" stroke-linecap="round" opacity=".9"><path d="M104 8v6M104 66v6M72 40h6M130 40h6M81 17l4 4M123 59l4 4M81 63l4-4M123 21l4-4"/></g>
-   <g transform="translate(40 86) skewX(-14)">
-    <rect width="78" height="34" rx="3" fill="#0d3f86" stroke="#bfe0ff" stroke-width="1.5"/>
-    <path d="M19.5 0v34M39 0v34M58.5 0v34M0 11.3h78M0 22.6h78" stroke="#6fb4ff" stroke-width="1"/>
-    <path d="M4 3h22" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
-   </g>
-   <path d="M68 120v14M92 120v14" stroke="#bfe0ff" stroke-width="3"/>
-   <g transform="translate(116 104)"><rect width="22" height="38" rx="4" fill="#fff"/><rect x="7" y="-3" width="8" height="4" rx="1" fill="#fff"/><rect x="3" y="14" width="16" height="21" rx="2" fill="#2fd07a"/><path d="M12 17l-4 7h4l-1 6 5-8h-4z" fill="#fff"/></g>
-  </svg>
-  <div class="eye">태양광 · ESS · 전력수요</div>
-  <h1>오늘의 에너지 브리핑</h1>
+  <svg class="orb" viewBox="0 0 220 240" aria-hidden="true">
+  <path d="M-10 235 C 60 225, 120 170, 150 40" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <circle cx="196" cy="34" r="2.5" fill="#fff"/><circle cx="62" cy="40" r="1.8" fill="#fff" opacity=".8"/><circle cx="208" cy="120" r="1.6" fill="#fff" opacity=".7"/>
+  <g transform="translate(150 118) rotate(18)">
+  <ellipse cx="0" cy="92" rx="22" ry="44" fill="rgba(255,226,190,.35)"/>
+  <path d="M0 70 C 12 88, 9 112, 0 134 C -9 112, -12 88, 0 70z" fill="#ffd9a8"/>
+  <path d="M0 72 C 6 84, 5 100, 0 112 C -5 100, -6 84, 0 72z" fill="#fff"/>
+  <path d="M0 -62 C 9 -54, 13 -42, 13 -28 V 52 H -13 V -28 C -13 -42, -9 -54, 0 -62z" fill="#fff"/>
+  <path d="M0 -62 C 9 -54, 13 -42, 13 -28 H -13 C -13 -42, -9 -54, 0 -62z" fill="#ffe3cc"/>
+  <rect x="-13" y="-2" width="26" height="3" fill="#f37321" opacity=".55"/>
+  <rect x="-13" y="22" width="26" height="2" fill="#f37321" opacity=".35"/>
+  <path d="M-13 30 L -26 50 V 58 H -13z M13 30 L 26 50 V 58 H 13z" fill="#ffe3cc"/>
+  <path d="M-9 52 H 9 L 6 64 H -6z" fill="#5a2a0d" opacity=".55"/>
+  <circle cx="0" cy="-14" r="4.5" fill="#f37321" opacity=".5"/>
+  </g></svg>
+  <div class="eye">LAUNCH VEHICLE BRIEFING</div>
+  <h1>오늘의 발사체 브리핑</h1>
   <p id="upd"></p>
   <div class="stats">
    <button class="stat" data-go="news"><b id="st-new">0</b><span>최근 3일 소식</span></button>
-   <button class="stat" data-go="sched"><b id="st-due">0</b><span>120일 내 포럼·학회</span></button>
-   <button class="stat" data-go="demand"><b id="st-peak">–</b><span>겨울 피크 전망</span></button>
+   <button class="stat" data-go="sched"><b id="st-due">0</b><span>30일 내 일정</span></button>
+   <button class="stat" data-go="notice"><b id="st-not">0</b><span>공고·공지</span></button>
   </div>
  </div>
  <div id="home"></div>
@@ -105,13 +106,14 @@ main{padding:4px 18px 0}
 .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .row{display:block;padding:14px 16px;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.meta{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--sub);flex-wrap:wrap}
-.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--pri-bg);color:var(--pri);white-space:nowrap}
+.row:active{background:var(--pri-bg)}
+.meta{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:6px;background:var(--pri-bg);color:var(--pri);white-space:nowrap}
 .tag.int{background:light-dark(#eef7f1,#16302a);color:light-dark(#1d7a48,#6fd3a0)}
-.tag.co{background:var(--sun-bg);color:var(--sun-ink)}
+.tag.hw{background:light-dark(#f1f0ee,#2b2622);color:light-dark(#4a4440,#d6cfc9)}
 .tt{display:block;font-weight:650;font-size:16px;line-height:1.42;margin-top:4px;letter-spacing:-.01em}
-.org{margin:3px 0 0;font-size:13px;color:var(--sub);font-style:italic}
-.sm{margin:5px 0 0;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.org{margin:3px 0 0;font-size:12.5px;color:var(--sub);font-style:italic}
+.sm{margin:5px 0 0;font-size:14px;color:var(--sub);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rel{margin-top:8px}
 .rel summary{list-style:none;cursor:pointer;font-size:13px;font-weight:600;color:var(--pri);display:inline-flex;align-items:center;gap:4px;min-height:30px}
 .rel summary::-webkit-details-marker{display:none}
@@ -122,19 +124,17 @@ main{padding:4px 18px 0}
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
 .dcard{flex:0 0 72%;max-width:260px;scroll-snap-align:start;background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:14px 16px;display:flex;flex-direction:column;gap:6px}
 .dtop{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.dtop>*{white-space:nowrap;flex:none}
-.dtop .k{font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-bg);padding:2px 7px;border-radius:6px;margin-right:auto}
-.mini{width:22px;height:22px;color:var(--sun-ink)}
+.dtop .k{font-size:11.5px;font-weight:700;color:var(--pri);background:var(--pri-bg);padding:2px 7px;border-radius:6px;margin-right:auto}
+.mini{width:24px;height:24px;color:var(--pri);opacity:.9;flex:none}
 .dd{align-self:flex-start;font-weight:800;font-size:13px;padding:3px 9px;border-radius:999px;background:var(--hot);color:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dd.est{background:transparent;color:var(--hot);box-shadow:inset 0 0 0 1.5px var(--hot)}
 .dd.past{background:var(--line);color:var(--sub)}
-.dd.wait{background:var(--sun-bg);color:var(--sun-ink)}
-.dd.dl{background:#7c3aed}
+.dd.wait{background:var(--pri-bg);color:var(--pri)}
 .dcard .tt{font-size:15px;margin:0}
-.dcard .sub{font-size:13px;color:var(--sub)}
+.dcard .sub{font-size:12.5px;color:var(--sub)}
 .dcard .when{font-size:14px;font-weight:700;color:var(--pri);font-variant-numeric:tabular-nums}
+.dtop>*{white-space:nowrap;flex:none}
 .meta .dd{font-size:12px;padding:2px 8px;margin-right:2px}
-.kv{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--sub);margin-top:5px}
-.kv b{color:var(--ink);font-weight:600}
 </style>
 
 <section class="view" id="v-list">
@@ -142,72 +142,26 @@ main{padding:4px 18px 0}
  <style>
  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 12px;padding:0 18px}
  .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--sub);font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
- .chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:light-dark(#fff,#0e1319)}
+ .chip[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:light-dark(#fff,#141110)}
  .chip .n{font-weight:500;opacity:.75;margin-left:3px}
+ .ci{display:flex;gap:12px;align-items:flex-start}
+ .ci .dd{flex:none;margin-top:2px;min-width:84px;text-align:center}
+ .kv{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:var(--sub);margin-top:5px}
+ .kv b{color:var(--ink);font-weight:600}
  </style>
  <div class="chips" id="chips"></div>
  <div class="card" id="list"></div>
 </section>
 
-<section class="view" id="v-demand">
- <div class="sh" style="margin-top:6px"><h2>전력수요로 보기</h2></div>
- <p class="rdesc">태양광이 낮 수요를 얼마나 덜어주고, ESS가 그 전기를 어디로 옮기는지 한 화면에서 봅니다. 수치는 <b>기후에너지환경부 발표</b> 기준이며 각 줄의 출처를 누르면 원문이 열립니다.</p>
- <div id="dem"></div>
-</section>
-<style>
-.rdesc{margin:-4px 0 12px;font-size:14px;color:var(--sub)}
-.rdesc b{color:var(--pri)}
-.fig{position:relative;height:250px;margin:6px 4px 0}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;padding:8px 14px 2px;font-size:13px;color:var(--sub)}
-.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
-.cap{margin:6px 14px 12px;font-size:13.5px;color:var(--sub);line-height:1.6}
-.cap b{color:var(--ink)}
-.drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px;border-top:1px solid var(--line);align-items:baseline}
-.drow:first-child{border-top:0}
-.drow .k{font-weight:650;font-size:15px}
-.drow .v{font-weight:800;font-size:17px;color:var(--pri);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
-.drow .n{grid-column:1/-1;font-size:13px;color:var(--sub)}
-.drow .n a{color:var(--pri);font-weight:600;white-space:nowrap}
-.bars{padding:12px 16px 14px;display:grid;gap:10px}
-.bar{display:grid;grid-template-columns:7.4em minmax(0,1fr) 4.8em;gap:10px;align-items:center;font-size:13.5px}
-.bar .tr{height:14px;border-radius:7px;background:var(--pri-bg);overflow:hidden}
-.bar .fl{height:100%;border-radius:7px;background:var(--pri)}
-.bar .fl.m{background:#2fb36a}
-.bar b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.bar span{color:var(--sub);white-space:nowrap}
-.goal{position:relative;height:6px;margin:2px 0 0}
-</style>
-
-<section class="view" id="v-market">
- <div class="sh" style="margin-top:6px"><h2>시장 · 주가와 순위</h2></div>
- <div class="chips" id="mchips"></div>
- <div id="mkt"></div>
-</section>
-<style>
-.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line)}
-.qrow:first-child{border-top:0}
-.qrow b{font-weight:650;font-size:15px}
-.qrow div>span{display:block;font-size:12.5px;color:var(--sub)}
-.qv{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.qv b{display:block;font-size:15px;font-weight:700}
-.ch{font-size:13px;font-weight:700;color:var(--sub)}.ch.up{color:#e5484d}.ch.dn{color:#2f6fe4}
-.mnote{margin:8px 16px 12px;font-size:12.5px;color:var(--sub)}.mnote a{color:var(--pri);font-weight:600}
-.rk{display:grid;grid-template-columns:1.8em minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line)}
-.rk:first-child{border-top:0}
-.rk .no{font-weight:800;color:var(--pri);font-variant-numeric:tabular-nums;text-align:center}
-.rt b{font-size:15px;font-weight:650;margin-right:6px}.rt span{font-size:12.5px;color:var(--sub)}.rt a{color:var(--pri);font-weight:600}
-.rk .tr{height:8px;border-radius:4px;background:var(--pri-bg);overflow:hidden;margin:5px 0 2px}
-.rk .fl{height:100%;border-radius:4px;background:var(--pri)}.rk .fl.m{background:#2fb36a}
-.rn{display:block;font-size:12.5px;color:var(--sun-ink);font-weight:600}
-</style>
 <section class="view" id="v-road">
- <div class="sh" style="margin-top:6px"><h2>재생에너지·ESS 로드맵</h2></div>
- <p class="rdesc"><b>정부 공식 발표</b>와 <b>12차 전기본 잠정안</b>(총괄위 공개, 정부안 아님)을 구분해 표시합니다. 태그를 누르면 원문이 열립니다.</p>
+ <div class="sh" style="margin-top:6px"><h2>국가 우주 로드맵</h2></div>
+ <p class="rdesc"><b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.</p>
  <div class="chips" id="rchips"></div>
  <div id="road"></div>
 </section>
 <style>
+.rdesc{margin:-4px 0 12px;font-size:13.5px;color:var(--sub)}
+.rdesc b{color:var(--pri)}
 .tl{position:relative;padding-left:22px}
 .tl::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--pri),var(--pri-bg))}
 .yr{position:relative;margin-bottom:14px}
@@ -217,15 +171,30 @@ main{padding:4px 18px 0}
 .ms{background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:4px 14px}
 .mi{display:flex;gap:10px;align-items:baseline;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);font-size:15px;font-weight:600}
 .mi:first-child{border-top:0}
-.mi a{flex:none;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-bg);padding:2px 7px;border-radius:6px;white-space:nowrap}
-.mi a.dr{background:var(--sun-bg);color:var(--sun-ink)}
-.doc .pts{margin:8px 0 0;padding-left:18px;font-size:14px}
+.mi a{flex:none;font-size:11.5px;font-weight:700;color:var(--pri);background:var(--pri-bg);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.doc .pts{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--ink)}
 .doc .pts li{margin:3px 0}
-.doc .src{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--sub);margin-top:8px}
-.doc .lk{margin-left:auto;font-weight:700;color:var(--pri)}
-.foot{margin:26px 4px 8px;font-size:13px;color:var(--sub);line-height:1.6}
+.doc .src{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:8px}
+.doc .src b{color:var(--pri);font-weight:700}
+.lvsvg{display:block;width:100%;height:auto}
+.fig{padding:12px 8px}
+.spec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:14px}
+.spec dt{color:var(--sub);white-space:nowrap}
+.spec dd{margin:0}
+.vab{margin:6px 8px 4px;font-size:13px;color:var(--sub);line-height:1.6}
+.vab b{color:#c2410c}
+.sat{display:flex;gap:14px;align-items:flex-start}
+.sic{width:44px;height:44px;flex:none;background:var(--pri-bg);border-radius:12px;padding:6px}
+.reach{display:grid;gap:6px;padding:8px 10px 4px;border-top:1px solid var(--line);margin-top:6px}
+.reach div{display:flex;gap:10px;font-size:13.5px}
+.reach b{min-width:76px;color:var(--pri)}
+.reach span{color:var(--sub)}
+.doc .lk{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--pri)}
 </style>
-<p class="foot">노란 '일정 공지 대기'는 날짜가 아직 발표되지 않은 행사입니다. 주가는 하루 두 번 갱신되는 지연 시세로 투자 판단용이 아닙니다. 기사 요약은 원문을 직접 요약한 것입니다.</p>
+<style>
+.foot{margin:26px 4px 8px;font-size:12.5px;color:var(--sub);line-height:1.6}
+</style>
+<p class="foot">점선 D-day는 공지 전 예상 일정입니다.</p>
 </main>
 
 <style>
@@ -237,171 +206,193 @@ main{padding:4px 18px 0}
 </style>
 <nav class="tb" aria-label="메뉴"><div id="tb">
  <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>홈</button>
- <button data-go="news"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#pv"/></svg>소식</button>
- <button data-go="market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>시장</button>
+ <button data-go="news"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lv"/></svg>발사체</button>
+ <button data-go="hanwha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 9h8M8 13h8M8 16.5h5"/></svg>우리 회사</button>
+ <button data-go="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>공고</button>
  <button data-go="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="15.5" cy="15" r="1.4" fill="currentColor"/></svg>일정</button>
- <button data-go="demand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3 0 3-6 6-6s3 9 6 9 3-7 6-7"/><path d="M3 20h18"/></svg>수요</button>
- <button data-go="roadmap"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#bat"/></svg>로드맵</button>
+ <button data-go="roadmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><circle cx="18" cy="8" r="1.6" fill="currentColor"/></svg>로드맵</button>
 </div></nav>
 </div>
 
 <script>
 {
+const SPACE=/우주|발사체|누리호|위성|나로|고흥|순천사업장|KSAT|콩스버그|HLV|궤도|달 착륙|메탄엔진|우주항공청|우주청/;
+const isSpace=x=>{if(SPACE.test(x.title))return true;const r=x.related||[],n=r.filter(z=>SPACE.test(z.title)).length;return n>=2&&n>=r.length/2};
 const VIEWS={
- news:{t:'태양광·ESS 소식',chips:[['kr','국내'],['intl','해외'],['hanwha','한화'],['krco','국내 기업'],['glco','해외 기업'],['policy','정책·입찰']]},
- sched:{t:'포럼·학회 일정',chips:[['sched','전체'],['forum','포럼·전시'],['conf','국내 학회'],['iconf','해외 학회'],['dl','초록·논문 마감']]}
+ news:{t:'발사체 소식',chips:[['kr','국내'],['intl','해외']]},
+ hanwha:{t:'한화에어로스페이스',chips:[['hw-space','우주'],['hw-other','우주 외']]},
+ notice:{t:'공고·공지',chips:[['kasa','우주항공청'],['kari','항우연'],['g2b','나라장터'],['etc','기타']]},
+ sched:{t:'다가오는 일정',chips:[['sched','전체'],['event','행사'],['conf','학회'],['dl','공고 마감']]}
 };
-const TAGN={hanwha:'한화',krco:'국내 기업',glco:'해외 기업'};
-const CATN={kr:'국내',intl:'해외',corp:'기업',policy:'정책',event:'행사',conf:'학회'};
+const CATN={kr:'국내',intl:'해외',hanwha:'한화',kasa:'우주청',kari:'항우연',g2b:'나라장터',conf:'학회',event:'행사'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https?:\/\//.test(String(u||''))?esc(u):'#';
 const $=id=>document.getElementById(id);
-let items=[],updatedAt='',view='home',sub={news:'kr',sched:'sched'},demand=null,road={docs:[],milestones:[]},rsub='tl',market=null,msub='kr';
+let items=[],updatedAt='',view='home',sub={news:'kr',hanwha:'hw-space',notice:'kasa',sched:'sched'};
 
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 function dday(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');if(!m)return null;return Math.round((new Date(+m[1],m[2]-1,+m[3])-today())/864e5)}
-const dl=x=>x.cat==='policy'?x.deadline:x.eventDate;
-const kind=x=>x.cat==='conf'?'학회':x.kind==='forum'?'포럼':'전시';
-const schedable=x=>x.cat==='event'||x.cat==='conf';
-const upcoming=x=>{if(!schedable(x))return false;const d=dl(x);if(!/^\d{4}-\d{2}-\d{2}/.test(d||''))return true;const n=dday(d),e=x.endDate?dday(x.endDate):n;return n>=0||(e!==null&&e>=0)};
-function ddTag(s,end){const n=dday(s);if(n===null)return '<span class="dd wait">일정 공지 대기</span>';const e=end?dday(end):n;if(n<0&&e>=0)return '<span class="dd">진행 중</span>';if(n<0)return '<span class="dd past">종료</span>';return `<span class="dd">${n===0?'D-DAY':'D-'+n}</span>`}
-const WD='일월화수목금토';
-const dlTag=x=>{if(x.cat!=='conf'||!x.firstDeadline)return '';const n=dday(x.firstDeadline);return n!==null&&n>=0?`<span class="dd dl">초록 마감 ${n===0?'D-DAY':'D-'+n}</span>`:''};
-function md(s){const m=/^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(s||'');if(!m)return esc(s||'');const d=new Date(+m[1],m[2]-1,+m[3]);return `${+m[2]}/${+m[3]} (${WD[d.getDay()]})${esc(m[4]||'')}`}
-function span(a,b){if(!b||b===a)return md(a);const m=/^\d{4}-(\d{2})-(\d{2})/.exec(b);return md(a)+' ~ '+(m?`${+m[1]}/${+m[2]}`:esc(b))}
+// 일정: 행사일(event), 논문 최초 제출(conf), 공고 마감(g2b·kari·kasa)
+const dl=x=>x.cat==='event'?x.eventDate:x.cat==='conf'?x.firstDeadline:x.deadline;
+const kind=x=>x.cat==='event'?'행사':x.cat==='conf'?'논문':'마감';
+const upcoming=x=>{if(!['event','conf','g2b','kari','kasa'].includes(x.cat))return false;if(x.cat==='conf'&&!x.firstDeadline)return true;const n=dday(dl(x));return n!==null&&n>=0};
+function ddTag(s,est){const n=dday(s);if(n===null)return '<span class="dd wait">공지 대기</span>';if(n<0)return '<span class="dd past">마감</span>';return `<span class="dd${est?' est':''}">${est?'예상 ':''}${n===0?'D-DAY':'D-'+n}</span>`}
 function fmtD(s){const m=/^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(s||'');if(!m)return esc(s);if(!m[3])return `${m[1]}.${+m[2]}`;const n=dday(s);return n===0?'오늘':n===-1?'어제':`${+m[2]}.${+m[3]}`}
-const tagCls=x=>x.cat==='intl'||x.tag==='glco'?'tag int':x.cat==='corp'?'tag co':'tag';
-const label=x=>x.cat==='corp'?(TAGN[x.tag]||'기업'):CATN[x.cat]||'';
+const WD='일월화수목금토';
+function md(s){const m=/^(\d{4})-(\d{2})-(\d{2})(.*)$/.exec(s||'');if(!m)return esc(s||'');const d=new Date(+m[1],m[2]-1,+m[3]);return `${+m[2]}/${+m[3]} (${WD[d.getDay()]})${esc(m[4]||'')}`}
+function ymd(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');if(!m)return esc(s||'');const d=new Date(+m[1],m[2]-1,+m[3]);return `${m[1]}.${+m[2]}.${+m[3]} (${WD[d.getDay()]})`}
+function shortSrc(x){const s=x.cat==='conf'?(x.org||''):x.cat==='g2b'?(x.agency||''):(x.source||'');return s.replace(/우주항공청(\s*(보도자료|공지사항|사업공고))?/,'우주청').replace('한국항공우주연구원','항우연').replace(/항우연\s*(공지사항|연구사업공고)/,'항우연').replace(/\(.*\)/,'').trim()}
+const tagCls=c=>c==='intl'?'tag int':c==='hanwha'?'tag hw':'tag';
 function rel(r){if(!r||!r.length)return '';return `<details class="rel"><summary>관련 기사 ${r.length}건 ›</summary><ul>${r.map(x=>`<li><a href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> · ${esc(x.source)}</li>`).join('')}</ul></details>`}
 function newsRow(x,showCat){
- return `<div class="row"><div class="meta">${showCat?`<span class="${tagCls(x)}">${label(x)}</span>`:''}<span>${esc(x.source)}</span><span>·</span><span>${fmtD(x.date)}</span></div>
+ return `<div class="row"><div class="meta">${showCat?`<span class="${tagCls(x.cat)}">${CATN[x.cat]}</span>`:''}<span>${esc(x.source)}</span><span>·</span><span>${fmtD(x.date)}</span></div>
  <a class="tt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${x.orig?`<p class="org">${esc(x.orig)}</p>`:''}${x.summary?`<p class="sm">${esc(x.summary)}</p>`:''}${rel(x.related)}</div>`;
 }
-function policyRow(x){
- const dl=x.deadline?`<div class="kv"><span>마감 <b>${md(x.deadline)}</b></span></div>`:x.est?`<div class="kv"><span>일정 <b>${esc(x.est)}</b></span></div>`:'';
- return `<div class="row"><div class="meta"><span class="tag">${esc(x.org||'정책')}</span><span>${fmtD(x.date)}</span></div>
- <a class="tt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>${dl}${x.summary?`<p class="sm">${esc(x.summary)}</p>`:''}${rel(x.related)}</div>`;
+function confRow(x){
+ return `<div class="row"><div><div class="meta">${ddTag(x.firstDeadline,!x.confirmed)}<span>${esc(x.org)}</span></div>
+ <a class="tt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+ <div class="kv"><span>최초 제출 <b>${x.firstDeadline?md(x.firstDeadline)+(x.confirmed?'':' (추정)'):'공지 후 갱신'}</b></span><span>행사 <b>${esc(x.eventDate)}</b></span></div>
+ ${x.note?`<p class="sm">${esc(x.note)}</p>`:''}${rel(x.related)}</div></div>`;
+}
+function bidRow(x){
+ return `<div class="row"><div><div class="meta">${ddTag(x.deadline,false)}<span>${esc(x.agency)}</span><span>·</span><span>${esc(x.bidNo)}</span></div>
+ <a class="tt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+ <div class="kv"><span>마감 <b>${x.deadline?md(x.deadline):'확인 필요'}</b></span>${x.summary?`<span>${esc(x.summary)}</span>`:''}</div>${rel(x.related)}</div></div>`;
 }
 function eventRow(x){
- const t=x.cat==='conf'&&!x.intl&&x.org&&!x.title.includes(x.org)?x.org+' '+x.title:x.title;
- const when=/^\d{4}-\d{2}-\d{2}/.test(x.eventDate||'')?span(x.eventDate,x.endDate):esc(x.eventDate||'공지 대기');
- const sub=x.cat==='conf'?`<span>논문 제출 <b>${x.firstDeadline?md(x.firstDeadline)+(x.confirmed?'':' (추정)'):'공지 후 갱신'}</b></span>`:'';
- return `<div class="row"><div class="meta">${ddTag(x.eventDate,x.endDate)}${dlTag(x)}<span class="tag${x.cat==='conf'?' co':''}">${kind(x)}${x.field?' · '+esc(x.field):''}</span><span>${esc(x.org||x.source)}</span></div>
- <a class="tt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(t)}</a>
- <div class="kv"><span>일시 <b>${when}</b></span>${x.place?`<span>장소 <b>${esc(x.place)}</b></span>`:''}${sub}</div>${x.summary||x.note?`<p class="sm">${esc(x.summary||x.note)}</p>`:''}</div>`;
+ return `<div class="row"><div><div class="meta">${ddTag(x.eventDate,false)}<span>${esc(x.source)}</span></div>
+ <a class="tt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+ <div class="kv"><span>일시 <b>${md(x.eventDate)}${x.eventTime?' '+esc(x.eventTime.replace(/(\d{4})-(\d{2})-(\d{2})/,(a,y,m,d)=>+m+'/'+ +d).replace(/~ (\d{2})-(\d{2})/,(a,m,d)=>'~ '+ +m+'/'+ +d)):''}</b></span>${x.place?`<span>장소 <b>${esc(x.place)}</b></span>`:''}</div>
+ ${x.summary?`<p class="sm">${esc(x.summary)}</p>`:''}</div></div>`;
 }
-const rowFor=(x,c)=>schedable(x)?eventRow(x):x.cat==='policy'?policyRow(x):newsRow(x,c);
+function noticeRow(x){
+ return `<div class="row"><div><div class="meta">${x.deadline?ddTag(x.deadline,false):''}<span>${esc(x.source)}</span><span>·</span><span>${fmtD(x.date)}</span></div>
+ <a class="tt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>
+ ${x.deadline?`<div class="kv"><span>마감 <b>${md(x.deadline)}</b></span></div>`:''}${x.summary?`<p class="sm">${esc(x.summary)}</p>`:''}</div></div>`;
+}
+const rowFor=(x,c)=>x.cat==='conf'?confRow(x):x.cat==='g2b'?bidRow(x):x.cat==='event'?eventRow(x):x.cat==='kari'?noticeRow(x):newsRow(x,c);
 const byDate=a=>a.sort((x,y)=>String(y.date).localeCompare(String(x.date)));
-const dueKey=x=>{const n=dday(dl(x));return n===null?5000:n<0?(x.endDate&&dday(x.endDate)>=0?-1:10000-n):n};
+const dueKey=x=>{const n=dday(dl(x));return n===null?5000:n<0?10000-n:n};
 const byDue=a=>a.sort((x,y)=>dueKey(x)-dueKey(y));
-const of=c=>['hanwha','krco','glco'].includes(c)?items.filter(x=>x.cat==='corp'&&x.tag===c)
- :c==='sched'?items.filter(upcoming):c==='forum'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='conf'?items.filter(x=>x.cat==='conf'&&!x.intl&&upcoming(x)):c==='iconf'?items.filter(x=>x.cat==='conf'&&x.intl&&upcoming(x)):c==='dl'?items.filter(x=>x.cat==='conf'&&x.firstDeadline&&dday(x.firstDeadline)>=0):items.filter(x=>x.cat===c);
-const match=(x,q)=>[x.title,x.orig,x.source,x.summary,x.org,x.note,x.place,...(x.related||[]).map(r=>r.title)].join(' ').toLowerCase().includes(q);
+const isKasa=x=>/우주항공청|우주청/.test(x.source||'');
+const of=c=>c==='hw-space'?items.filter(x=>x.cat==='hanwha'&&isSpace(x)):c==='hw-other'?items.filter(x=>x.cat==='hanwha'&&!isSpace(x))
+ :c==='sched'?items.filter(upcoming):c==='dl'?items.filter(x=>['g2b','kari','kasa'].includes(x.cat)&&upcoming(x))
+ :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='kasa'?items.filter(x=>x.cat==='kasa'||(x.cat==='event'&&isKasa(x))):c==='etc'?items.filter(x=>x.cat==='event'&&!isKasa(x)):items.filter(x=>x.cat===c);
+const match=(x,q)=>[x.title,x.orig,x.source,x.summary,x.org,x.agency,x.note,x.place,...(x.related||[]).map(r=>r.title)].join(' ').toLowerCase().includes(q);
 
 function dcard(x){
- const when=/^\d{4}-\d{2}-\d{2}/.test(x.eventDate||'')?span(x.eventDate,x.endDate):esc(x.eventDate||'공지 대기');
- const title=x.cat==='conf'&&!x.intl&&x.org&&!x.title.includes(x.org)?x.org+' '+x.title:x.title;
- return `<a class="dcard" href="${safe(x.url)}" target="_blank" rel="noopener"><div class="dtop">${dlTag(x)||ddTag(x.eventDate,x.endDate)}<span class="k">${kind(x)}</span><svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><use href="#${x.cat==='conf'?'sun':'pv'}"/></svg></div><span class="tt">${esc(title)}</span><span class="when">${when}</span><span class="sub">${esc(x.place||x.org||'')}</span></a>`;
+ const org=(x.org||'').replace(/\s*\(.*\)/,'').trim();const title=x.cat==='conf'&&org&&!x.title.includes(org)?org+' '+x.title:x.title;
+ const when=x.cat==='conf'?(x.firstDeadline?'논문 제출 '+md(x.firstDeadline):'논문 제출일 공지 대기'):x.cat==='event'?md(x.eventDate)+(x.eventTime?(/^\d/.test(x.eventTime)?' '+esc(x.eventTime.split('~')[0]):' '+esc(x.eventTime.replace(/(\d{2})-(\d{2}).*/,(a,m,d)=>+m+'/'+ +d))):''):'마감 '+md(x.deadline);
+ const where=x.cat==='event'&&x.place?esc(x.place):x.cat==='g2b'?'나라장터':'';
+ return `<a class="dcard" href="${safe(x.url)}" target="_blank" rel="noopener"><div class="dtop">${ddTag(dl(x),x.cat==='conf'&&!x.confirmed)}<span class="k">${kind(x)}</span><svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><use href="#lv"/></svg></div><span class="tt">${esc(title)}</span><span class="when">${when}</span><span class="sub">출처 ${esc(shortSrc(x))}${where?' · '+where:''}</span></a>`;
 }
 function renderHome(){
  const q=$('q').value.trim().toLowerCase();
  if(q){const a=byDate(items.filter(x=>match(x,q)));$('home').innerHTML=`<div class="sec"><div class="sh"><h2>검색 결과 ${a.length}건</h2></div><div class="card">${a.length?a.map(x=>rowFor(x,true)).join(''):'<div class="empty">검색 결과가 없습니다.</div>'}</div></div>`;return}
  const due=byDue(items.filter(upcoming)).slice(0,12);
  const sec=(title,go,a,c)=>`<div class="sec"><div class="sh"><h2>${title}</h2><button class="more" data-go="${go}">더보기 ›</button></div><div class="card">${a.length?a.map(x=>rowFor(x,c)).join(''):'<div class="empty">아직 항목이 없습니다.</div>'}</div></div>`;
- let mk='';if(market){const pick=['267260','298040','010120','034020','009830','373220'];const rows=market.groups.flatMap(g=>g.rows).filter(r=>pick.includes(r.c));mk=`<div class="sec"><div class="sh"><h2>주요 종목</h2><button class="more" data-go="market">시장 ›</button></div><div class="card">${rows.map(qRow).join('')}<p class="mnote">${esc(asOf(market))}</p></div></div>`}
  $('home').innerHTML=
- `<div class="sec"><div class="sh"><h2>다가오는 포럼·학회</h2><button class="more" data-go="sched">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
- +sec('주요 소식','news',byDate(items.filter(x=>x.cat==='kr'||x.cat==='intl')).slice(0,4),true)
- +mk
- +sec('기업 소식','news',byDate(items.filter(x=>x.cat==='corp')).slice(0,5),true);
-}
-/* ── 시장 */
-const nf=(v,d=0)=>Number(v).toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
-function asOf(M){const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(M.asOf||'');return (m?`${+m[2]}/${+m[3]} ${m[4]}:${m[5]} 기준 · `:'')+(M.src||'')}
-function capTxt(r){if(r.cap==null)return '시총 –';if(r.cur==='KRW')return '시총 '+nf(r.cap/1e12,1)+'조';const s={USD:'$',EUR:'€',CHF:'CHF ',JPY:'¥'}[r.cur]||'';return '시총 '+s+(r.cur==='JPY'?nf(r.cap/1e12,1)+'T':nf(r.cap/1e9,0)+'B')}
-function pTxt(r){const s={USD:'$',EUR:'€',CHF:'CHF ',JPY:'¥'}[r.cur]||'';return r.cur==='KRW'?nf(r.p)+'원':s+nf(r.p,r.cur==='JPY'?0:2)}
-const chTxt=v=>`<span class="ch ${v>0?'up':v<0?'dn':''}">${v>0?'▲':v<0?'▼':''}${nf(Math.abs(v),2)}%</span>`;
-function qRow(r){return `<div class="qrow"><div><b>${esc(r.n)}</b><span>${esc(r.c)} · ${capTxt(r)}</span></div><div class="qv"><b>${pTxt(r)}</b>${chTxt(r.ch)}</div></div>`}
-function renderMarket(){
- const M=market;$('mchips').innerHTML=[['kr','국내 전력·에너지'],['gl','해외 전력망'],['rank','세계 태양광 시총'],['bl','수주잔고']].map(([k,n])=>`<button class="chip" data-msub="${k}" aria-pressed="${k===msub}">${n}</button>`).join('');
- if(!M){$('mkt').innerHTML='<div class="card"><div class="empty">시세 데이터를 불러오는 중입니다.</div></div>';return}
- const note=`<p class="mnote">${esc(asOf(M))} · <a href="${safe(M.srcUrl)}" target="_blank" rel="noopener">출처 ›</a></p>`;
- if(msub==='kr'||msub==='gl'){
-  const gs=M.groups.filter(g=>msub==='gl'?g.k.startsWith('gl'):!g.k.startsWith('gl'));
-  $('mkt').innerHTML=gs.map(g=>`<div class="sec" style="margin-top:12px"><div class="sh"><h2>${esc(g.t)}</h2></div><div class="card">${g.rows.map(qRow).join('')}</div></div>`).join('')+note;return}
- if(msub==='rank'){
-  const mx=Math.max(...M.rank.map(r=>r.usd));const smx=Math.max(...(M.storage||[]).map(r=>r.usd),1);
-  $('mkt').innerHTML=`<p class="rdesc">태양광 밸류체인 상장사를 <b>시가총액(달러 환산)</b> 순으로 줄 세웠어요. 수주잔고·출하량은 공시된 경우만 함께 적었습니다.</p><div class="card">${M.rank.map((r,i)=>`<div class="rk"><span class="no">${i+1}</span><div class="rb"><div class="rt"><b>${esc(r.n)}</b><span>${esc(r.ctry)} · ${esc(r.seg)}</span></div><div class="tr"><div class="fl" style="width:${(r.usd/mx*100).toFixed(1)}%"></div></div>${r.note?`<span class="rn">${esc(r.note)}</span>`:''}</div><div class="qv"><b>$${nf(r.usd,1)}B</b>${chTxt(r.ch)}</div></div>`).join('')}</div>
-  <div class="sec"><div class="sh"><h2>참고 · ESS 배터리·통합사 시총</h2></div><div class="card">${(M.storage||[]).map((r,i)=>`<div class="rk"><span class="no">${i+1}</span><div class="rb"><div class="rt"><b>${esc(r.n)}</b><span>${esc(r.ctry)}</span></div><div class="tr"><div class="fl m" style="width:${(r.usd/smx*100).toFixed(1)}%"></div></div></div><div class="qv"><b>$${nf(r.usd,1)}B</b>${chTxt(r.ch)}</div></div>`).join('')}</div></div>${note}<p class="mnote">환산 환율: 1달러 = ${nf(M.fx.KRW,2)}원 · ${M.fx.CNY}위안 · ${M.fx.INR}루피 · ${M.fx.HKD}홍콩달러. 한화솔루션·OCI홀딩스는 태양광 외 사업이 포함된 전사 시총입니다.</p>`;return}
- const bm=Math.max(...M.backlog.map(b=>b.won));
- $('mkt').innerHTML=`<p class="rdesc">전력기기·태양광·ESS 업체가 공시한 <b>수주잔고</b>예요. 막대는 원화 환산(조원) 기준 비교입니다.</p><div class="card">${M.backlog.map((b,i)=>`<div class="rk"><span class="no">${i+1}</span><div class="rb"><div class="rt"><b>${esc(b.n)}</b><span>${esc(b.src)} · <a href="${safe(b.url)}" target="_blank" rel="noopener">원문 ›</a></span></div><div class="tr"><div class="fl" style="width:${(b.won/bm*100).toFixed(1)}%"></div></div></div><div class="qv"><b>${esc(b.v)}</b><span class="rn">약 ${nf(b.won,1)}조원</span></div></div>`).join('')}</div><p class="mnote">달러 잔고는 1달러=${nf(M.fx.KRW,0)}원으로 환산. HD현대일렉트릭 원화 환산은 보도 기준.</p>`;
+ `<div class="sec"><div class="sh"><h2>다가오는 일정</h2><button class="more" data-go="sched">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
+ +sec('발사체 주요 소식','news',byDate(items.filter(x=>x.cat==='kr'||x.cat==='intl')).slice(0,4),true)
+ +sec('우리 회사 · 우주','hanwha',byDate(of('hw-space')).slice(0,4),false)
+ +sec('우주항공청 공지','notice',byDate(items.filter(x=>x.cat==='kasa')).slice(0,3),false);
 }
 function renderList(){
  const V=VIEWS[view],c=sub[view],q=$('q').value.trim().toLowerCase();
  $('lt').textContent=V.t;
  $('chips').innerHTML=V.chips.map(([k,n])=>`<button class="chip" data-sub="${k}" aria-pressed="${k===c}">${n}<span class="n">${of(k).length}</span></button>`).join('');
  let a=of(c);if(q)a=a.filter(x=>match(x,q));
- a=view==='sched'?(c==='dl'?a.sort((x,y)=>dday(x.firstDeadline)-dday(y.firstDeadline)):byDue(a)):byDate(a);
+ a=(view==='sched'||c==='g2b'||c==='etc')?byDue(a):byDate(a);
  $('list').innerHTML=a.length?a.map(x=>rowFor(x,view==='sched')).join(''):`<div class="empty">${q?'검색 결과가 없습니다.':'아직 항목이 없습니다.'}</div>`;
 }
 function stats(){
- $('st-new').textContent=items.filter(x=>['kr','intl','corp','policy'].includes(x.cat)&&dday(x.date)!==null&&dday(x.date)>=-3).length;
- $('st-due').textContent=items.filter(x=>{if(!upcoming(x))return false;const n=dday(dl(x));return n!==null&&n<=120}).length;
- const pk=demand&&demand.rows&&demand.rows[0];if(pk){const m=/[\d.]+GW$/.exec(pk.v)||/[\d.]+/.exec(pk.v);$('st-peak').textContent=m?m[0].replace('GW','')+'GW':pk.v}
- if(updatedAt){const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(updatedAt);if(m)$('upd').textContent=`${+m[2]}월 ${+m[3]}일 ${m[4]}:${m[5]} 기준`}
+ $('st-new').textContent=items.filter(x=>['kr','intl','hanwha'].includes(x.cat)&&dday(x.date)!==null&&dday(x.date)>=-3).length;
+ $('st-due').textContent=items.filter(x=>{if(!upcoming(x))return false;const n=dday(dl(x));return n!==null&&n<=30}).length;
+ $('st-not').textContent=items.filter(x=>['kasa','kari','g2b','event'].includes(x.cat)).length;
+ if(updatedAt){const d=new Date(updatedAt);if(!isNaN(d))$('upd').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 기준`}
 }
-
-/* ── 전력수요 */
-const ro=new ResizeObserver(()=>drawDuck());
-function renderDemand(){
- const D=demand;if(!D){$('dem').innerHTML='<div class="card"><div class="empty">수요 데이터를 불러오는 중입니다.</div></div>';return}
- const rows=(D.rows||[]).map(r=>`<div class="drow"><span class="k">${esc(r.k)}</span><span class="v">${esc(r.v)}</span><span class="n">${esc(r.n)} · <a href="${safe(r.url)}" target="_blank" rel="noopener">${esc(r.src)} ›</a></span></div>`).join('');
- const b=D.btm,mx=b?Math.max(...b.total,...b.market):1;
- const sd=d=>String(d).replace(/^20/,'');const bar=(lab,v,cls)=>`<div class="bar"><span>${esc(lab)}</span><div class="tr"><div class="fl${cls}" style="width:${(v/mx*100).toFixed(1)}%"></div></div><b>${v}GW</b></div>`;
- const btm=b?`<div class="sec"><div class="sh"><h2>자가용 태양광이 시장수요를 줄인다</h2></div><div class="card"><div class="bars">${bar(sd(b.a)+' 총수요',b.total[0],'')}${bar(sd(b.b)+' 총수요',b.total[1],'')}${bar(sd(b.a)+' 시장',b.market[0],' m')}${bar(sd(b.b)+' 시장',b.market[1],' m')}</div><p class="cap">기상과 태양광 이용률이 비슷했던 두 날을 비교하면 <b>총수요는 ${b.total[0]}→${b.total[1]}GW로 늘었지만 시장수요는 ${b.market[0]}→${b.market[1]}GW로 줄었고</b>, 예비력은 ${b.reserve[0]}→${b.reserve[1]}GW로 커졌어요. 시장 밖(자가용·PPA) 태양광이 낮 수요를 직접 채운 효과입니다. <a href="${safe(b.url)}" target="_blank" rel="noopener" style="color:var(--pri);font-weight:600">${esc(b.src)} ›</a></p></div></div>`:'';
- const e=D.ess||[],goal=D.essGoal,cum=e.reduce((s,x)=>s+x.v,0),emx=Math.max(goal?goal.v:0,cum);
- let acc=0;const ess=e.length?`<div class="sec"><div class="sh"><h2>ESS 중앙계약시장 누적 낙찰</h2></div><div class="card"><div class="bars">${e.map(x=>{acc+=x.v;return `<div class="bar"><span>${esc(x.k)}</span><div class="tr"><div class="fl" style="width:${(acc/emx*100).toFixed(1)}%"></div></div><b>${acc.toLocaleString()}MW</b></div>`}).join('')}${goal?`<div class="bar"><span>목표</span><div class="tr"><div class="fl m" style="width:${(goal.v/emx*100).toFixed(1)}%"></div></div><b>${goal.v.toLocaleString()}MW</b></div>`:''}</div><p class="cap">1~3차 누적 <b>${cum.toLocaleString()}MW</b>${goal?` · ${esc(goal.t)}`:''}. 회차별 낙찰량은 1차 563MW·2차 565MW(보도 기준), 3차는 우선협상 물량입니다.</p></div></div>`:'';
- $('dem').innerHTML=`<div class="card"><div class="legend"><span><i style="background:var(--ink)"></i>총수요</span><span><i style="background:var(--sun)"></i>태양광</span><span><i style="background:var(--pri)"></i>순부하(시장 체감)</span><span><i style="background:#2fb36a"></i>ESS 충전·방전</span></div><div class="fig" id="duck"></div><p class="cap"><b>개념도 · 실제 수치 아님.</b> 태양광이 많은 맑은 봄날, 낮에는 순부하가 깊게 꺼지고(오리 배) 해가 지면 가파르게 올라갑니다(오리 목). ESS는 낮에 남는 전기를 저장했다가 저녁 피크에 방전해 이 경사를 완만하게 하고, 봄·가을 출력제어를 줄입니다.</p></div>
- <div class="sec"><div class="sh"><h2>수급 핵심 수치</h2></div><div class="card">${rows}</div></div>${btm}${ess}`;
- const f=$('duck');ro.disconnect();ro.observe(f);drawDuck();
-}
-function drawDuck(){
- const f=$('duck');if(!f||!f.isConnected)return;const W=f.clientWidth,H=f.clientHeight;if(!W)return;
- const L=W<420?26:32,R=8,T=12,B=24,pw=W-L-R,ph=H-T-B;
- const dem=h=>62+8*Math.exp(-((h-10.5)**2)/8)+14*Math.exp(-((h-19)**2)/6)-10*Math.exp(-((h-4)**2)/6);
- const sol=h=>h<6.5||h>18.5?0:44*Math.sin(Math.PI*(h-6.5)/12)**1.6;
- const ess=h=>h>=10&&h<=15?-7*Math.sin(Math.PI*(h-10)/5):h>=17.5&&h<=21.5?8*Math.sin(Math.PI*(h-17.5)/4):0;
- const x=h=>L+h/24*pw,y=v=>T+ph-(v/90)*ph;
- const pts=(fn)=>{let s='';for(let h=0;h<=24;h+=.25)s+=(s?'L':'M')+x(h).toFixed(1)+' '+y(fn(h)).toFixed(1);return s};
- const net=h=>dem(h)-sol(h),flat=h=>net(h)-ess(h);
- let area='';for(let h=0;h<=24;h+=.25)area+=(area?'L':'M')+x(h).toFixed(1)+' '+y(sol(h)).toFixed(1);area+=`L${x(24)} ${y(0)}L${x(0)} ${y(0)}Z`;
- const grid=[0,6,12,18,24].map(h=>`<line x1="${x(h)}" x2="${x(h)}" y1="${T}" y2="${T+ph}" stroke="var(--line)"/><text x="${x(h)}" y="${H-6}" text-anchor="middle" font-size="11" fill="var(--sub)">${h}시</text>`).join('');
- f.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="하루 전력수요, 태양광, 순부하, ESS 효과 개념도">${grid}
- <path d="${area}" fill="var(--sun)" opacity=".28"/><path d="${pts(sol)}" fill="none" stroke="var(--sun)" stroke-width="2"/>
- <path d="${pts(dem)}" fill="none" stroke="var(--ink)" stroke-width="2"/>
- <path d="${pts(net)}" fill="none" stroke="var(--pri)" stroke-width="2.4"/>
- <path d="${pts(flat)}" fill="none" stroke="#2fb36a" stroke-width="2" stroke-dasharray="5 4"/>
- <text x="${x(12.4)}" y="${y(net(12.4))+16}" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--pri)">오리 배</text>
- <text x="${x(15.8)}" y="${y(net(17.1))}" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--pri)">오리 목</text>
- <text x="${x(12.5)}" y="${y(flat(12.5))-8}" text-anchor="middle" font-size="11" fill="#2fb36a">충전</text>
- <text x="${x(19.6)}" y="${y(flat(19.6))+16}" text-anchor="middle" font-size="11" fill="#2fb36a">방전</text></svg>`;
-}
-
-/* ── 로드맵 */
+let road={docs:[],milestones:[]},rsub='tl';
 function renderRoad(){
- $('rchips').innerHTML=[['tl','연도별'],['docs','근거 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
+ $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
  const D=Object.fromEntries(road.docs.map(d=>[d.id,d]));const y=new Date().getFullYear();
+ if(rsub==='lv'){$('road').innerHTML=lvView();return}
  if(rsub==='tl'){
-  $('road').innerHTML=`<div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year===y||+m.year===y+1?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a class="${d.kind==='draft'?'dr':''}" href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(d.short)}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`;
+  $('road').innerHTML=`<div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year<=y+1&&+m.year>=y?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(short(d))}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`;
  }else{
-  $('road').innerHTML=`<div class="card">${road.docs.map(d=>`<div class="row doc"><div class="meta"><span class="tag${d.kind==='draft'?' co':''}">${d.kind==='draft'?'잠정안':d.kind==='news'?'보도 기준':'공식 발표'}</span><span>${esc(d.date)}</span><span>${esc(d.body)}</span></div><a class="tt" href="${safe(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a><ul class="pts">${(d.points||[]).map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="src"><a class="lk" href="${safe(d.url)}" target="_blank" rel="noopener">원문 ›</a></div></div>`).join('')}</div>`;
+  $('road').innerHTML=`<div class="card">${road.docs.map(d=>`<div class="row doc"><div class="meta"><span class="tag">${ymd(d.date)}</span><span>${esc(d.body)}</span></div><a class="tt" href="${safe(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a><ul class="pts">${d.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="src">출처 <b>우주항공청</b><a class="lk" href="${safe(d.url)}" target="_blank" rel="noopener">${esc(d.link||'원문')} ›</a></div></div>`).join('')}</div>`;
  }
 }
+function rk(x,base,h,w,stages,nose){ // 발사체 실루엣: stages=[[비율,색],...] 아래→위
+ let y=base,out='';const tot=stages.reduce((a,b)=>a+b[0],0)+nose;const u=h/tot;
+ stages.forEach(([r,c],i)=>{const sh=r*u;const ww=i===0?w:w*(i===1?.86:.74);out+=`<rect x="${x-ww/2}" y="${y-sh}" width="${ww}" height="${sh}" fill="${c}" stroke="#c4501a" stroke-width=".8"/>`;y-=sh;});
+ const nw=w*(stages.length>2?.74:.86);out+=`<path d="M${x-nw/2} ${y} Q${x-nw/2} ${y-nose*u*.6} ${x} ${y-nose*u} Q${x+nw/2} ${y-nose*u*.6} ${x+nw/2} ${y}Z" fill="#fff" stroke="#c4501a" stroke-width=".8"/>`;
+ out+=`<path d="M${x-w/2} ${base} l-${w*.35} ${w*.5} h${w*.35}z M${x+w/2} ${base} l${w*.35} ${w*.5} h-${w*.35}z" fill="#f37321"/>`;
+ return out;
+}
+function lvView(){
+ const B=200,H=150;
+ const nuri=rk(70,B,H*.62,22,[[23,'#fff4ea'],[14,'#ffe3cc'],[7,'#ffd2ad']],4);
+ const k3=rk(185,B,H,27,[[50,'#fff4ea'],[9,'#ffd2ad']],12);
+ const demo=rk(300,B,H*.22,10,[[10,'#ffe3cc']],2.4);
+ const lab=(x,a,b)=>`<text x="${x}" y="${B+30}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${a}</text><text x="${x}" y="${B+45}" text-anchor="middle" font-size="10.5" fill="var(--sub)">${b}</text>`;
+ const lvsvg=`<svg viewBox="0 0 370 260" class="lvsvg" role="img" aria-label="한국 발사체 개념도"><line x1="20" x2="350" y1="${B}" y2="${B}" stroke="var(--line)"/>${nuri}${k3}${demo}${lab(70,'누리호','3단 · 운용 중')}${lab(185,'차세대발사체','2단 · 재사용 개발')}${lab(300,'재사용 시연체','수직 이착륙 시험')}</svg>`;
+ const cards=[
+  ['누리호 (KSLV-II)','운용 중',[['구분','3단형 액체 발사체'],['임무','저궤도·태양동기궤도 실용위성 발사'],['향후','반복발사 · 2030년부터 연 2회 이상']]],
+  ['차세대발사체 (KSLV-III)','개발 2023~2032',[['구분','2단형 · 메탄 엔진 · 1단 재사용'],['임무','대형 위성 · 달 착륙선 발사'],['향후','2032 달 착륙선 발사 · 이후 1단 회수 실증']]],
+  ['재사용 기술 시연체','2028 시험',[['구분','재사용 핵심기술 실증용 시연체'],['시험','저고도 수직 이륙·착륙']]]
+ ].map(([t,b,r])=>`<div class="row spec"><div class="meta"><span class="tag">${b}</span></div><span class="tt">${t}</span><dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`).join('');
 
-function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else if(view==='demand')renderDemand();else if(view==='market')renderMarket();else renderList()}
+ const ic={
+  eo:'<rect x="9" y="8" width="6" height="8" rx="1" fill="#fff" stroke="#c4501a"/><rect x="1" y="10" width="7" height="4" fill="#ffd2ad" stroke="#c4501a" stroke-width=".7"/><rect x="16" y="10" width="7" height="4" fill="#ffd2ad" stroke="#c4501a" stroke-width=".7"/><circle cx="12" cy="17.5" r="1.6" fill="#f37321"/>',
+  sar:'<rect x="9" y="7" width="6" height="7" rx="1" fill="#fff" stroke="#c4501a"/><rect x="2" y="15" width="20" height="3" fill="#ffd2ad" stroke="#c4501a" stroke-width=".7"/><path d="M12 14v1" stroke="#c4501a"/>',
+  geo:'<circle cx="12" cy="12" r="4" fill="#fff" stroke="#c4501a"/><rect x="1" y="10.5" width="6" height="3" fill="#ffd2ad" stroke="#c4501a" stroke-width=".7"/><rect x="17" y="10.5" width="6" height="3" fill="#ffd2ad" stroke="#c4501a" stroke-width=".7"/><path d="M12 8V4M10 4h4" stroke="#c4501a"/>',
+  com:'<rect x="9.5" y="9" width="5" height="6" fill="#fff" stroke="#c4501a"/><path d="M2 12h7M15 12h7" stroke="#f37321" stroke-width="2"/><path d="M7 4q5-3 10 0M8.5 6q3.5-2 7 0" fill="none" stroke="#c4501a" stroke-width=".9"/>',
+  nav:'<circle cx="12" cy="12" r="3.5" fill="#fff" stroke="#c4501a"/><path d="M12 2l1.4 5.6L19 9l-5.6 1.4L12 16l-1.4-5.6L5 9l5.6-1.4z" fill="#ffd2ad" stroke="#c4501a" stroke-width=".6" opacity=".9"/>',
+  cube:'<rect x="5" y="5" width="6" height="6" fill="#fff" stroke="#c4501a"/><rect x="13" y="7" width="5" height="5" fill="#ffe3cc" stroke="#c4501a"/><rect x="8" y="13" width="5" height="5" fill="#ffd2ad" stroke="#c4501a"/>',
+  luna:'<circle cx="16" cy="7" r="4" fill="#e8e4df" stroke="#a39b91"/><rect x="7" y="11" width="7" height="5" fill="#fff" stroke="#c4501a"/><path d="M7 16l-3 5M14 16l3 5M10.5 16v4" stroke="#c4501a"/><path d="M3 21h4M15 21h4" stroke="#c4501a"/>'
+ };
+ const sats=[
+  ['eo','지구관측 위성 (광학)','저궤도·태양동기','카메라로 지표를 촬영해 국토관리·재난·농업·지도 제작에 활용'],
+  ['sar','지구관측 위성 (레이더·SAR)','저궤도·초저궤도','전파를 쏘아 구름·야간에도 지표를 관측. 안보·해양 감시에 활용'],
+  ['geo','기상·해양 위성 (천리안)','정지궤도','한반도 상공에 머물며 기상·해양·환경을 24시간 관측'],
+  ['com','통신 위성','저궤도 군집 · 정지궤도','지상망이 없는 곳까지 인터넷·통신 제공. 한국형 저궤도 위성통신망 추진'],
+  ['nav','항법 위성','지구 위 여러 궤도','GPS처럼 위치·시각 정보를 제공. 교통·금융·통신 기반'],
+  ['cube','초소형·군집 위성','저궤도','작은 위성 여러 기를 함께 운용해 자주, 넓게 관측'],
+  ['luna','달 탐사 (궤도선·착륙선)','달 궤도 · 달 표면','달을 관측하고 착륙해 과학·자원 탐사. 2030 민관 소형 달 착륙선, 2032 달 착륙선 발사 추진']
+ ].map(([k,t,o,d])=>`<div class="row sat"><svg viewBox="0 0 24 24" class="sic" aria-hidden="true">${ic[k]}</svg><div><span class="tt">${t}</span><div class="kv"><span>궤도 <b>${o}</b></span></div><p class="sm" style="-webkit-line-clamp:3">${d}</p></div></div>`).join('');
+ const cx=40,cy=352;
+ // [반지름, 라벨y, 이름, 고도 범위, 설명, 종류(0 궤도 /1 강조 /2 방사선대 /3 달)]
+ const O=[
+  [330,28,'달 궤도','약 38만 km','달 궤도선·착륙선이 향하는 곳',3],
+  [295,70,'정지궤도 (GEO)','35,786 km','천리안 등 기상·해양·통신 위성',1],
+  [255,112,'외부 밴앨런대','약 13,000~60,000 km','고에너지 전자 방사선 띠',2],
+  [215,154,'중궤도 (MEO)','2,000~35,786 km','항법 위성 (GPS 약 20,200 km)',0],
+  [175,196,'내부 밴앨런대','약 1,000~6,000 km','고에너지 양성자 방사선 띠',2],
+  [135,238,'저궤도 (LEO)','200~2,000 km','통신 군집 · 지구관측 · 우주정거장',0],
+  [100,278,'태양동기궤도','약 600~800 km','아리랑·차세대중형·초소형 관측위성',0],
+  [62,316,'초저궤도 (VLEO)','약 450 km 이하','초고해상도 관측위성',0]];
+ const orb=`<svg viewBox="0 0 370 400" class="lvsvg" role="img" aria-label="궤도별 고도와 밴앨런대 개념도">
+ <defs><radialGradient id="ea" cx=".45" cy=".35"><stop offset="0" stop-color="#8cc0ec"/><stop offset="1" stop-color="#2a6aa8"/></radialGradient>
+ <radialGradient id="mo" cx=".4" cy=".35"><stop offset="0" stop-color="#f4f1ec"/><stop offset="1" stop-color="#b9b2a8"/></radialGradient></defs>
+ ${O.map(([r,y,a,b2,c,g])=>{const px=cx+Math.sqrt(r*r-(cy-y)*(cy-y));const x0=cx-r*.2,y0=cy-Math.sqrt(r*r-r*r*.04);
+  const arc=g===2?`<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${px} ${y}" fill="none" stroke="rgba(214,69,45,.22)" stroke-width="16" stroke-linecap="round"/>`
+   :`<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${px} ${y}" fill="none" stroke="${g===1?'#f37321':g===3?'#a39b91':'#f5a56a'}" stroke-width="${g===1?2:1.5}" stroke-dasharray="${g===1?'':'4 4'}"/>`;
+  const mark=g===3?`<circle cx="${px}" cy="${y}" r="9" fill="url(#mo)"/>`:g===2?`<circle cx="${px}" cy="${y}" r="4" fill="#d6452d"/>`:`<circle cx="${px}" cy="${y}" r="4.5" fill="#f37321"/>`;
+  const col=g===2?'#c2410c':'var(--ink)';
+  return `${arc}${mark}<line x1="${px+(g===3?11:6)}" y1="${y}" x2="160" y2="${y}" stroke="var(--line)"/><text x="166" y="${y-4}" font-size="11.5" font-weight="700" fill="${col}">${a}</text><text x="166" y="${y+9}" font-size="10.5" font-weight="600" fill="var(--pri)">${b2}</text><text x="166" y="${y+21}" font-size="9.8" fill="var(--sub)">${c}</text>`}).join('')}
+ <circle cx="${cx}" cy="${cy}" r="34" fill="url(#ea)"/><text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">지구</text>
+ <text x="360" y="396" text-anchor="end" font-size="9.5" fill="var(--sub)">개념도 · 실제 비율 아님 · 고도는 지표면 기준</text></svg>`;
+ return `<div class="sec" style="margin-top:4px"><div class="sh"><h2>한국 발사체</h2></div><div class="card fig">${lvsvg}</div></div>
+ <div class="sec"><div class="sh"><h2>발사체 개요</h2></div><div class="card">${cards}</div></div>
+ <div class="sec"><div class="sh"><h2>탑재체 — 위성 종류</h2></div><div class="card">${sats}</div></div>
+ <div class="sec"><div class="sh"><h2>위성은 어디에 올라가나</h2></div><div class="card fig">${orb}<p class="vab"><b>밴앨런대</b>는 지구 자기장에 붙잡힌 고에너지 입자가 모인 방사선 띠예요. 전자장비와 태양전지가 손상될 수 있어서 위성은 이 구간에 오래 머물지 않게 궤도를 정하고, 지나가는 위성은 방사선 차폐를 강화해요.</p></div></div>
+ <p class="foot">그림은 개념도라 실제 크기·제원과 다릅니다. 일정·계획은 우주항공청 공식발표 기준이고, 위성 설명은 일반적인 소개입니다.</p>`;
+}
+const short=d=>d.id==='d6'?'수송전략':d.id==='d5'?'산업육성':d.id==='dre'?'차세대 확정':d.id==='d4'?'기본계획':d.id==='dv'?'청 비전':d.id==='d26'?'업무계획':d.id==='dn5'?'5차 발사':d.id==='dnl'?'발사 계획':d.id==='dk3'?'차세대 간담회':'우주청';
+function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else renderList()}
 function go(v){
- if(!(v==='home'||v==='roadmap'||v==='demand'||v==='market'||VIEWS[v]))return;view=v;
- $('v-home').classList.toggle('on',v==='home');$('v-list').classList.toggle('on',!!VIEWS[v]);$('v-road').classList.toggle('on',v==='roadmap');$('v-demand').classList.toggle('on',v==='demand');$('v-market').classList.toggle('on',v==='market');
+ if(!(v==='home'||v==='roadmap'||VIEWS[v]))return;view=v;
+ $('v-home').classList.toggle('on',v==='home');$('v-list').classList.toggle('on',!!VIEWS[v]);$('v-road').classList.toggle('on',v==='roadmap');
  for(const b of $('tb').children){if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  try{history.replaceState(null,'','#'+v)}catch(e){}
  render();scrollTo({top:0});
@@ -409,15 +400,14 @@ function go(v){
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
  const s=e.target.closest('[data-sub]');if(s){sub[view]=s.dataset.sub;renderList()}
- const mm=e.target.closest('[data-msub]');if(mm){msub=mm.dataset.msub;renderMarket()}
  const r=e.target.closest('[data-rsub]');if(r){rsub=r.dataset.rsub;renderRoad()}
 });
 $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if($('sbox').classList.contains('on'))$('q').focus();else{$('q').value='';render()}});
-$('q').addEventListener('input',()=>{if(view!=='home'&&!VIEWS[view])go('home');else render()});
+$('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';demand=j.demand||null;road=j.roadmap||road;market=j.market||null;render()}).catch(()=>{$('home').innerHTML='<div class="sec"><div class="card"><div class="empty">데이터를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.</div></div></div>'});
-let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||h==='demand'||h==='market'||VIEWS[h])start=h}catch(e){}
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render()}).catch(()=>{});
+let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
 go(start);
 }
 </script>

@@ -287,8 +287,10 @@ def group(items, existing):
                 hit["related"].append({k2: a[k2] for k2 in ("title", "source", "url", "date", "orig") if a.get(k2)})
             if a["date"] > hit["date"]:
                 hit["date"] = a["date"]
+            if str(a.get("ts", "")) > str(hit.get("ts", "")):
+                hit["ts"] = a.get("ts", "")
         else:
-            rep = {"id": hid(a["url"]), "cat": a["cat"], "date": a["date"], "d0": a["date"], "source": a["source"],
+            rep = {"id": hid(a["url"]), "cat": a["cat"], "date": a["date"], "d0": a["date"], "ts": a.get("ts", ""), "source": a["source"],
                    "title": a["title"], "url": a["url"], "summary": "", "related": [],
                    "addedAt": a.get("addedAt") or NOW.isoformat(timespec="minutes")}
             if a.get("orig"):
@@ -675,7 +677,7 @@ def main():
     flat = []
     for x in existing:
         flat.append({"cat": x["cat"], "title": x["title"], "source": x["source"], "url": x["url"], "date": x["date"][:10],
-                     "ts": x["date"][:10] + "T09:00", "orig": x.get("orig"), "addedAt": x.get("addedAt")})
+                     "ts": x.get("ts") or x["date"][:10] + "T09:00", "orig": x.get("orig"), "addedAt": x.get("addedAt")})
         for z in x.get("related", []):
             flat.append({"cat": x["cat"], "title": z["title"], "source": z.get("source", ""), "url": z["url"],
                          "date": (z.get("date") or x["date"])[:10], "ts": (z.get("date") or x["date"])[:10] + "T09:00",

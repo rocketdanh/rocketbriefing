@@ -556,8 +556,8 @@ def g2b_bids():
                     msg = re.sub(r"\s+", " ", e.read().decode("utf-8", "ignore"))[:160]
                 except Exception:
                     msg = ""
-                print("  ! 나라장터 실패", word, op, e.code, msg, file=sys.stderr)
-                if e.code == 404 and len(paths) > 1:
+                print("  ! 나라장터 실패", paths[0], word, op, e.code, msg[:110], file=sys.stderr)
+                if (e.code == 404 or "NOT_REGISTERED" in msg) and len(paths) > 1:
                     paths.pop(0); fails = 0  # 다른 주소 형식으로 재시도
                     continue
                 fails += 1

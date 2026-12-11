@@ -461,7 +461,7 @@ def kari_boards(known):
         except Exception as e:
             print("  ! 항우연 게시판 실패", src, e, file=sys.stderr)
             continue
-        print("  항우연", src, len(h), "링크", re.findall(r'href="([^"]*ATCL[^"]*)"', h)[:15], file=sys.stderr)
+        print("  항우연", src, len(h), "링크", [h[i-300:i+400] for i in [h.find("여대생")] ], re.findall(r'href="([^"]*'+url.split('/')[-1]+'[^"]*)"', h)[:30], file=sys.stderr)
         for m in re.finditer(r'href="(/kor/article/ATCL[0-9a-f]+/\d+)"[^>]*>\s*(?:<strong[^>]*>)?(.*?)</', h, re.S):
             link = "https://www.kari.re.kr" + m.group(1)
             title = html.unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", m.group(2)))).strip()

@@ -154,11 +154,41 @@ PRESS = {"yna.co.kr": "연합뉴스", "news1.kr": "뉴스1", "asiae.co.kr": "아
          "sisajournal-e.com": "시사저널e", "the-pr.co.kr": "더피알", "spacenews.co.kr": "스페이스뉴스", "newsinspace.co.kr": "뉴스인스페이스"}
 
 
+def daum_news(q):
+    """다음 뉴스 검색(최신순) — 네이버가 막힐 때 대체"""
+    url = "https://search.daum.net/search?" + urllib.parse.urlencode({"w": "news", "sort": "recency", "q": q})
+    try:
+        req = urllib.request.Request(url, headers=NAVER_UA)
+        h = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+    except Exception as e:
+        print("  ! 다음 실패", q, type(e).__name__, getattr(e, "code", ""), file=sys.stderr)
+        return []
+    out, seen = [], set()
+    for li in re.split(r'<li data-docid=', h)[1:]:
+        p = re.search(r'class="tit_item" title="([^"]+)"', li)
+        t = re.search(r'class="txt_docinfo">\s*([^<]*?(?:전|\d{4}\.\d{1,2}\.\d{1,2}\.?))\s*<', li)
+        a = re.search(r'<a[^>]+class="tit_main[^"]*"[^>]+href="([^"]+)"[^>]*>(.*?)</a>|<a[^>]+href="([^"]+)"[^>]+class="tit_main[^"]*"[^>]*>(.*?)</a>', li, re.S)
+        if not (p and t and a):
+            continue
+        link = html.unescape(a.group(1) or a.group(3))
+        title = html.unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", "", a.group(2) or a.group(4)))).strip()
+        when = _nv_time(t.group(1))
+        if not title or not when or link in seen:
+            continue
+        seen.add(link)
+        out.append({"title": title, "source": html.unescape(p.group(1)), "url": link,
+                    "date": when.strftime("%Y-%m-%d"), "ts": when.isoformat()})
+    time.sleep(0.4)
+    return out
+
+
 def verify_date(a):
     """구글 뉴스 날짜는 재수집 시각일 때가 있어 네이버에서 같은 제목을 찾아 실제 날짜로 바꿈"""
     key = norm(a["title"])[:40]
     got = naver_api(a["title"][:60], 10)
-    for b in (got if got is not None else naver_news(a["title"][:60])):
+    if got is None:
+        got = naver_news(a["title"][:60]) or daum_news(a["title"][:60])
+    for b in got:
         if norm(b["title"])[:40] == key or difflib.SequenceMatcher(None, norm(b["title"]), norm(a["title"])).ratio() >= 0.85:
             if b["date"] < a["date"]:
                 a["date"], a["ts"] = b["date"], b["ts"]
@@ -578,7 +608,9 @@ def main():
             got = gnews(q, lang)
             if lang == "ko":
                 nv = naver_api(q)
-                got = [dict(x, via="google") for x in got] + (nv if nv is not None else naver_news(q))
+                if nv is None:
+                    nv = naver_news(q) or daum_news(q)
+                got = [dict(x, via="google") for x in got] + nv
             for a in got:
                 if dt.date.fromisoformat(a["date"]) < cutoff:
                     continue

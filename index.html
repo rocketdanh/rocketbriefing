@@ -185,6 +185,20 @@ main{padding:4px 18px 0}
 .ln small{font-size:12px;color:var(--sub);line-height:1.35}
 .le.ng .ln em{color:#c9362c}.le.gd .ln em{color:#7c4a1e}
 .le.pn .ln em{color:#6b7280}
+.ch .bars{display:flex;align-items:flex-end;gap:8px;height:150px;padding:4px 2px 0}
+.bc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bc i{display:block;width:70%;max-width:44px;background:linear-gradient(#f9a15c,#f37321);border-radius:6px 6px 2px 2px}
+.bc.est i{background:repeating-linear-gradient(45deg,#ffd2ad 0 4px,#fff4ea 4px 8px);border:1.5px dashed #f37321}
+.bv{font-size:11.5px;font-weight:700;margin-bottom:3px;white-space:nowrap}.bl{font-size:11px;color:var(--sub);margin-top:5px;text-align:center;line-height:1.2;word-break:keep-all}
+.sp{display:flex;align-items:center;gap:8px;margin:8px 0}.spl{flex:none;width:58px;font-size:12.5px;font-weight:600}
+.spb{flex:1;display:flex;height:26px;border-radius:8px;overflow:hidden;background:#eee}
+.spb i{display:flex;align-items:center;justify-content:center;font-style:normal}.spb b{font-size:11.5px;color:#fff}
+.s0{background:#f37321}.s1{background:#4b5563}.spk{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin-top:4px}
+.spk i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.ch .msrc{font-size:11.5px;color:var(--pri);text-decoration:none;font-weight:600}
+.chn{font-size:12.5px;color:var(--ink);margin:8px 0 4px;line-height:1.45}
+.sm2 td.dt{color:#f37321;letter-spacing:-1px;font-size:12px}.sm2 td:first-child{width:38%}
+.rec{margin:10px 0 2px;padding-left:16px;font-size:13.5px;line-height:1.5}.rec li{margin:5px 0}.rec b{color:var(--pri)}
 .rdesc{margin:-4px 0 12px;font-size:13.5px;color:var(--sub)}
 .rdesc b{color:var(--pri)}
 .ic{padding:12px 14px;margin-bottom:12px}
@@ -425,8 +439,8 @@ function intlView(){
  if(imode==='nat')return seg+(I.nations||[]).map(n=>grp(n,vs.filter(v=>v.nat===n).sort((a,b)=>ord(a)-ord(b)))).join('')+note;
  if(imode==='cls')return seg+legend+byCls()+note;
  if(imode==='reuse'){
-  const R=[['완전 재사용','완전'],['1단 재사용','1단|재사용'],['소모형','소모']];
-  const kind=v=>/완전/.test(v.reuse)?0:/소모형/.test(v.reuse)&&!/재사용/.test(v.reuse)?2:1;
+  const R=[['완전 재사용','완전'],['1단 재사용','1단|재사용'],['소모성','소모']];
+  const kind=v=>/완전/.test(v.reuse)?0:/소모성/.test(v.reuse)&&!/재사용/.test(v.reuse)?2:1;
   return seg+`<div class="card ic"><h3 class="ih">재사용 방식 비교 </h3><div class="mxw"><table class="mx rx"><thead><tr><th>발사체 · 회사</th><th>급</th><th>kg당 발사단가(추정)</th></tr></thead><tbody>${R.map((r,i)=>{const L=vs.filter(v=>kind(v)===i).sort((a,b)=>ord(a)-ord(b));return L.length?`<tr class="mxh"><td colspan="3">${r[0]} · ${L.length}종</td></tr>`+L.map(v=>`<tr><td>${esc(v.name)}${v.plan?' <span class="pl">예정</span>':''}<small>${esc(v.co)} · ${esc(v.cc)}</small><small class="rs">${esc(v.reuse)}</small></td><td><span class="tag c${v.cls}">${esc(C[v.cls].n)}</span></td><td class="l">${esc(v.cost)}</td></tr>`).join(''):''}).join('')}</tbody></table></div></div>`+note;
  }
  return seg+legend+mx+pl+byCls()+note;
@@ -435,7 +449,14 @@ function mktView(){
  const M=road.market;if(!M)return '<div class="card"><div class="empty">아직 항목이 없습니다.</div></div>';
  const rows=a=>`<div class="card mk">${a.map(r=>`<div class="mr"><div class="mi2"><div class="mh">${esc(r.h)}</div><div class="mv">${esc(r.v)}</div><div class="ms2">${esc(r.s)}</div><a class="msrc" href="${safe(r.url)}" target="_blank" rel="noopener">${esc(r.src)} ›</a></div></div>`).join('')}</div>`;
  const ins=(t,a)=>`<div class="ins"><h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
- return `<p class="upd">${ymd(M.updated)} 업데이트</p><div class="sh"><h2>글로벌</h2></div>${rows(M.global)}${ins('발사 사업 관점',M.insight.global)}<div class="sh"><h2>국내</h2></div>${rows(M.domestic)}${ins('발사 사업 관점',M.insight.domestic)}`;
+ const fmt=n=>n>=10000?(n/10000).toFixed(n%10000?1:0)+'만':n.toLocaleString();
+ const chart=c=>{let body='';
+  if(c.type==='bar'){const mx=Math.max(...c.data.map(d=>d[1]));body=`<div class="bars">${c.data.map((d,i)=>`<div class="bc${(c.est||[]).includes(i)?' est':''}"><span class="bv">${fmt(d[1])}</span><i style="height:${Math.max(4,Math.round(d[1]/mx*100))}%"></i><span class="bl">${esc(d[0])}</span></div>`).join('')}</div>`}
+  else{body=c.rows.map(([lab,parts])=>`<div class="sp"><span class="spl">${esc(lab)}</span><div class="spb">${parts.map((p,i)=>`<i class="s${i}" style="width:${p[1]}%"><b>${p[1]}%</b></i>`).join('')}</div></div>`).join('')+`<div class="spk">${c.rows[0][1].map((p,i)=>`<span><i class="s${i}"></i>${esc(p[0])}</span>`).join('')}</div>`}
+  return `<div class="card ic ch"><h3 class="ih">${esc(c.t)}${c.u?` <small>단위: ${esc(c.u)}</small>`:''}</h3>${body}${c.note?`<p class="chn">${esc(c.note)}</p>`:''}<a class="msrc" href="${safe(c.url)}" target="_blank" rel="noopener">${esc(c.src)} ›</a></div>`};
+ const MX=M.matrix?`<div class="card ic"><h3 class="ih">어떤 시장을 선점할까 <small>분석 의견</small></h3><div class="mxw"><table class="mx sm2"><thead><tr><th>시장</th>${M.matrix.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${M.matrix.rows.map(r=>`<tr><td>${esc(r[0])}<small>${esc(r[1])}</small></td>${r.slice(2).map(x=>`<td class="dt">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><ul class="rec">${M.matrix.rec.map(x=>{const i=x.indexOf(':');return `<li><b>${esc(x.slice(0,i))}</b>${esc(x.slice(i))}</li>`}).join('')}</ul></div>`:'';
+ const CH=(M.charts||[]);
+ return `<p class="upd">${ymd(M.updated)} 업데이트</p><div class="sh"><h2>한눈에 보기</h2></div>${CH.slice(0,5).map(chart).join('')}<div class="sh"><h2>국내</h2></div>${CH.slice(5).map(chart).join('')}${MX}<div class="sh"><h2>글로벌 세부</h2></div>${rows(M.global)}${ins('발사 사업 관점',M.insight.global)}<div class="sh"><h2>국내 세부</h2></div>${rows(M.domestic)}${ins('발사 사업 관점',M.insight.domestic)}`;
 }
 function mktPopup(){
  const M=road.market;if(!M||!M.updated)return;let seen='';try{seen=localStorage.getItem('mktSeen')||''}catch(e){}

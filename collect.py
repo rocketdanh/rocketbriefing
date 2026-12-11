@@ -178,6 +178,9 @@ def daum_news(q):
         seen.add(link)
         out.append({"title": title, "source": html.unescape(p.group(1)), "url": link,
                     "date": when.strftime("%Y-%m-%d"), "ts": when.isoformat()})
+    if not out:
+        tt = re.search(r"<title>(.*?)</title>", h, re.S)
+        print("  - 다음 0건", q, len(h), (tt.group(1).strip()[:60] if tt else ""), file=sys.stderr)
     time.sleep(0.4)
     return out
 

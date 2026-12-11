@@ -155,13 +155,39 @@ main{padding:4px 18px 0}
 
 <section class="view" id="v-road">
  <div class="sh" style="margin-top:6px"><h2>국가 우주 로드맵</h2></div>
- <p class="rdesc"><b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.</p>
+ <p class="rdesc" id="rdesc"></p>
  <div class="chips" id="rchips"></div>
  <div id="road"></div>
 </section>
 <style>
 .rdesc{margin:-4px 0 12px;font-size:13.5px;color:var(--sub)}
 .rdesc b{color:var(--pri)}
+.ic{padding:12px 14px;margin-bottom:12px}
+.ih{margin:0 0 10px;font-size:15px}.ih small{font-weight:500;color:var(--sub);font-size:12px;margin-left:6px}
+.clsg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cl{border-radius:12px;padding:9px 10px;background:var(--pri-bg);display:flex;flex-direction:column;gap:2px;position:relative}
+.cl b{font-size:14px}.cl span{font-size:12px;color:var(--sub);line-height:1.35}.cl em{position:absolute;right:9px;top:8px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--pri)}
+.cl.cS{background:#fff7ef}.cl.cM{background:#ffeedd}.cl.cL{background:#ffe1c4}.cl.cX{background:#ffd0a6}
+.tag.cS,.dot.cS{background:#ffcf9f}.tag.cM,.dot.cM{background:#ffad66}.tag.cL,.dot.cL{background:#f58a3a}.tag.cX,.dot.cX{background:#d9560f}
+.tag.cS,.tag.cM{color:#8a3b0d}.tag.cL,.tag.cX{color:#fff}
+.mxw{overflow-x:auto;margin:0 -4px}
+.mx{width:100%;border-collapse:collapse;font-size:12.5px}
+.mx th{font-weight:600;color:var(--sub);font-size:11.5px;padding:4px 2px;text-align:center;white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left;padding-left:4px}
+.mx td{border-top:1px solid var(--line);padding:6px 2px;text-align:center}
+.mx td:first-child{font-weight:600;white-space:nowrap}.mx td small{display:block;font-weight:400;color:var(--sub);font-size:11px}
+.mx .mxh td{font-size:11.5px;font-weight:700;color:var(--pri);background:var(--pri-bg);padding:3px 6px;border-top:0}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%}
+.orow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.orow:first-of-type{border-top:0}
+.otag{flex:none;min-width:62px;text-align:center;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-bg);border-radius:8px;padding:3px 6px}
+.orow p{margin:0;font-size:14px}.orow small{color:var(--sub);font-size:12px}
+.iv .tt{font-size:16.5px}
+.src2{font-size:13px;color:var(--pri);text-decoration:none;margin-left:2px}
+.ob{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
+.ob span{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:#eef1f5;color:#44505f}
+.ob .ru{background:#e9f6ee;color:#23774a}
+.ivd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:6px 0 0;font-size:13.5px}
+.ivd dt{color:var(--sub);white-space:nowrap}.ivd dd{margin:0}
 .tl{position:relative;padding-left:22px}
 .tl::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--pri),var(--pri-bg))}
 .yr{position:relative;margin-bottom:14px}
@@ -221,14 +247,14 @@ const isSpace=x=>{if(SPACE.test(x.title))return true;const r=x.related||[],n=r.f
 const VIEWS={
  news:{t:'발사체 소식',chips:[['kr','국내'],['intl','해외']]},
  hanwha:{t:'한화에어로스페이스',chips:[['hw-space','우주'],['hw-other','우주 외']]},
- notice:{t:'공고·공지',chips:[['kasa','우주항공청'],['kari','항우연'],['g2b','나라장터'],['etc','기타']]},
+ notice:{t:'공고·공지',chips:[['bid','공고'],['ntc','공지'],['kasanews','우주청 소식'],['etc','행사·기타']]},
  sched:{t:'다가오는 일정',chips:[['sched','전체'],['event','행사'],['conf','학회'],['dl','공고 마감']]}
 };
 const CATN={kr:'국내',intl:'해외',hanwha:'한화',kasa:'우주청',kari:'항우연',g2b:'나라장터',conf:'학회',event:'행사'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https?:\/\//.test(String(u||''))?esc(u):'#';
 const $=id=>document.getElementById(id);
-let items=[],updatedAt='',view='home',sub={news:'kr',hanwha:'hw-space',notice:'kasa',sched:'sched'};
+let items=[],updatedAt='',view='home',sub={news:'kr',hanwha:'hw-space',notice:'bid',sched:'sched'};
 
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 function dday(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');if(!m)return null;return Math.round((new Date(+m[1],m[2]-1,+m[3])-today())/864e5)}
@@ -270,14 +296,16 @@ function noticeRow(x){
  <a class="tt" href="${safe(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a>
  ${x.deadline?`<div class="kv"><span>마감 <b>${md(x.deadline)}</b></span></div>`:''}${x.summary?`<p class="sm">${esc(x.summary)}</p>`:''}</div></div>`;
 }
-const rowFor=(x,c)=>x.cat==='conf'?confRow(x):x.cat==='g2b'?bidRow(x):x.cat==='event'?eventRow(x):x.cat==='kari'?noticeRow(x):newsRow(x,c);
+const rowFor=(x,c)=>x.cat==='conf'?confRow(x):x.cat==='g2b'?bidRow(x):x.cat==='event'?eventRow(x):(x.cat==='kari'||(x.cat==='kasa'&&isKasa(x)))?noticeRow(x):newsRow(x,c);
 const byDate=a=>a.sort((x,y)=>String(y.date).localeCompare(String(x.date)));
 const dueKey=x=>{const n=dday(dl(x));return n===null?5000:n<0?10000-n:n};
 const byDue=a=>a.sort((x,y)=>dueKey(x)-dueKey(y));
 const isKasa=x=>/우주항공청|우주청/.test(x.source||'');
+const isBid=x=>x.cat==='g2b'||(x.cat==='kari'&&/공고/.test(x.source||''))||(x.cat==='kasa'&&isKasa(x)&&(/사업공고/.test(x.source||'')||/공고|공모|입찰|모집/.test(x.title)));
+const isNtc=x=>!isBid(x)&&((x.cat==='kasa'&&isKasa(x))||x.cat==='kari'||(x.cat==='event'&&isKasa(x)));
 const of=c=>c==='hw-space'?items.filter(x=>x.cat==='hanwha'&&isSpace(x)):c==='hw-other'?items.filter(x=>x.cat==='hanwha'&&!isSpace(x))
  :c==='sched'?items.filter(upcoming):c==='dl'?items.filter(x=>['g2b','kari','kasa'].includes(x.cat)&&upcoming(x))
- :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='kasa'?items.filter(x=>x.cat==='kasa'||(x.cat==='event'&&isKasa(x))):c==='etc'?items.filter(x=>x.cat==='event'&&!isKasa(x)):items.filter(x=>x.cat===c);
+ :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='kasanews'?items.filter(x=>x.cat==='kasa'&&!isKasa(x)):c==='etc'?items.filter(x=>x.cat==='event'&&!isKasa(x)):items.filter(x=>x.cat===c);
 const match=(x,q)=>[x.title,x.orig,x.source,x.summary,x.org,x.agency,x.note,x.place,...(x.related||[]).map(r=>r.title)].join(' ').toLowerCase().includes(q);
 
 function dcard(x){
@@ -295,14 +323,15 @@ function renderHome(){
  `<div class="sec"><div class="sh"><h2>다가오는 일정</h2><button class="more" data-go="sched">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
  +sec('발사체 주요 소식','news',byDate(items.filter(x=>x.cat==='kr'||x.cat==='intl')).slice(0,4),true)
  +sec('우리 회사 · 우주','hanwha',byDate(of('hw-space')).slice(0,4),false)
- +sec('우주항공청 공지','notice',byDate(items.filter(x=>x.cat==='kasa')).slice(0,3),false);
+ +sec('공고','notice:bid',byDue(items.filter(isBid)).slice(0,3),false)
+ +sec('공지','notice:ntc',byDate(items.filter(isNtc)).slice(0,3),false);
 }
 function renderList(){
  const V=VIEWS[view],c=sub[view],q=$('q').value.trim().toLowerCase();
  $('lt').textContent=V.t;
  $('chips').innerHTML=V.chips.map(([k,n])=>`<button class="chip" data-sub="${k}" aria-pressed="${k===c}">${n}<span class="n">${of(k).length}</span></button>`).join('');
  let a=of(c);if(q)a=a.filter(x=>match(x,q));
- a=(view==='sched'||c==='g2b'||c==='etc')?byDue(a):byDate(a);
+ a=(view==='sched'||c==='bid'||c==='etc')?byDue(a):byDate(a);
  $('list').innerHTML=a.length?a.map(x=>rowFor(x,view==='sched')).join(''):`<div class="empty">${q?'검색 결과가 없습니다.':'아직 항목이 없습니다.'}</div>`;
 }
 function stats(){
@@ -313,9 +342,11 @@ function stats(){
 }
 let road={docs:[],milestones:[]},rsub='tl';
 function renderRoad(){
- $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
+ $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','해외 발사체'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
  const D=Object.fromEntries(road.docs.map(d=>[d.id,d]));const y=new Date().getFullYear();
+ $('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ↗를 누르면 근거 기사가 열립니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
  if(rsub==='lv'){$('road').innerHTML=lvView();return}
+ if(rsub==='intl'){$('road').innerHTML=intlView();return}
  if(rsub==='tl'){
   $('road').innerHTML=`<div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year<=y+1&&+m.year>=y?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(short(d))}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`;
  }else{
@@ -328,6 +359,19 @@ function rk(x,base,h,w,stages,nose){ // 발사체 실루엣: stages=[[비율,색
  const nw=w*(stages.length>2?.74:.86);out+=`<path d="M${x-nw/2} ${y} Q${x-nw/2} ${y-nose*u*.6} ${x} ${y-nose*u} Q${x+nw/2} ${y-nose*u*.6} ${x+nw/2} ${y}Z" fill="#fff" stroke="#c4501a" stroke-width=".8"/>`;
  out+=`<path d="M${x-w/2} ${base} l-${w*.35} ${w*.5} h${w*.35}z M${x+w/2} ${base} l${w*.35} ${w*.5} h-${w*.35}z" fill="#f37321"/>`;
  return out;
+}
+const ORBN={LEO:'저궤도',SSO:'태양동기',MEO:'중궤도',GEO:'정지궤도',LUNAR:'달·심우주'};
+function intlView(){
+ const I=road.intl;if(!I||!I.vehicles)return '<div class="card"><div class="empty">아직 항목이 없습니다.</div></div>';
+ const cls=I.classes,vs=I.vehicles,OR=I.orbits.map(o=>o.o);
+ const legend=`<div class="card ic"><h3 class="ih">규모 분류 <small>저궤도 탑재 능력 기준</small></h3><div class="clsg">${cls.map(c=>`<div class="cl c${c.k}"><b>${esc(c.n)}</b><span>${esc(c.d)}</span><em>${vs.filter(v=>v.cls===c.k).length}종</em></div>`).join('')}</div></div>`;
+ const mx=`<div class="card ic"><h3 class="ih">발사체별 궤도 <small>● 주로 쓰는 궤도</small></h3><div class="mxw"><table class="mx"><thead><tr><th>발사체</th>${OR.map(o=>`<th>${ORBN[o]}</th>`).join('')}</tr></thead><tbody>${cls.map(c=>`<tr class="mxh"><td colspan="${OR.length+1}">${esc(c.n)}</td></tr>`+vs.filter(v=>v.cls===c.k).map(v=>`<tr><td>${esc(v.name)}<small>${esc(v.cc)}</small></td>${OR.map(o=>`<td>${v.orb.includes(o)?'<i class="dot c'+c.k+'"></i>':''}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table></div></div>`;
+ const pl=`<div class="card ic"><h3 class="ih">궤도별 주요 탑재체</h3>${I.orbits.map(o=>`<div class="orow"><span class="otag">${esc(o.n)}</span><div><p>${esc(o.p)}</p><small>${vs.filter(v=>v.orb.includes(o.o)).map(v=>esc(v.name)).join(' · ')}</small></div></div>`).join('')}</div>`;
+ const cards=cls.map(c=>`<div class="sh"><h2>${esc(c.n)} 발사체</h2></div><div class="card">${vs.filter(v=>v.cls===c.k).map(v=>`<div class="row iv"><div class="meta"><span class="tag c${c.k}">${esc(c.n)}</span><span>${esc(v.co)}</span><span>·</span><span>${esc(v.cc)}</span></div>
+ <div class="tt">${esc(v.name)}${v.src?` <a class="src2" href="${safe(v.src)}" target="_blank" rel="noopener" aria-label="근거 기사">↗</a>`:''}</div>
+ <div class="ob">${v.orb.map(o=>`<span>${ORBN[o]}</span>`).join('')}<span class="ru">${esc(v.reuse)}</span></div>
+ <dl class="ivd"><dt>탑재체</dt><dd>${esc(v.pl)}</dd><dt>현황</dt><dd>${esc(v.st)}</dd>${v.nx?`<dt>다음</dt><dd>${esc(v.nx)}</dd>`:''}</dl></div>`).join('')}</div>`).join('');
+ return legend+mx+pl+cards;
 }
 function lvView(){
  const B=200,H=150;
@@ -391,6 +435,7 @@ function lvView(){
 const short=d=>d.id==='d6'?'수송전략':d.id==='d5'?'산업육성':d.id==='dre'?'차세대 확정':d.id==='d4'?'기본계획':d.id==='dv'?'청 비전':d.id==='d26'?'업무계획':d.id==='dn5'?'5차 발사':d.id==='dnl'?'발사 계획':d.id==='dk3'?'차세대 간담회':'우주청';
 function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else renderList()}
 function go(v){
+ if(v&&v.includes(':')){const [a,b]=v.split(':');sub[a]=b;v=a}
  if(!(v==='home'||v==='roadmap'||VIEWS[v]))return;view=v;
  $('v-home').classList.toggle('on',v==='home');$('v-list').classList.toggle('on',!!VIEWS[v]);$('v-road').classList.toggle('on',v==='roadmap');
  for(const b of $('tb').children){if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}

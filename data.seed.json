@@ -786,6 +786,337 @@
      }
     ]
    }
-  ]
+  ],
+  "intl": {
+   "asOf": "2026년 12월",
+   "classes": [
+    {
+     "k": "S",
+     "n": "소형",
+     "d": "저궤도 기준 약 2톤 미만 · 소형위성 전용·맞춤 발사"
+    },
+    {
+     "k": "M",
+     "n": "중형",
+     "d": "약 2~20톤 · 군집위성·지구관측·유인/화물 주력"
+    },
+    {
+     "k": "L",
+     "n": "대형",
+     "d": "약 20~50톤 · 정지궤도 대형위성·심우주"
+    },
+    {
+     "k": "X",
+     "n": "초대형",
+     "d": "약 50톤 이상 · 유인 달 탐사·초대형 군집"
+    }
+   ],
+   "orbits": [
+    {
+     "o": "LEO",
+     "n": "저궤도",
+     "p": "통신 군집(스타링크·아마존 Leo), 우주정거장 유인·화물"
+    },
+    {
+     "o": "SSO",
+     "n": "태양동기",
+     "p": "지구관측(광학·SAR), 소형위성 승차공유"
+    },
+    {
+     "o": "MEO",
+     "n": "중궤도",
+     "p": "항법위성(GPS·갈릴레오), 중궤도 통신"
+    },
+    {
+     "o": "GEO",
+     "n": "정지궤도",
+     "p": "방송·통신, 기상위성 — 무거워서 중형 이상 필요"
+    },
+    {
+     "o": "LUNAR",
+     "n": "달·심우주",
+     "p": "달 착륙선·궤도선, 행성 탐사선"
+    }
+   ],
+   "vehicles": [
+    {
+     "cls": "X",
+     "name": "스타십",
+     "co": "스페이스X",
+     "cc": "미국",
+     "orb": [
+      "LEO",
+      "LUNAR"
+     ],
+     "reuse": "완전 재사용 목표",
+     "pl": "스타링크 V3 군집, 유인 달 착륙선(HLS)",
+     "st": "2026.5 V3 첫 비행 → 2026.9 첫 궤도 비행에서 스타링크 V3 위성 배치",
+     "nx": "궤도 급유 시연 → 달 착륙선 임무",
+     "src": "https://www.foxbusiness.com/technology/spacex-launches-starship-10-hour-test-flight-aiming-orbit-earth-6-times"
+    },
+    {
+     "cls": "X",
+     "name": "창정-10 계열",
+     "co": "CASC(국영)",
+     "cc": "중국",
+     "orb": [
+      "LEO",
+      "LUNAR"
+     ],
+     "reuse": "1단 해상 회수",
+     "pl": "유인 달 착륙(우주선·착륙선 분리 발사)",
+     "st": "2026.7 창정-10B 첫 비행, 1단 해상 그물 회수 성공",
+     "nx": "유인 달 착륙 임무용 2기 발사 계획",
+     "src": "https://scientificamerican.com/article/china-successfully-lands-its-zhuque-3-rocket-rivaling-blue-origin-and-spacex/"
+    },
+    {
+     "cls": "L",
+     "name": "팰컨 헤비",
+     "co": "스페이스X",
+     "cc": "미국",
+     "orb": [
+      "GEO",
+      "LUNAR"
+     ],
+     "reuse": "부스터 재사용",
+     "pl": "대형 정지궤도 위성, 국가안보·심우주 탐사선",
+     "st": "운용 중",
+     "nx": "",
+     "src": ""
+    },
+    {
+     "cls": "L",
+     "name": "뉴글렌",
+     "co": "블루오리진",
+     "cc": "미국",
+     "orb": [
+      "LEO",
+      "GEO",
+      "LUNAR"
+     ],
+     "reuse": "1단 재사용",
+     "pl": "아마존 Leo 군집, 통신위성, 블루문 달 착륙선",
+     "st": "2025.11 첫 부스터 착륙 → 2026.4 첫 부스터 재사용(위성은 목표 궤도 미달)",
+     "nx": "플로리다 발사대 추가·발사 횟수 확대 추진",
+     "src": "https://spaceflightnow.com/category/new-glenn/"
+    },
+    {
+     "cls": "L",
+     "name": "아리안 6 (64형)",
+     "co": "아리안스페이스",
+     "cc": "유럽",
+     "orb": [
+      "LEO",
+      "GEO",
+      "LUNAR"
+     ],
+     "reuse": "소모형",
+     "pl": "아마존 Leo 군집, 정지궤도 통신, 유럽 기관 위성",
+     "st": "2026.2 64형 첫 비행(아마존 Leo 32기) → 2026.6 부스터 개량형(Block 2) 도입",
+     "nx": "발사 횟수 확대",
+     "src": "https://www.flyingmag.com/ariane-64-europe-debut-launch-amazon-satellites/"
+    },
+    {
+     "cls": "L",
+     "name": "벌컨",
+     "co": "ULA",
+     "cc": "미국",
+     "orb": [
+      "LEO",
+      "MEO",
+      "GEO"
+     ],
+     "reuse": "소모형",
+     "pl": "미국 국가안보 위성, 아마존 Leo 군집",
+     "st": "2026.2 비행 이상 발생 후 비행 중단, 재개 준비",
+     "nx": "",
+     "src": "https://thespacereview.com/article/5211/1"
+    },
+    {
+     "cls": "L",
+     "name": "테란 R",
+     "co": "렐러티비티 스페이스",
+     "cc": "미국",
+     "orb": [
+      "LEO",
+      "MEO",
+      "GEO"
+     ],
+     "reuse": "1단 재사용",
+     "pl": "군집위성 배치, 상업·정부 위성",
+     "st": "개발 중 — 케이프커내버럴 LC-16에서 첫 발사 준비",
+     "nx": "첫 발사",
+     "src": "https://relativityspace.com/rockets"
+    },
+    {
+     "cls": "M",
+     "name": "팰컨 9",
+     "co": "스페이스X",
+     "cc": "미국",
+     "orb": [
+      "LEO",
+      "SSO",
+      "MEO",
+      "GEO"
+     ],
+     "reuse": "1단 재사용(한 부스터 30회 이상)",
+     "pl": "스타링크, 유인·화물 우주선, 상업·정부 위성 전반",
+     "st": "운용 중 — 세계 발사의 대부분 담당",
+     "nx": "",
+     "src": ""
+    },
+    {
+     "cls": "M",
+     "name": "뉴트론",
+     "co": "로켓랩",
+     "cc": "미국",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "1단 재사용",
+     "pl": "군집위성, 국가안보 위성",
+     "st": "2026.10 첫 발사 시기를 2027년으로 조정 발표",
+     "nx": "2027 첫 발사, 2차 비행부터 해상 회수 시도",
+     "src": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000067/rklb-10142026ex991.htm"
+    },
+    {
+     "cls": "M",
+     "name": "이클립스",
+     "co": "파이어플라이·노스럽그러먼",
+     "cc": "미국",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "1단 재사용 계획",
+     "pl": "중형 위성, 정부 임무",
+     "st": "개발 중",
+     "nx": "2027 이후 첫 발사",
+     "src": "https://fireflyspace.com/eclipse/"
+    },
+    {
+     "cls": "M",
+     "name": "노바",
+     "co": "스토크 스페이스",
+     "cc": "미국",
+     "orb": [
+      "LEO"
+     ],
+     "reuse": "완전 재사용 목표",
+     "pl": "소형·중형 위성",
+     "st": "2026.9 10억 달러 투자 유치, 시험기 조립",
+     "nx": "2027 초 첫 궤도 발사",
+     "src": "https://satellitetoday.com/finance/2026/09/08/stoke-space-raises-1b-as-startup-approaches-first-launch"
+    },
+    {
+     "cls": "M",
+     "name": "주췌-3",
+     "co": "랜드스페이스(민간)",
+     "cc": "중국",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "1단 재사용",
+     "pl": "중국 저궤도 군집위성",
+     "st": "2026.8 두 번째 비행에서 1단 지상 착륙 성공 — 중국 최초",
+     "nx": "재사용 비행",
+     "src": "https://www.space.com/space-exploration/launches-spacecraft/touchdown-private-chinese-rocket-aces-landing-on-2nd-ever-flight/amp/"
+    },
+    {
+     "cls": "M",
+     "name": "H3",
+     "co": "JAXA·미쓰비시중공업",
+     "cc": "일본",
+     "orb": [
+      "SSO",
+      "GEO",
+      "LUNAR"
+     ],
+     "reuse": "소모형",
+     "pl": "정부 위성(항법·관측), 화물선, 화성 위성 탐사선(MMX)",
+     "st": "2025.12 실패 후 2026.6 저비용 30형태로 비행 재개 성공",
+     "nx": "연 6~8회 발사 목표",
+     "src": "https://www.gktoday.in/japans-h3-rocket-returns-with-low-cost-variant/"
+    },
+    {
+     "cls": "M",
+     "name": "LVM3 · PSLV",
+     "co": "ISRO",
+     "cc": "인도",
+     "orb": [
+      "LEO",
+      "SSO",
+      "GEO",
+      "LUNAR"
+     ],
+     "reuse": "소모형(차세대 NGLV는 부분 재사용 개발)",
+     "pl": "가간얀 유인 프로그램, 상업 통신위성, 지구관측",
+     "st": "2026.1 PSLV 3단 이상 → 비행 재개 추진",
+     "nx": "가간얀 무인 시험비행, 차세대발사체(NGLV) 개발",
+     "src": "https://blitzindiamedia.com/technology/isro-pslv-return-to-flight-2026-launch-recovery/"
+    },
+    {
+     "cls": "S",
+     "name": "일렉트론",
+     "co": "로켓랩",
+     "cc": "미국·뉴질랜드",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "소모형",
+     "pl": "소형 지구관측(SAR)·과학위성 전용 발사",
+     "st": "운용 중 — 소형 발사체 중 최다 발사",
+     "nx": "",
+     "src": "https://www.theregister.com/2025/11/11/rocket_labs_neutron_slips_2026/"
+    },
+    {
+     "cls": "S",
+     "name": "스펙트럼",
+     "co": "이자르 에어로스페이스",
+     "cc": "독일",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "소모형",
+     "pl": "큐브위성·소형위성",
+     "st": "2026.9.5 두 번째 비행에서 궤도 도달 — 유럽 본토 민간 최초",
+     "nx": "상업 발사 시작",
+     "src": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Spectrum_s_qualifying_second_launch"
+    },
+    {
+     "cls": "S",
+     "name": "알파",
+     "co": "파이어플라이",
+     "cc": "미국",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "소모형",
+     "pl": "소형 정부·상업 위성",
+     "st": "2026.3 비행 재개",
+     "nx": "개량형(Block 2) 첫 비행",
+     "src": "https://spaceflightnow.com/2026/08/11/firefly-aerospace-pushes-debut-of-alpha-block-2-rocket-to-the-fourth-quarter-of-2026/"
+    },
+    {
+     "cls": "S",
+     "name": "비크람-1",
+     "co": "스카이루트",
+     "cc": "인도",
+     "orb": [
+      "LEO"
+     ],
+     "reuse": "소모형",
+     "pl": "소형위성",
+     "st": "2026년 첫 비행에서 궤도 도달 — 인도 민간 최초",
+     "nx": "",
+     "src": "https://www.ispa.space/assets/pdf/newsletter/July%202026%20Newsletter.pdf"
+    }
+   ]
+  }
  }
 }

@@ -13,10 +13,10 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; LVBriefing/1.0)"}
 
 # 카테고리별 검색어 (Google 뉴스 RSS)
 QUERIES = {
-    "hanwha": [("한화에어로스페이스", "ko"), ("한화에어로", "ko")],
+    "hanwha": [("한화에어로스페이스", "ko"), ("한화에어로", "ko"), ("한화에어로스페이스 우주", "ko")],
     "kr": [("누리호", "ko"), ("차세대발사체", "ko"), ("재사용발사체", "ko"), ("우주발사체", "ko"),
            ("나로우주센터", "ko"), ("제2우주센터", "ko"), ("이노스페이스 발사", "ko"), ("메탄엔진 발사체", "ko"),
-           ("고체발사체", "ko"), ("페리지 발사체", "ko")],
+           ("고체발사체", "ko"), ("페리지 발사체", "ko"), ("우주항공청 발사체", "ko"), ("발사체 엔진", "ko")],
     "intl": [("rocket launch", "en"), ("SpaceX Starship", "en"), ("Falcon 9 launch", "en"),
              ("Rocket Lab Neutron", "en"), ("Blue Origin New Glenn", "en"), ("Ariane 6", "en"),
              ("ULA Vulcan", "en"), ("China rocket launch", "en"), ("H3 rocket JAXA", "en"), ("ISRO launch", "en")],
@@ -63,41 +63,122 @@ def gnews(q, lang):
     return out
 
 
+NAVER_UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+            "Accept-Language": "ko-KR,ko;q=0.9"}
+
+
+def _nv_time(t):
+    """네이버 표시 시각('3시간 전', '2026.08.20.') → datetime"""
+    t = t.strip()
+    m = re.match(r"(\d+)\s*(분|시간|일|주)\s*전", t)
+    if m:
+        n = int(m.group(1)); u = m.group(2)
+        d = {"분": dt.timedelta(minutes=n), "시간": dt.timedelta(hours=n), "일": dt.timedelta(days=n), "주": dt.timedelta(weeks=n)}[u]
+        return NOW - d
+    m = re.match(r"(20\d\d)\.(\d{1,2})\.(\d{1,2})", t)
+    if m:
+        return dt.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), 12, tzinfo=KST)
+    return None
+
+
+def naver_news(q):
+    """네이버 뉴스 검색 첫 화면(최신순). 실제 기사 시각을 쓰므로 날짜가 정확함"""
+    out, seen = [], set()
+    url = "https://search.naver.com/search.naver?" + urllib.parse.urlencode({"where": "news", "query": q, "sort": "1"})
+    try:
+        req = urllib.request.Request(url, headers=NAVER_UA)
+        h = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+    except Exception as e:
+        print("  ! 네이버 실패", q, e, file=sys.stderr)
+        return out
+    press, when = "", None
+    tok = re.compile(
+        r'profile-info-title-text">.*?<span[^>]*>([^<]+)</span>'
+        r'|profile-info-subtext">(?:<[^>]+>)*([^<]*?(?:전|\d{4}\.\d{1,2}\.\d{1,2}\.?))<'
+        r'|<a[^>]+href="([^"]+)"[^>]*data-heatmap-target="\.tit"[^>]*>(.*?)</a>', re.S)
+    for m in tok.finditer(h):
+        if m.group(1):
+            press, when = html.unescape(m.group(1)).strip(), None
+        elif m.group(2):
+            tt = _nv_time(m.group(2))
+            if tt:
+                when = tt
+        elif m.group(3):
+            link = html.unescape(m.group(3))
+            title = html.unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", "", m.group(4).split('</span>')[0]))).strip()
+            if not title or link in seen or not when:
+                continue
+            seen.add(link)
+            out.append({"title": title, "source": press or "뉴스", "url": link,
+                        "date": when.strftime("%Y-%m-%d"), "ts": when.isoformat()})
+    time.sleep(0.5)
+    return out
+
+
+def verify_date(a):
+    """구글 뉴스 날짜는 재수집 시각일 때가 있어 네이버에서 같은 제목을 찾아 실제 날짜로 바꿈"""
+    key = norm(a["title"])[:40]
+    for b in naver_news(a["title"][:60]):
+        if norm(b["title"])[:40] == key or difflib.SequenceMatcher(None, norm(b["title"]), norm(a["title"])).ratio() >= 0.85:
+            if b["date"] < a["date"]:
+                a["date"], a["ts"] = b["date"], b["ts"]
+            return a
+    return a
+
+
 def norm(t):
     t = re.sub(r"\[[^\]]*\]|\([^)]*\)|【[^】]*】", " ", t)
     t = re.sub(r"[^\w가-힣 ]", " ", t.lower())
     return re.sub(r"\s+", " ", t).strip()
 
 
-COMMON = set("""한화에어로스페이스 한화에어로 한화 발사체 우주 우주항공청 우주청 누리호 로켓 발사 개발 추진 국내 한국 정부 기업 확대 위한 대한 한화그룹 방위산업 방산업계 우주항공 글로벌 2026년 2027년
+COMMON = set("""한화에어로스페이스 한화에어로 한화에어 한화에어로스페이 한화 발사체 우주 우주항공청 우주청 누리호 로켓 발사 개발 추진 국내 한국 정부 기업 확대 위한 대한 한화그룹 방위산업 방산업계 우주항공 글로벌 2026년 2027년
 spacex rocket launch launches launched the a of to for in on and with its first new s nasa""".split())
 
+GENERIC_KO = set("""협력 맞손 확대 강화 공략 추진 체결 공개 수주 계약 공급 시장 사업 기술 해외 수출 방산 협약 업무협약 mou 나선다 나서 본격 속도 확보 성공 계획 발표
+가속 선보 선보여 참가 진출 기반 역량 인프라 서비스 운용 개발 투자 지원 국가 세계 미래 첨단 대표 신규 최초 종합 단독 영상 포토 현장 속보 주가 상승 하락 증권 시총""".split())
+
 GENERIC_EN = set('space falcon rocket launch starship spacex booster first with from that this will mission flight orbit satellite satellites launches'.split())
+
+JOSA = re.compile(r"(으로|에서|에게|까지|부터|이라|라는|하는|했다|한다|하고|와의|과의|에도|으론|로|은|는|이|가|을|를|에|와|과|의|도|만)$")
 
 def toks(t):
     ws = set()
     for w in norm(t).split():
+        if re.search("[가-힣]", w) and len(w) > 2:
+            ws.add(JOSA.sub("", w))
         ws.add(w)
         ws.update(re.findall('[a-z0-9]{3,}', w))
-    return {w for w in ws if len(w) >= 2 and w not in COMMON}
+    return {w for w in ws if len(w) >= 2 and w not in COMMON and w not in GENERIC_KO}
 
 def bigrams(t):
     t = norm(t).replace(" ", "")
     return {t[i:i+2] for i in range(len(t) - 1)}
 
+PLACES = set("""노르웨이 폴란드 미국 독일 프랑스 영국 유럽 호주 루마니아 중국 일본 인도 캐나다 브라질 사우디 중동 이집트 베트남 필리핀 튀르키예 핀란드
+에스토니아 스웨덴 이탈리아 스페인 우크라이나 러시아 대만 고흥 순천 창원 대전 서울 제주 전남 경남""".split())
+
+NUMTOK = re.compile(r"\d+(?:[.,]\d+)?(?:조|억|만|종|개국|개|대|기|t|톤|차|호|%)")
+
 def similar(a, b):
     na, nb = norm(a), norm(b)
     if not na or not nb:
         return False
-    if difflib.SequenceMatcher(None, na, nb).ratio() >= 0.6:
+    if difflib.SequenceMatcher(None, na, nb).ratio() >= 0.55:
         return True
     ba, bb = bigrams(a), bigrams(b)
-    if len(ba & bb) / max(1, len(ba | bb)) >= 0.38:
+    jac = len(ba & bb) / max(1, len(ba | bb))
+    if jac >= 0.33:
         return True
     common = toks(a) & toks(b)
-    if any((len(w) >= 4 and re.search('[가-힣]', w)) or (len(w) >= 4 and re.fullmatch('[a-z0-9]+', w) and w not in GENERIC_EN) for w in common):
+    strong = [w for w in common if ((len(w) >= 3 and re.search('[가-힣]', w)) or (len(w) >= 4 and re.fullmatch('[a-z0-9]+', w) and w not in GENERIC_EN))
+              and not any(w != v and v.startswith(w) for v in common) and not any(w.startswith(p) for p in PLACES)]
+    nums = set(NUMTOK.findall(a)) & set(NUMTOK.findall(b))
+    if nums and (strong or len(common) >= 2 or jac >= 0.15):
+        return True          # 같은 숫자(671억, 7종 등) + 같은 핵심어
+    if len(strong) >= 2:
         return True
-    return len(common) >= 3 or (len(common) >= 2 and len(ba & bb) / max(1, len(ba | bb)) >= 0.22)
+    return len(common) >= 3 or (len(common) >= 2 and jac >= 0.2) or (bool(strong) and jac >= 0.16)
 
 
 def hid(s):
@@ -105,23 +186,39 @@ def hid(s):
 
 
 def group(items, existing):
-    """같은 사건 기사 묶기: 대표 1건 + related"""
+    """같은 사건 기사 묶기: 대표 1건 + related (대표·관련 앞부분 제목과 비교)"""
     reps = [x for x in existing]
+    for r in reps:  # 예전 데이터의 중복 related 정리
+        seen, rel = {norm(r["title"]), r["url"]}, []
+        for z in r.get("related", []):
+            k = norm(z["title"])
+            if z["url"] in seen or k in seen:
+                continue
+            seen.update([z["url"], k]); rel.append(z)
+        r["related"] = rel[:30]
     for a in sorted(items, key=lambda x: x["ts"]):
-        if any(a["url"] == r["url"] or any(a["url"] == z["url"] for z in r.get("related", [])) for r in reps):
+        k = norm(a["title"])
+        if any(a["url"] == r["url"] or k == norm(r["title"]) or any(a["url"] == z["url"] or k == norm(z["title"]) for z in r.get("related", [])) for r in reps):
             continue
         hit = None
         for r in reps:
-            if r["cat"] == a["cat"] and abs((dt.date.fromisoformat(r["date"][:10]) - dt.date.fromisoformat(a["date"])).days) <= 2 \
-                    and similar(r["title"], a["title"]):
+            if r["cat"] != a["cat"] or abs((dt.date.fromisoformat(r.get("d0", r["date"])[:10]) - dt.date.fromisoformat(a["date"])).days) > 2:
+                continue
+            if similar(r["title"], a["title"]):
                 hit = r
                 break
         if hit:
-            hit.setdefault("related", []).append({"title": a["title"], "source": a["source"], "url": a["url"]})
+            if len(hit.setdefault("related", [])) < 30:
+                hit["related"].append({k2: a[k2] for k2 in ("title", "source", "url", "date", "orig") if a.get(k2)})
+            if a["date"] > hit["date"]:
+                hit["date"] = a["date"]
         else:
-            reps.append({"id": hid(a["url"]), "cat": a["cat"], "date": a["date"], "source": a["source"],
-                         "title": a["title"], "url": a["url"], "summary": "", "related": [],
-                         "addedAt": NOW.isoformat(timespec="minutes")})
+            rep = {"id": hid(a["url"]), "cat": a["cat"], "date": a["date"], "d0": a["date"], "source": a["source"],
+                   "title": a["title"], "url": a["url"], "summary": "", "related": [],
+                   "addedAt": a.get("addedAt") or NOW.isoformat(timespec="minutes")}
+            if a.get("orig"):
+                rep["orig"] = a["orig"]
+            reps.append(rep)
     return reps
 
 
@@ -345,6 +442,51 @@ def kasa_events(kasa_items, known):
     return out
 
 
+G2B_WORDS = ["발사체", "우주", "위성", "로켓", "추진기관", "발사대", "발사장", "궤도", "탑재체", "누리호", "달 탐사", "달착륙", "지상국", "우주센터"]
+G2B_SKIP = re.compile(r"위성(방송|안테나 설치|TV)|우주(복|인|산 )|청소|급식|피복|위성도시")
+
+
+def g2b_bids():
+    """조달청 나라장터 입찰공고 (공공데이터포털 API, 깃허브 Secrets의 G2B_KEY 필요)"""
+    key = os.environ.get("G2B_KEY", "").strip()
+    if not key:
+        print("  - G2B_KEY 없음: 나라장터 자동 수집 건너뜀", file=sys.stderr)
+        return []
+    out, seen = [], set()
+    bgn = (NOW - dt.timedelta(days=14)).strftime("%Y%m%d0000")
+    end = NOW.strftime("%Y%m%d2359")
+    ops = ["getBidPblancListInfoServcPPSSrch", "getBidPblancListInfoThngPPSSrch", "getBidPblancListInfoCnstwkPPSSrch"]
+    for word in G2B_WORDS:
+        for op in ops:
+            q = {"numOfRows": "100", "pageNo": "1", "inqryDiv": "1", "inqryBgnDt": bgn, "inqryEndDt": end,
+                 "bidNtceNm": word, "type": "json"}
+            url = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService/" + op + "?serviceKey=" + key + "&" + urllib.parse.urlencode(q)
+            try:
+                body = json.loads(fetch(url, 30).decode("utf-8", "ignore"))
+                rows = body.get("response", {}).get("body", {}).get("items") or []
+                if isinstance(rows, dict):
+                    rows = rows.get("item", [])
+                if isinstance(rows, dict):
+                    rows = [rows]
+            except Exception as e:
+                print("  ! 나라장터 실패", word, op, e, file=sys.stderr)
+                continue
+            for r in rows:
+                no = "%s-%s" % (r.get("bidNtceNo", ""), r.get("bidNtceOrd", "00"))
+                name = (r.get("bidNtceNm") or "").strip()
+                if not name or no in seen or G2B_SKIP.search(name) or not any(w in name for w in G2B_WORDS):
+                    continue
+                seen.add(no)
+                pub = (r.get("bidNtceDt") or "")[:10] or NOW.strftime("%Y-%m-%d")
+                close = (r.get("bidClseDt") or "").strip()[:16]
+                out.append({"id": hid("g2b" + no), "cat": "g2b", "date": pub, "source": "나라장터", "title": name,
+                            "url": r.get("bidNtceDtlUrl") or ("https://www.g2b.go.kr/link/PNPE027_01/single/?bidPbancNo=" + r.get("bidNtceNo", "")),
+                            "summary": "", "bidNo": no, "agency": r.get("dminsttNm") or r.get("ntceInsttNm") or "",
+                            "deadline": close, "related": [], "addedAt": NOW.isoformat(timespec="minutes")})
+            time.sleep(0.2)
+    return out
+
+
 def main():
     try:
         old = json.load(open(DATA, encoding="utf-8"))
@@ -370,7 +512,12 @@ def main():
     fresh = []
     for cat, qs in QUERIES.items():
         for q, lang in qs:
-            for a in gnews(q, lang):
+            got = gnews(q, lang)
+            if lang == "ko":
+                got = [dict(x, via="google") for x in got] + naver_news(q)
+            for a in got:
+                if dt.date.fromisoformat(a["date"]) < cutoff:
+                    continue
                 a["cat"] = cat
                 if any(w in a["title"] for w in EXCLUDE.get(cat, [])):
                     continue
@@ -384,16 +531,35 @@ def main():
 
     # 카테고리 간 중복 제거: 한화 > 국내 > 우주청 > 해외 순으로 우선
     seen, uniq = set(), []
-    for a in sorted(fresh, key=lambda x: ["hanwha", "kr", "kasa", "intl"].index(x["cat"])):
+    for a in sorted(fresh, key=lambda x: (["hanwha", "kr", "kasa", "intl"].index(x["cat"]), x.get("via") == "google")):
         k = norm(a["title"])
         if a["url"] in seen or k in seen:
             continue
         seen.update([a["url"], k])
         uniq.append(a)
 
+    # 구글에서만 잡힌 국내 기사는 네이버로 실제 날짜 확인 (옛 기사가 최신으로 뜨는 문제 방지)
+    stale = set(old.get("stale", []))  # 날짜 확인 결과 옛 기사로 밝혀진 주소 (다시 넣지 않음)
+    known_urls = {x["url"] for x in items} | {r["url"] for x in items for r in x.get("related", [])}
+    todo = [a for a in uniq if a.get("via") == "google" and a["url"] not in known_urls and a["url"] not in stale]
+    for a in todo[:int(os.environ.get("VERIFY_MAX", "60"))]:
+        verify_date(a)
+    if os.environ.get("VERIFY_EXISTING"):
+        for x in items:
+            if x["cat"] in ("hanwha", "kr", "kasa") and not x["source"].startswith("우주항공청"):
+                verify_date(x)
+    stale |= {a["url"] for a in uniq + items if a["cat"] in ("hanwha", "kr", "kasa", "intl") and dt.date.fromisoformat(a["date"][:10]) < cutoff}
+    uniq = [a for a in uniq if a["url"] not in stale]
+    uniq = [a for a in uniq if dt.date.fromisoformat(a["date"]) >= cutoff and a["date"] <= NOW.strftime("%Y-%m-%d")]
+    items = [x for x in items if x["cat"] not in ("hanwha", "kr", "kasa", "intl") or dt.date.fromisoformat(x["date"][:10]) >= cutoff]
+
     known_events = {x["url"]: x for x in items if x["cat"] == "event"}
     existing = [x for x in items if x["cat"] not in ("conf", "g2b", "kari", "event")]
-    others = [x for x in items if x["cat"] in ("conf", "g2b", "event")]
+    others = [x for x in items if x["cat"] in ("conf", "event")]
+    bids = {x["bidNo"]: x for x in items if x["cat"] == "g2b"}
+    for b in g2b_bids():
+        bids.setdefault(b["bidNo"], b)
+    others += list(bids.values())
     known_kari = {x["url"]: x for x in items if x["cat"] == "kari"}
     kari = kari_boards(known_kari)
     if not kari:  # 접속 실패 시 기존 유지
@@ -403,9 +569,25 @@ def main():
     got = {e["url"] for e in evs}
     evs += [e for e in known_events.values() if e["url"] not in got and dt.date.fromisoformat(e["eventDate"]) >= NOW.date()]
     others += [e for e in evs if dt.date.fromisoformat(e["eventDate"]) >= NOW.date()]
-    merged = group(uniq, existing)
+    # 기존 묶음을 풀어서 새 기사와 함께 처음부터 다시 묶음 (규칙이 바뀌어도 일관되게)
+    flat = []
+    for x in existing:
+        flat.append({"cat": x["cat"], "title": x["title"], "source": x["source"], "url": x["url"], "date": x["date"][:10],
+                     "ts": x["date"][:10] + "T09:00", "orig": x.get("orig"), "addedAt": x.get("addedAt")})
+        for z in x.get("related", []):
+            flat.append({"cat": x["cat"], "title": z["title"], "source": z.get("source", ""), "url": z["url"],
+                         "date": (z.get("date") or x["date"])[:10], "ts": (z.get("date") or x["date"])[:10] + "T09:00",
+                         "orig": z.get("orig"), "addedAt": x.get("addedAt")})
+    have = {f["url"] for f in flat}
+    merged = group(flat + [a for a in uniq if a["url"] not in have], [])
 
-    res = others[:]
+    uniq_o, seen_o = [], set()
+    for x in others:  # 같은 행사·공고가 여러 번 들어가지 않게
+        k = (x["cat"], x["url"], x.get("eventDate") or x.get("bidNo") or x["title"])
+        if k in seen_o:
+            continue
+        seen_o.add(k); uniq_o.append(x)
+    res = uniq_o
     for cat, n in MAX_PER_CAT.items():
         c = sorted([x for x in merged if x["cat"] == cat], key=lambda x: x["date"], reverse=True)[:n]
         res += c
@@ -429,7 +611,9 @@ def main():
             if t != z["title"]:
                 z["orig"], z["title"] = z["title"], t
 
-    out = {"updatedAt": NOW.isoformat(timespec="minutes"), "items": res}
+    for x in res:
+        x.pop("d0", None)
+    out = {"updatedAt": NOW.isoformat(timespec="minutes"), "items": res, "stale": sorted(stale)[-3000:]}
     if old.get("roadmap"):
         out["roadmap"] = old["roadmap"]  # 로드맵은 직접 관리
     json.dump(out, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

@@ -1,7 +1,7 @@
 """발사체 브리핑 수집기: Google 뉴스 RSS + 우주항공청 게시판 → data.json
 실행: python collect.py   (GitHub Actions에서 하루 2회)
 """
-import json, re, time, hashlib, html, datetime as dt, urllib.request, urllib.parse, difflib, os, sys
+import json, re, time, hashlib, html, datetime as dt, urllib.request, urllib.error, urllib.parse, difflib, os, sys
 import xml.etree.ElementTree as ET
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -454,6 +454,7 @@ def g2b_bids():
         print("  - G2B_KEY 없음: 나라장터 자동 수집 건너뜀", file=sys.stderr)
         return []
     out, seen, fails = [], set(), 0
+    paths = ["/1230000/ad/BidPublicInfoService/", "/1230000/BidPublicInfoService05/", "/1230000/BidPublicInfoService04/"]
     bgn = (NOW - dt.timedelta(days=14)).strftime("%Y%m%d0000")
     end = NOW.strftime("%Y%m%d2359")
     ops = ["getBidPblancListInfoServcPPSSrch", "getBidPblancListInfoThngPPSSrch", "getBidPblancListInfoCnstwkPPSSrch"]
@@ -461,7 +462,7 @@ def g2b_bids():
         for op in ops:
             q = {"numOfRows": "100", "pageNo": "1", "inqryDiv": "1", "inqryBgnDt": bgn, "inqryEndDt": end,
                  "bidNtceNm": word, "type": "json"}
-            url = os.environ.get("G2B_BASE", "http://apis.data.go.kr") + "/1230000/ad/BidPublicInfoService/" + op + "?serviceKey=" + key + "&" + urllib.parse.urlencode(q)
+            url = os.environ.get("G2B_BASE", "http://apis.data.go.kr") + paths[0] + op + "?serviceKey=" + key + "&" + urllib.parse.urlencode(q)
             if fails >= 3:
                 break  # 연속 실패면 이번 회차는 건너뜀
             try:
@@ -477,6 +478,17 @@ def g2b_bids():
                     rows = rows.get("item", [])
                 if isinstance(rows, dict):
                     rows = [rows]
+            except urllib.error.HTTPError as e:
+                try:
+                    msg = re.sub(r"\s+", " ", e.read().decode("utf-8", "ignore"))[:160]
+                except Exception:
+                    msg = ""
+                print("  ! 나라장터 실패", word, op, e.code, msg, file=sys.stderr)
+                if e.code == 404 and len(paths) > 1:
+                    paths.pop(0); fails = 0  # 다른 주소 형식으로 재시도
+                    continue
+                fails += 1
+                continue
             except Exception as e:
                 print("  ! 나라장터 실패", word, op, type(e).__name__, file=sys.stderr)
                 fails += 1

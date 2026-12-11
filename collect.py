@@ -453,7 +453,7 @@ def g2b_bids():
     if not key:
         print("  - G2B_KEY 없음: 나라장터 자동 수집 건너뜀", file=sys.stderr)
         return []
-    out, seen = [], set()
+    out, seen, fails = [], set(), 0
     bgn = (NOW - dt.timedelta(days=14)).strftime("%Y%m%d0000")
     end = NOW.strftime("%Y%m%d2359")
     ops = ["getBidPblancListInfoServcPPSSrch", "getBidPblancListInfoThngPPSSrch", "getBidPblancListInfoCnstwkPPSSrch"]
@@ -461,17 +461,27 @@ def g2b_bids():
         for op in ops:
             q = {"numOfRows": "100", "pageNo": "1", "inqryDiv": "1", "inqryBgnDt": bgn, "inqryEndDt": end,
                  "bidNtceNm": word, "type": "json"}
-            url = "https://apis.data.go.kr/1230000/ad/BidPublicInfoService/" + op + "?serviceKey=" + key + "&" + urllib.parse.urlencode(q)
+            url = os.environ.get("G2B_BASE", "http://apis.data.go.kr") + "/1230000/ad/BidPublicInfoService/" + op + "?serviceKey=" + key + "&" + urllib.parse.urlencode(q)
+            if fails >= 3:
+                break  # 연속 실패면 이번 회차는 건너뜀
             try:
-                body = json.loads(fetch(url, 30).decode("utf-8", "ignore"))
+                raw = fetch(url, 15).decode("utf-8", "ignore")
+                if raw.lstrip().startswith("<"):
+                    print("  ! 나라장터 응답(XML):", re.sub(r"\s+", " ", raw)[:200], file=sys.stderr)
+                    fails += 1
+                    continue
+                body = json.loads(raw)
+                fails = 0
                 rows = body.get("response", {}).get("body", {}).get("items") or []
                 if isinstance(rows, dict):
                     rows = rows.get("item", [])
                 if isinstance(rows, dict):
                     rows = [rows]
             except Exception as e:
-                print("  ! 나라장터 실패", word, op, e, file=sys.stderr)
+                print("  ! 나라장터 실패", word, op, type(e).__name__, file=sys.stderr)
+                fails += 1
                 continue
+            print("  - 나라장터", word, op[-15:], len(rows), "건", file=sys.stderr)
             for r in rows:
                 no = "%s-%s" % (r.get("bidNtceNo", ""), r.get("bidNtceOrd", "00"))
                 name = (r.get("bidNtceNm") or "").strip()

@@ -242,6 +242,7 @@ def relevant(cat, a):
     if cat == "intl":
         return any(w in tl for w in INTL_WORDS) and not any(w in tl for w in INTL_BAD)
     if cat == "kasa":
+        a["cat"] = "kr"  # 우주청 관련 언론 기사는 발사체 소식으로
         return ("우주항공청" in t or "우주청" in t) and any(w in t for w in ["공고", "공모", "설명회", "발표", "계획", "위원회", "선정", "지원", "사업"])
     return True
 
@@ -263,8 +264,8 @@ def kasa_board():
             if not a or not d:
                 continue
             title = html.unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", a.group(2)))).strip()
-            if any(w in title for w in EXCLUDE["kasa"] + ["채용", "임기제", "면접"]):
-                continue
+            if "사업공고" not in src and any(w in title for w in EXCLUDE["kasa"] + ["채용", "임기제", "면접"]):
+                continue  # 사업공고 게시판은 모두 포함
             link = urllib.parse.urljoin(url, html.unescape(a.group(1)))
             link = re.sub(r";jsessionid=[^?]*", "", link)
             out.append({"cat": "kasa", "title": title, "source": src, "url": link,
@@ -326,7 +327,7 @@ def translate_many(texts):
 
 KARI_BOARDS = [("https://www.kari.re.kr/kor/article/ATCL90a22172e", "항우연 공지사항"),
                ("https://www.kari.re.kr/kor/article/ATCLd4f64ac47", "항우연 연구사업공고")]
-KARI_SPACE = re.compile("우주|발사체|위성|누리호|나로|달 착륙|궤도|탐사|추진기관|엔진")
+KARI_SPACE = re.compile("위성|발사체|누리호|로켓|추진기관|발사")
 KARI_SKIP = re.compile("채용|명절|청탁|친인척|인사|직원|휴무|개인정보")
 DATE_RE = r"(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})"
 
@@ -397,8 +398,8 @@ def kari_boards(known):
                     body = re.sub(r"\s+", " ", html.unescape(re.sub("<[^>]+>", " ", fetch(link).decode("utf-8", "ignore"))))
                 except Exception:
                     pass
-                if not (KARI_SPACE.search(title) or KARI_SPACE.search(body[:4000])):
-                    continue
+                if not (KARI_SPACE.search(title) or KARI_SPACE.search(body[:1500])):
+                    continue  # 항우연은 위성·발사체 관련만
                 item = {"id": hid(link), "cat": "kari", "date": d.group(1), "source": src, "title": title, "url": link,
                         "summary": "", "deadline": find_deadline(body), "related": [], "addedAt": NOW.isoformat(timespec="minutes")}
             out.append(item)

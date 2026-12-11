@@ -852,7 +852,11 @@
      "pl": "스타링크 V3 군집, 유인 달 착륙선(HLS)",
      "st": "2026.5 V3 첫 비행 → 2026.9 첫 궤도 비행에서 스타링크 V3 위성 배치",
      "nx": "궤도 급유 시연 → 달 착륙선 임무",
-     "src": "https://www.foxbusiness.com/technology/spacex-launches-starship-10-hour-test-flight-aiming-orbit-earth-6-times"
+     "src": "https://www.foxbusiness.com/technology/spacex-launches-starship-10-hour-test-flight-aiming-orbit-earth-6-times",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=SpaceX%20Starship",
+     "cost": "목표 약 200달러 이하",
+     "plan": false
     },
     {
      "cls": "X",
@@ -867,7 +871,11 @@
      "pl": "유인 달 착륙(우주선·착륙선 분리 발사)",
      "st": "2026.7 창정-10B 첫 비행, 1단 해상 그물 회수 성공",
      "nx": "유인 달 착륙 임무용 2기 발사 계획",
-     "src": "https://scientificamerican.com/article/china-successfully-lands-its-zhuque-3-rocket-rivaling-blue-origin-and-spacex/"
+     "src": "https://scientificamerican.com/article/china-successfully-lands-its-zhuque-3-rocket-rivaling-blue-origin-and-spacex/",
+     "nat": "중국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Long%20March%2010",
+     "cost": "비공개",
+     "plan": false
     },
     {
      "cls": "L",
@@ -882,7 +890,11 @@
      "pl": "대형 정지궤도 위성, 국가안보·심우주 탐사선",
      "st": "운용 중",
      "nx": "",
-     "src": ""
+     "src": "",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Falcon%20Heavy",
+     "cost": "약 1,500달러",
+     "plan": false
     },
     {
      "cls": "L",
@@ -898,23 +910,11 @@
      "pl": "아마존 Leo 군집, 통신위성, 블루문 달 착륙선",
      "st": "2025.11 첫 부스터 착륙 → 2026.4 첫 부스터 재사용(위성은 목표 궤도 미달)",
      "nx": "플로리다 발사대 추가·발사 횟수 확대 추진",
-     "src": "https://spaceflightnow.com/category/new-glenn/"
-    },
-    {
-     "cls": "L",
-     "name": "아리안 6 (64형)",
-     "co": "아리안스페이스",
-     "cc": "유럽",
-     "orb": [
-      "LEO",
-      "GEO",
-      "LUNAR"
-     ],
-     "reuse": "소모형",
-     "pl": "아마존 Leo 군집, 정지궤도 통신, 유럽 기관 위성",
-     "st": "2026.2 64형 첫 비행(아마존 Leo 32기) → 2026.6 부스터 개량형(Block 2) 도입",
-     "nx": "발사 횟수 확대",
-     "src": "https://www.flyingmag.com/ariane-64-europe-debut-launch-amazon-satellites/"
+     "src": "https://spaceflightnow.com/category/new-glenn/",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=New%20Glenn",
+     "cost": "약 1,500~2,500달러",
+     "plan": false
     },
     {
      "cls": "L",
@@ -930,7 +930,11 @@
      "pl": "미국 국가안보 위성, 아마존 Leo 군집",
      "st": "2026.2 비행 이상 발생 후 비행 중단, 재개 준비",
      "nx": "",
-     "src": "https://thespacereview.com/article/5211/1"
+     "src": "https://thespacereview.com/article/5211/1",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Vulcan%20Centaur",
+     "cost": "약 4,000~5,000달러",
+     "plan": false
     },
     {
      "cls": "L",
@@ -946,7 +950,11 @@
      "pl": "군집위성 배치, 상업·정부 위성",
      "st": "개발 중 — 케이프커내버럴 LC-16에서 첫 발사 준비",
      "nx": "첫 발사",
-     "src": "https://relativityspace.com/rockets"
+     "src": "https://relativityspace.com/rockets",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Terran%20R",
+     "cost": "비공개",
+     "plan": true
     },
     {
      "cls": "M",
@@ -963,7 +971,11 @@
      "pl": "스타링크, 유인·화물 우주선, 상업·정부 위성 전반",
      "st": "운용 중 — 세계 발사의 대부분 담당",
      "nx": "",
-     "src": ""
+     "src": "",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Falcon%209",
+     "cost": "약 3,000~4,000달러",
+     "plan": false
     },
     {
      "cls": "M",
@@ -978,7 +990,11 @@
      "pl": "군집위성, 국가안보 위성",
      "st": "2026.10 첫 발사 시기를 2027년으로 조정 발표",
      "nx": "2027 첫 발사, 2차 비행부터 해상 회수 시도",
-     "src": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000067/rklb-10142026ex991.htm"
+     "src": "https://www.sec.gov/Archives/edgar/data/0001819994/000181999426000067/rklb-10142026ex991.htm",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Neutron%20%28rocket%29",
+     "cost": "목표 약 4,000달러",
+     "plan": true
     },
     {
      "cls": "M",
@@ -993,7 +1009,11 @@
      "pl": "중형 위성, 정부 임무",
      "st": "개발 중",
      "nx": "2027 이후 첫 발사",
-     "src": "https://fireflyspace.com/eclipse/"
+     "src": "https://fireflyspace.com/eclipse/",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Eclipse%20%28rocket%29",
+     "cost": "비공개",
+     "plan": true
     },
     {
      "cls": "M",
@@ -1007,7 +1027,11 @@
      "pl": "소형·중형 위성",
      "st": "2026.9 10억 달러 투자 유치, 시험기 조립",
      "nx": "2027 초 첫 궤도 발사",
-     "src": "https://satellitetoday.com/finance/2026/09/08/stoke-space-raises-1b-as-startup-approaches-first-launch"
+     "src": "https://satellitetoday.com/finance/2026/09/08/stoke-space-raises-1b-as-startup-approaches-first-launch",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Stoke%20Space",
+     "cost": "비공개",
+     "plan": true
     },
     {
      "cls": "M",
@@ -1022,7 +1046,11 @@
      "pl": "중국 저궤도 군집위성",
      "st": "2026.8 두 번째 비행에서 1단 지상 착륙 성공 — 중국 최초",
      "nx": "재사용 비행",
-     "src": "https://www.space.com/space-exploration/launches-spacecraft/touchdown-private-chinese-rocket-aces-landing-on-2nd-ever-flight/amp/"
+     "src": "https://www.space.com/space-exploration/launches-spacecraft/touchdown-private-chinese-rocket-aces-landing-on-2nd-ever-flight/amp/",
+     "nat": "중국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Zhuque-3",
+     "cost": "비공개",
+     "plan": false
     },
     {
      "cls": "M",
@@ -1038,7 +1066,11 @@
      "pl": "정부 위성(항법·관측), 화물선, 화성 위성 탐사선(MMX)",
      "st": "2025.12 실패 후 2026.6 저비용 30형태로 비행 재개 성공",
      "nx": "연 6~8회 발사 목표",
-     "src": "https://www.gktoday.in/japans-h3-rocket-returns-with-low-cost-variant/"
+     "src": "https://www.gktoday.in/japans-h3-rocket-returns-with-low-cost-variant/",
+     "nat": "일본",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=H3%20%28rocket%29",
+     "cost": "약 6,000~10,000달러",
+     "plan": false
     },
     {
      "cls": "M",
@@ -1055,7 +1087,11 @@
      "pl": "가간얀 유인 프로그램, 상업 통신위성, 지구관측",
      "st": "2026.1 PSLV 3단 이상 → 비행 재개 추진",
      "nx": "가간얀 무인 시험비행, 차세대발사체(NGLV) 개발",
-     "src": "https://blitzindiamedia.com/technology/isro-pslv-return-to-flight-2026-launch-recovery/"
+     "src": "https://blitzindiamedia.com/technology/isro-pslv-return-to-flight-2026-launch-recovery/",
+     "nat": "인도",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=LVM3",
+     "cost": "약 5,000~8,000달러",
+     "plan": false
     },
     {
      "cls": "S",
@@ -1070,7 +1106,11 @@
      "pl": "소형 지구관측(SAR)·과학위성 전용 발사",
      "st": "운용 중 — 소형 발사체 중 최다 발사",
      "nx": "",
-     "src": "https://www.theregister.com/2025/11/11/rocket_labs_neutron_slips_2026/"
+     "src": "https://www.theregister.com/2025/11/11/rocket_labs_neutron_slips_2026/",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Electron%20%28rocket%29",
+     "cost": "약 25,000달러",
+     "plan": false
     },
     {
      "cls": "S",
@@ -1085,7 +1125,11 @@
      "pl": "큐브위성·소형위성",
      "st": "2026.9.5 두 번째 비행에서 궤도 도달 — 유럽 본토 민간 최초",
      "nx": "상업 발사 시작",
-     "src": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Spectrum_s_qualifying_second_launch"
+     "src": "https://www.esa.int/Enabling_Support/Space_Transportation/Boost/Spectrum_s_qualifying_second_launch",
+     "nat": "유럽",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Spectrum%20%28rocket%29",
+     "cost": "비공개",
+     "plan": false
     },
     {
      "cls": "S",
@@ -1100,7 +1144,11 @@
      "pl": "소형 정부·상업 위성",
      "st": "2026.3 비행 재개",
      "nx": "개량형(Block 2) 첫 비행",
-     "src": "https://spaceflightnow.com/2026/08/11/firefly-aerospace-pushes-debut-of-alpha-block-2-rocket-to-the-fourth-quarter-of-2026/"
+     "src": "https://spaceflightnow.com/2026/08/11/firefly-aerospace-pushes-debut-of-alpha-block-2-rocket-to-the-fourth-quarter-of-2026/",
+     "nat": "미국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Firefly%20Alpha",
+     "cost": "약 15,000달러",
+     "plan": false
     },
     {
      "cls": "S",
@@ -1114,9 +1162,311 @@
      "pl": "소형위성",
      "st": "2026년 첫 비행에서 궤도 도달 — 인도 민간 최초",
      "nx": "",
-     "src": "https://www.ispa.space/assets/pdf/newsletter/July%202026%20Newsletter.pdf"
+     "src": "https://www.ispa.space/assets/pdf/newsletter/July%202026%20Newsletter.pdf",
+     "nat": "인도",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Vikram%20%28rocket%29",
+     "cost": "비공개",
+     "plan": false
+    },
+    {
+     "cls": "L",
+     "name": "아리안 64",
+     "co": "아리안스페이스",
+     "cc": "유럽",
+     "orb": [
+      "LEO",
+      "GEO",
+      "LUNAR"
+     ],
+     "reuse": "소모형",
+     "pl": "아마존 Leo 군집, 정지궤도 통신, 유럽 기관 위성",
+     "st": "2026.2 64형 첫 비행(아마존 Leo 32기) → 2026.6 부스터 개량형(Block 2) 도입",
+     "nx": "발사 횟수 확대",
+     "src": "https://www.flyingmag.com/ariane-64-europe-debut-launch-amazon-satellites/",
+     "nat": "유럽",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Ariane%206",
+     "cost": "약 4,000~5,000달러",
+     "plan": false
+    },
+    {
+     "cls": "M",
+     "name": "아리안 62",
+     "co": "아리안스페이스",
+     "cc": "유럽",
+     "orb": [
+      "SSO",
+      "MEO",
+      "GEO",
+      "LUNAR"
+     ],
+     "reuse": "소모형",
+     "pl": "유럽 기관 위성(기상·항법·과학), 상업 위성",
+     "st": "운용 중 — 2026.12 메트옵-SG 기상위성 발사 예정",
+     "nx": "",
+     "src": "",
+     "nat": "유럽",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Ariane%206",
+     "cost": "약 7,000~8,000달러",
+     "plan": false
+    },
+    {
+     "cls": "M",
+     "name": "베가 C",
+     "co": "아비오",
+     "cc": "이탈리아",
+     "orb": [
+      "SSO"
+     ],
+     "reuse": "소모형",
+     "pl": "지구관측 위성(코페르니쿠스 등), 과학위성",
+     "st": "운용 중 — 2026년 SMILE·센티널-3C 발사",
+     "nx": "2026.12 IRIDE 위성 발사 예정",
+     "cost": "약 15,000~20,000달러",
+     "nat": "유럽",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Vega%20C",
+     "plan": false,
+     "src": ""
+    },
+    {
+     "cls": "S",
+     "name": "RFA 원",
+     "co": "로켓 팩토리 아우크스부르크",
+     "cc": "독일",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "소모형",
+     "pl": "소형위성",
+     "st": "영국 색사보드 발사장에서 첫 발사 준비",
+     "nx": "첫 발사",
+     "cost": "비공개",
+     "plan": true,
+     "nat": "유럽",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=RFA%20One",
+     "src": ""
+    },
+    {
+     "cls": "M",
+     "name": "마이아",
+     "co": "마이아스페이스(아리안그룹 자회사)",
+     "cc": "프랑스",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "1단 재사용 목표",
+     "pl": "소형·중형 위성, 군집",
+     "st": "개발 중",
+     "nx": "2027 말 첫 궤도 발사 목표",
+     "cost": "비공개",
+     "plan": true,
+     "nat": "유럽",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=MaiaSpace",
+     "src": ""
+    },
+    {
+     "cls": "M",
+     "name": "소유즈-2",
+     "co": "로스코스모스",
+     "cc": "러시아",
+     "orb": [
+      "LEO",
+      "SSO",
+      "MEO",
+      "GEO"
+     ],
+     "reuse": "소모형",
+     "pl": "유인 소유즈·화물 프로그레스, 글로나스 항법위성, 군·관측 위성",
+     "st": "운용 중 — 러시아 발사 대부분 담당",
+     "nx": "",
+     "cost": "약 5,000~6,000달러",
+     "nat": "러시아",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Soyuz-2",
+     "plan": false,
+     "src": ""
+    },
+    {
+     "cls": "L",
+     "name": "앙가라-A5",
+     "co": "로스코스모스(흐루니체프)",
+     "cc": "러시아",
+     "orb": [
+      "LEO",
+      "GEO"
+     ],
+     "reuse": "소모형",
+     "pl": "대형 정지궤도 위성, 군 위성",
+     "st": "운용 중 — 보스토치니 발사장",
+     "nx": "개량형 A5V 2030~31년 비행시험 계획",
+     "cost": "약 4,000달러",
+     "nat": "러시아",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Angara%20A5",
+     "plan": false,
+     "src": ""
+    },
+    {
+     "cls": "L",
+     "name": "프로톤-M",
+     "co": "로스코스모스(흐루니체프)",
+     "cc": "러시아",
+     "orb": [
+      "GEO"
+     ],
+     "reuse": "소모형",
+     "pl": "정지궤도 통신위성",
+     "st": "단계적 퇴역 중 — 앙가라로 대체",
+     "nx": "",
+     "cost": "약 3,000달러",
+     "nat": "러시아",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Proton-M",
+     "plan": false,
+     "src": ""
+    },
+    {
+     "cls": "M",
+     "name": "소유즈-5",
+     "co": "로스코스모스(RKTs 프로그레스)",
+     "cc": "러시아",
+     "orb": [
+      "LEO",
+      "GEO"
+     ],
+     "reuse": "소모형",
+     "pl": "상업·정부 중형 위성",
+     "st": "2026.4.30 첫 시험비행(준궤도) 성공",
+     "nx": "궤도 비행",
+     "cost": "비공개",
+     "nat": "러시아",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Soyuz-5",
+     "plan": false,
+     "src": ""
+    },
+    {
+     "cls": "M",
+     "name": "아무르-SPG",
+     "co": "로스코스모스",
+     "cc": "러시아",
+     "orb": [
+      "LEO"
+     ],
+     "reuse": "1단 재사용(메탄)",
+     "pl": "상업 위성",
+     "st": "개발 지연",
+     "nx": "2030년 이후 첫 비행",
+     "cost": "비공개",
+     "plan": true,
+     "nat": "러시아",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Amur%20%28rocket%29",
+     "src": ""
+    },
+    {
+     "cls": "M",
+     "name": "톈룽-3",
+     "co": "스페이스 파이오니어(민간)",
+     "cc": "중국",
+     "orb": [
+      "LEO",
+      "SSO"
+     ],
+     "reuse": "1단 재사용 목표",
+     "pl": "중국 저궤도 군집위성",
+     "st": "2026.4.3 첫 발사 실패",
+     "nx": "재도전",
+     "cost": "비공개",
+     "nat": "중국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Tianlong-3",
+     "plan": false,
+     "src": ""
+    },
+    {
+     "cls": "X",
+     "name": "창정-9",
+     "co": "CASC(국영)",
+     "cc": "중국",
+     "orb": [
+      "LEO",
+      "LUNAR"
+     ],
+     "reuse": "재사용형으로 설계 변경",
+     "pl": "달 기지·심우주 대형 화물",
+     "st": "개발 중",
+     "nx": "2030년대 첫 비행 목표",
+     "cost": "비공개",
+     "plan": true,
+     "nat": "중국",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Long%20March%209",
+     "src": ""
+    },
+    {
+     "cls": "L",
+     "name": "NGLV",
+     "co": "ISRO",
+     "cc": "인도",
+     "orb": [
+      "LEO",
+      "GEO",
+      "LUNAR"
+     ],
+     "reuse": "1단 재사용(메탄)",
+     "pl": "인도 우주정거장, 유인 달 탐사",
+     "st": "개발 중",
+     "nx": "2030년대 초 첫 비행 목표",
+     "cost": "비공개",
+     "plan": true,
+     "nat": "인도",
+     "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Next%20Generation%20Launch%20Vehicle",
+     "src": ""
+    },
+    {
+     "cls": "M",
+     "name": "누리호",
+     "co": "항우연·한화에어로스페이스",
+     "cc": "한국",
+     "orb": [
+      "SSO"
+     ],
+     "reuse": "소모형",
+     "pl": "차세대중형위성, 초소형군집위성, 큐브위성",
+     "st": "2026.10.7 5차 발사 성공",
+     "nx": "2027 하반기 6차, 2032년까지 매년 1회 이상",
+     "cost": "비공개",
+     "nat": "한국",
+     "wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EB%88%84%EB%A6%AC%ED%98%B8",
+     "plan": false,
+     "src": ""
+    },
+    {
+     "cls": "M",
+     "name": "차세대발사체",
+     "co": "우주항공청·항우연·한화에어로스페이스",
+     "cc": "한국",
+     "orb": [
+      "LEO",
+      "SSO",
+      "LUNAR"
+     ],
+     "reuse": "1단 재사용(메탄) — 재사용 확정",
+     "pl": "달 착륙선, 대형 위성",
+     "st": "개발 중 (2023~2032)",
+     "nx": "2031 성능검증선, 2032 달 착륙선 발사",
+     "cost": "비공개",
+     "plan": true,
+     "nat": "한국",
+     "wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%ED%95%9C%EA%B5%AD%ED%98%95%20%EC%B0%A8%EC%84%B8%EB%8C%80%EB%B0%9C%EC%82%AC%EC%B2%B4",
+     "src": ""
     }
-   ]
+   ],
+   "nations": [
+    "한국",
+    "미국",
+    "중국",
+    "유럽",
+    "러시아",
+    "일본",
+    "인도"
+   ],
+   "costNote": "kg당 비용은 저궤도 전용 발사 기준으로 공개된 발사 가격을 최대 탑재량으로 나눈 대략적 추정치입니다. 계약·궤도·재사용 여부에 따라 크게 달라집니다."
   }
  }
 }

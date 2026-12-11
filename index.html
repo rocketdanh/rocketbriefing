@@ -175,13 +175,25 @@ main{padding:4px 18px 0}
 .mx th{font-weight:600;color:var(--sub);font-size:11.5px;padding:4px 2px;text-align:center;white-space:nowrap}
 .mx th:first-child,.mx td:first-child{text-align:left;padding-left:4px}
 .mx td{border-top:1px solid var(--line);padding:6px 2px;text-align:center}
-.mx td:first-child{font-weight:600;white-space:nowrap}.mx td small{display:block;font-weight:400;color:var(--sub);font-size:11px}
+.mx td:first-child{font-weight:600;white-space:normal;width:42%;word-break:keep-all}
+.mx th{line-height:1.2}.mx td small{display:block;font-weight:400;color:var(--sub);font-size:11px}
 .mx .mxh td{font-size:11.5px;font-weight:700;color:var(--pri);background:var(--pri-bg);padding:3px 6px;border-top:0}
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%}
 .orow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.orow:first-of-type{border-top:0}
 .otag{flex:none;min-width:62px;text-align:center;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-bg);border-radius:8px;padding:3px 6px}
 .orow p{margin:0;font-size:14px}.orow small{color:var(--sub);font-size:12px}
 .iv .tt{font-size:16.5px}
+.seg{display:flex;background:#eceef2;border-radius:12px;padding:3px;margin:0 0 12px;gap:2px}
+.seg button{flex:1;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:600;color:var(--sub);padding:8px 4px;border-radius:9px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--pri);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tag.plan{background:#fff;color:#c4501a;box-shadow:inset 0 0 0 1.5px #f37321}
+.pl{font-size:10.5px;font-weight:700;color:#c4501a;border:1.3px solid #f37321;border-radius:5px;padding:0 4px;margin-left:2px;vertical-align:1px}
+.wk{font-size:12px;font-weight:600;color:var(--pri);text-decoration:none;margin-left:4px;white-space:nowrap}
+.cnt{font-size:12.5px;color:var(--sub)}
+.cnote{font-size:12px;color:var(--sub);margin:4px 4px 14px;line-height:1.5}
+.rx td.l{text-align:left;font-size:12.5px;padding-left:8px;word-break:keep-all}
+.rx td:first-child{width:50%}
+.rx small.rs{display:block;color:#23774a;font-weight:500}
 .src2{font-size:13px;color:var(--pri);text-decoration:none;margin-left:2px}
 .ob{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 2px}
 .ob span{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:999px;background:#eef1f5;color:#44505f}
@@ -247,7 +259,7 @@ const isSpace=x=>{if(SPACE.test(x.title))return true;const r=x.related||[],n=r.f
 const VIEWS={
  news:{t:'발사체 소식',chips:[['kr','국내'],['intl','해외']]},
  hanwha:{t:'한화에어로스페이스',chips:[['hw-space','우주'],['hw-other','우주 외']]},
- notice:{t:'공고·공지',chips:[['bid','공고'],['ntc','공지'],['kasanews','우주청 소식'],['etc','행사·기타']]},
+ notice:{t:'공고·공지',chips:[['bid','공고'],['ntc','공지'],['etc','학회·포럼']]},
  sched:{t:'다가오는 일정',chips:[['sched','전체'],['event','행사'],['conf','학회'],['dl','공고 마감']]}
 };
 const CATN={kr:'국내',intl:'해외',hanwha:'한화',kasa:'우주청',kari:'항우연',g2b:'나라장터',conf:'학회',event:'행사'};
@@ -301,11 +313,12 @@ const byDate=a=>a.sort((x,y)=>String(y.date).localeCompare(String(x.date)));
 const dueKey=x=>{const n=dday(dl(x));return n===null?5000:n<0?10000-n:n};
 const byDue=a=>a.sort((x,y)=>dueKey(x)-dueKey(y));
 const isKasa=x=>/우주항공청|우주청/.test(x.source||'');
-const isBid=x=>x.cat==='g2b'||(x.cat==='kari'&&/공고/.test(x.source||''))||(x.cat==='kasa'&&isKasa(x)&&(/사업공고/.test(x.source||'')||/공고|공모|입찰|모집/.test(x.title)));
-const isNtc=x=>!isBid(x)&&((x.cat==='kasa'&&isKasa(x))||x.cat==='kari'||(x.cat==='event'&&isKasa(x)));
+const KSPACE=/위성|발사체|누리호|로켓|추진기관|발사/;
+const isBid=x=>x.cat==='g2b'||(x.cat==='kari'&&/공고/.test(x.source||'')&&KSPACE.test(x.title))||(x.cat==='kasa'&&isKasa(x)&&(/사업공고/.test(x.source||'')||/공고|공모|입찰|모집/.test(x.title)));
+const isNtc=x=>!isBid(x)&&((x.cat==='kasa'&&isKasa(x))||(x.cat==='kari'&&KSPACE.test(x.title))||(x.cat==='event'&&isKasa(x)));
 const of=c=>c==='hw-space'?items.filter(x=>x.cat==='hanwha'&&isSpace(x)):c==='hw-other'?items.filter(x=>x.cat==='hanwha'&&!isSpace(x))
  :c==='sched'?items.filter(upcoming):c==='dl'?items.filter(x=>['g2b','kari','kasa'].includes(x.cat)&&upcoming(x))
- :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='kasanews'?items.filter(x=>x.cat==='kasa'&&!isKasa(x)):c==='etc'?items.filter(x=>x.cat==='event'&&!isKasa(x)):items.filter(x=>x.cat===c);
+ :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='kr'?items.filter(x=>x.cat==='kr'||(x.cat==='kasa'&&!isKasa(x))):c==='etc'?items.filter(x=>x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):items.filter(x=>x.cat===c);
 const match=(x,q)=>[x.title,x.orig,x.source,x.summary,x.org,x.agency,x.note,x.place,...(x.related||[]).map(r=>r.title)].join(' ').toLowerCase().includes(q);
 
 function dcard(x){
@@ -321,7 +334,7 @@ function renderHome(){
  const sec=(title,go,a,c)=>`<div class="sec"><div class="sh"><h2>${title}</h2><button class="more" data-go="${go}">더보기 ›</button></div><div class="card">${a.length?a.map(x=>rowFor(x,c)).join(''):'<div class="empty">아직 항목이 없습니다.</div>'}</div></div>`;
  $('home').innerHTML=
  `<div class="sec"><div class="sh"><h2>다가오는 일정</h2><button class="more" data-go="sched">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
- +sec('발사체 주요 소식','news',byDate(items.filter(x=>x.cat==='kr'||x.cat==='intl')).slice(0,4),true)
+ +sec('발사체 주요 소식','news',byDate(items.filter(x=>x.cat==='kr'||x.cat==='intl'||(x.cat==='kasa'&&!isKasa(x)))).slice(0,4),true)
  +sec('우리 회사 · 우주','hanwha',byDate(of('hw-space')).slice(0,4),false)
  +sec('공고','notice:bid',byDue(items.filter(isBid)).slice(0,3),false)
  +sec('공지','notice:ntc',byDate(items.filter(isNtc)).slice(0,3),false);
@@ -344,7 +357,7 @@ let road={docs:[],milestones:[]},rsub='tl';
 function renderRoad(){
  $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','해외 발사체'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
  const D=Object.fromEntries(road.docs.map(d=>[d.id,d]));const y=new Date().getFullYear();
- $('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ↗를 누르면 근거 기사가 열립니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
+ $('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ‘위키백과’를 누르면 발사체 설명이, ‘근거’를 누르면 현황 기사가 열립니다. <span class="tag plan">예정</span>은 아직 궤도에 오르지 않은 개발 중 발사체입니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
  if(rsub==='lv'){$('road').innerHTML=lvView();return}
  if(rsub==='intl'){$('road').innerHTML=intlView();return}
  if(rsub==='tl'){
@@ -360,18 +373,35 @@ function rk(x,base,h,w,stages,nose){ // 발사체 실루엣: stages=[[비율,색
  out+=`<path d="M${x-w/2} ${base} l-${w*.35} ${w*.5} h${w*.35}z M${x+w/2} ${base} l${w*.35} ${w*.5} h-${w*.35}z" fill="#f37321"/>`;
  return out;
 }
+const OSH={LEO:'저궤도',SSO:'태양<br>동기',MEO:'중궤도',GEO:'정지',LUNAR:'달·<br>심우주'};
 const ORBN={LEO:'저궤도',SSO:'태양동기',MEO:'중궤도',GEO:'정지궤도',LUNAR:'달·심우주'};
+let imode='all';
+function vcard(v,C){
+ return `<div class="row iv"><div class="meta"><span class="tag c${v.cls}">${esc(C[v.cls].n)}</span>${v.plan?'<span class="tag plan">예정</span>':''}<span>${esc(v.co)}</span><span>·</span><span>${esc(v.cc)}</span></div>
+ <div class="tt">${esc(v.name)} <a class="wk" href="${safe(v.wiki)}" target="_blank" rel="noopener">위키백과 ›</a>${v.src?` <a class="src2" href="${safe(v.src)}" target="_blank" rel="noopener" aria-label="근거 기사">근거 ↗</a>`:''}</div>
+ <div class="ob">${v.orb.map(o=>`<span>${ORBN[o]}</span>`).join('')}<span class="ru">${esc(v.reuse)}</span></div>
+ <dl class="ivd"><dt>탑재체</dt><dd>${esc(v.pl)}</dd><dt>현황</dt><dd>${esc(v.st)}</dd>${v.nx?`<dt>다음</dt><dd>${esc(v.nx)}</dd>`:''}<dt>kg당 비용</dt><dd>${esc(v.cost)}${/달러/.test(v.cost)?' <small>(추정)</small>':''}</dd></dl></div>`;
+}
 function intlView(){
  const I=road.intl;if(!I||!I.vehicles)return '<div class="card"><div class="empty">아직 항목이 없습니다.</div></div>';
- const cls=I.classes,vs=I.vehicles,OR=I.orbits.map(o=>o.o);
+ const C=Object.fromEntries(I.classes.map(c=>[c.k,c])),cls=I.classes.slice().reverse(),vs=I.vehicles,OR=I.orbits.map(o=>o.o);
+ const modes=[['all','전체'],['nat','나라별'],['cls','급별'],['reuse','재사용 비교']];
+ const seg=`<div class="seg">${modes.map(([k,n])=>`<button data-imode="${k}" aria-pressed="${k===imode}">${n}</button>`).join('')}</div>`;
  const legend=`<div class="card ic"><h3 class="ih">규모 분류 <small>저궤도 탑재 능력 기준</small></h3><div class="clsg">${cls.map(c=>`<div class="cl c${c.k}"><b>${esc(c.n)}</b><span>${esc(c.d)}</span><em>${vs.filter(v=>v.cls===c.k).length}종</em></div>`).join('')}</div></div>`;
- const mx=`<div class="card ic"><h3 class="ih">발사체별 궤도 <small>● 주로 쓰는 궤도</small></h3><div class="mxw"><table class="mx"><thead><tr><th>발사체</th>${OR.map(o=>`<th>${ORBN[o]}</th>`).join('')}</tr></thead><tbody>${cls.map(c=>`<tr class="mxh"><td colspan="${OR.length+1}">${esc(c.n)}</td></tr>`+vs.filter(v=>v.cls===c.k).map(v=>`<tr><td>${esc(v.name)}<small>${esc(v.cc)}</small></td>${OR.map(o=>`<td>${v.orb.includes(o)?'<i class="dot c'+c.k+'"></i>':''}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table></div></div>`;
+ const mx=`<div class="card ic"><h3 class="ih">발사체별 궤도 <small>● 주로 쓰는 궤도</small></h3><div class="mxw"><table class="mx"><thead><tr><th>발사체 · 회사</th>${OR.map(o=>`<th>${OSH[o]}</th>`).join('')}</tr></thead><tbody>${cls.map(c=>`<tr class="mxh"><td colspan="${OR.length+1}">${esc(c.n)}</td></tr>`+vs.filter(v=>v.cls===c.k).map(v=>`<tr><td>${esc(v.name)}${v.plan?' <span class="pl">예정</span>':''}<small>${esc(v.co)} · ${esc(v.cc)}</small></td>${OR.map(o=>`<td>${v.orb.includes(o)?'<i class="dot c'+c.k+'"></i>':''}</td>`).join('')}</tr>`).join('')).join('')}</tbody></table></div></div>`;
  const pl=`<div class="card ic"><h3 class="ih">궤도별 주요 탑재체</h3>${I.orbits.map(o=>`<div class="orow"><span class="otag">${esc(o.n)}</span><div><p>${esc(o.p)}</p><small>${vs.filter(v=>v.orb.includes(o.o)).map(v=>esc(v.name)).join(' · ')}</small></div></div>`).join('')}</div>`;
- const cards=cls.map(c=>`<div class="sh"><h2>${esc(c.n)} 발사체</h2></div><div class="card">${vs.filter(v=>v.cls===c.k).map(v=>`<div class="row iv"><div class="meta"><span class="tag c${c.k}">${esc(c.n)}</span><span>${esc(v.co)}</span><span>·</span><span>${esc(v.cc)}</span></div>
- <div class="tt">${esc(v.name)}${v.src?` <a class="src2" href="${safe(v.src)}" target="_blank" rel="noopener" aria-label="근거 기사">↗</a>`:''}</div>
- <div class="ob">${v.orb.map(o=>`<span>${ORBN[o]}</span>`).join('')}<span class="ru">${esc(v.reuse)}</span></div>
- <dl class="ivd"><dt>탑재체</dt><dd>${esc(v.pl)}</dd><dt>현황</dt><dd>${esc(v.st)}</dd>${v.nx?`<dt>다음</dt><dd>${esc(v.nx)}</dd>`:''}</dl></div>`).join('')}</div>`).join('');
- return legend+mx+pl+cards;
+ const grp=(title,list)=>list.length?`<div class="sh"><h2>${esc(title)}</h2><span class="cnt">${list.length}종</span></div><div class="card">${list.map(v=>vcard(v,C)).join('')}</div>`:'';
+ const ord=v=>'XLMS'.indexOf(v.cls)+(v.plan?.5:0);
+ const byCls=()=>cls.map(c=>grp(c.n+' 발사체',vs.filter(v=>v.cls===c.k).sort((a,b)=>a.plan-b.plan))).join('');
+ const note=`<p class="cnote">${esc(I.costNote||'')}</p>`;
+ if(imode==='nat')return seg+(I.nations||[]).map(n=>grp(n,vs.filter(v=>v.nat===n).sort((a,b)=>ord(a)-ord(b)))).join('')+note;
+ if(imode==='cls')return seg+legend+byCls()+note;
+ if(imode==='reuse'){
+  const R=[['완전 재사용','완전'],['1단 재사용','1단|재사용'],['소모형','소모']];
+  const kind=v=>/완전/.test(v.reuse)?0:/소모형/.test(v.reuse)&&!/재사용/.test(v.reuse)?2:1;
+  return seg+`<div class="card ic"><h3 class="ih">재사용 방식 비교 <small>kg당 비용은 추정</small></h3><div class="mxw"><table class="mx rx"><thead><tr><th>발사체 · 회사</th><th>급</th><th>kg당 비용(추정)</th></tr></thead><tbody>${R.map((r,i)=>{const L=vs.filter(v=>kind(v)===i).sort((a,b)=>ord(a)-ord(b));return L.length?`<tr class="mxh"><td colspan="3">${r[0]} · ${L.length}종</td></tr>`+L.map(v=>`<tr><td>${esc(v.name)}${v.plan?' <span class="pl">예정</span>':''}<small>${esc(v.co)} · ${esc(v.cc)}</small><small class="rs">${esc(v.reuse)}</small></td><td><span class="tag c${v.cls}">${esc(C[v.cls].n)}</span></td><td class="l">${esc(v.cost)}</td></tr>`).join(''):''}).join('')}</tbody></table></div></div>`+note;
+ }
+ return seg+legend+mx+pl+byCls()+note;
 }
 function lvView(){
  const B=200,H=150;
@@ -446,6 +476,7 @@ document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
  const s=e.target.closest('[data-sub]');if(s){sub[view]=s.dataset.sub;renderList()}
  const r=e.target.closest('[data-rsub]');if(r){rsub=r.dataset.rsub;renderRoad()}
+ const im=e.target.closest('[data-imode]');if(im){imode=im.dataset.imode;renderRoad()}
 });
 $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if($('sbox').classList.contains('on'))$('q').focus();else{$('q').value='';render()}});
 $('q').addEventListener('input',render);

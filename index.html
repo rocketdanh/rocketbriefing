@@ -372,7 +372,7 @@ const byDue=a=>a.sort((x,y)=>dueKey(x)-dueKey(y)||String(y.date).localeCompare(S
 const isKasa=x=>/우주항공청|우주청/.test(x.source||'');
 const KSPACE=/위성|발사체|누리호|로켓|추진기관|발사/;
 const isBid=x=>x.cat==='g2b'||(x.cat==='kari'&&/공고/.test(x.source||'')&&KSPACE.test(x.title))||(x.cat==='kasa'&&isKasa(x)&&(/사업공고/.test(x.source||'')||/공고|공모|입찰|모집/.test(x.title)));
-const isNtc=x=>!isBid(x)&&((x.cat==='kasa'&&isKasa(x))||(x.cat==='kari'&&KSPACE.test(x.title))||(x.cat==='event'&&isKasa(x)));
+const isNtc=x=>!isBid(x)&&((x.cat==='kasa'&&isKasa(x))||x.cat==='kari'||(x.cat==='event'&&isKasa(x)));
 const of=c=>c==='hw-space'?items.filter(x=>x.cat==='hanwha'&&isSpace(x)):c==='hw-other'?items.filter(x=>x.cat==='hanwha'&&!isSpace(x))
  :c==='sched'?items.filter(upcoming):c==='dl'?items.filter(x=>['g2b','kari','kasa'].includes(x.cat)&&upcoming(x))
  :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='nall'?items.filter(x=>isBid(x)||isNtc(x)||x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='kr'?items.filter(x=>x.cat==='kr'||(x.cat==='kasa'&&!isKasa(x))):c==='etc'?items.filter(x=>x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):items.filter(x=>x.cat===c);
@@ -439,7 +439,7 @@ function renderList(){
 function stats(){
  $('st-new').textContent=items.filter(x=>['kr','intl','hanwha'].includes(x.cat)&&dday(x.date)!==null&&dday(x.date)>=-3).length;
  $('st-due').textContent=items.filter(x=>{if(!upcoming(x))return false;const n=dday(dl(x));return n!==null&&n<=30}).length;
- $('st-not').textContent=items.filter(x=>['kasa','kari','g2b','event'].includes(x.cat)).length;
+ $('st-not').textContent=of('nall').length;
  if(updatedAt){const d=new Date(updatedAt);if(!isNaN(d))$('upd').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 기준`}
 }
 let road={docs:[],milestones:[]},rsub='tl',tmode='dom';
@@ -606,7 +606,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-11j';
+const APPV='2026-12-12a';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

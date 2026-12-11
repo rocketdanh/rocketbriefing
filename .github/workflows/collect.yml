@@ -15,7 +15,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: python collect.py
         env:
-          G2B_KEY: ${{ secrets.G2B_KEY || vars.G2B_KEY }}
+          G2B_KEY: ${{ secrets.G2B_KEY || secrets.G3B_KEY || vars.G2B_KEY }}
       - run: |
           git config user.name "lv-briefing-bot"
           git config user.email "actions@users.noreply.github.com"

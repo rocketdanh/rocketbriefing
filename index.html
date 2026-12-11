@@ -212,6 +212,8 @@ main{padding:4px 18px 0}
 .cc>span{font-size:13.5px;width:28px;height:28px;line-height:28px;border-radius:50%}
 .cc.td>span{box-shadow:inset 0 0 0 1.5px var(--pri);color:var(--pri);font-weight:700}
 .cc.sel>span{background:var(--pri);color:#fff;font-weight:700}
+.cc.mu>span{color:#c4c8ce}
+.cexp{display:block;margin:8px auto 0;border:0;background:#f1f2f4;color:var(--ink);font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer;touch-action:manipulation}
 .cc em{display:flex;gap:2px;height:6px}.cd{display:inline-block;width:6px;height:6px;border-radius:50%}
 .cd.bd{background:#f37321}.cd.nt{background:#4b5563}.cd.ev{background:#2f9e6b}.cd.cf{background:#7c5cd6}
 .clg{display:flex;gap:12px;justify-content:center;font-size:11.5px;color:var(--sub);margin-top:6px}.clg i{margin-right:4px;vertical-align:0}
@@ -292,7 +294,7 @@ main{padding:4px 18px 0}
 
 <style>
 .tb{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tb div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.tb div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .tb button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 8px;min-height:60px;font-size:11px;white-space:nowrap;font-weight:600;color:var(--sub);cursor:pointer}
 .tb svg{width:24px;height:24px}
 .tb button[aria-current=page]{color:var(--pri)}
@@ -400,16 +402,25 @@ function calPick(k){calSel=calSel===k?null:k;renderList()}
 const calDate=x=>String((x.cat==='event'?x.eventDate:x.cat==='conf'?x.firstDeadline:(x.deadline||x.date))||'').slice(0,10);
 const calKind=x=>x.cat==='conf'?'cf':x.cat==='event'?'ev':isBid(x)?'bd':'nt';
 const calAll=()=>items.filter(x=>isBid(x)||isNtc(x)||x.cat==='conf'||x.cat==='event');
+let calExp=false,calW0=null;
+function calToggle(){calExp=!calExp;calSel=null;renderList()}
+function calMoveW(d){calW0=new Date(calW0.getFullYear(),calW0.getMonth(),calW0.getDate()+7*d);calSel=null;renderList()}
+const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function calView(a){
- if(!calM){const n=new Date();calM=new Date(n.getFullYear(),n.getMonth(),1)}
- const Y=calM.getFullYear(),Mo=calM.getMonth(),first=new Date(Y,Mo,1).getDay(),days=new Date(Y,Mo+1,0).getDate();
+ const t=new Date(),tk=dkey(t);
+ if(!calM)calM=new Date(t.getFullYear(),t.getMonth(),1);
+ if(!calW0)calW0=new Date(t.getFullYear(),t.getMonth(),t.getDate()-t.getDay());
  const by={};a.forEach(x=>{const d=calDate(x);if(/^\d{4}-\d{2}-\d{2}$/.test(d))(by[d]=by[d]||[]).push(x)});
- const t=new Date(),tk=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
- let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
- for(let d=1;d<=days;d++){const k=`${Y}-${String(Mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,L=by[k]||[];
-  const dots=['bd','nt','ev','cf'].filter(z=>L.some(x=>calKind(x)===z)).map(z=>`<i class="cd ${z}"></i>`).join('');
-  cells+=`<button type="button" class="cc${k===tk?' td':''}${k===calSel?' sel':''}${L.length?' has':''}" onclick="calPick('${k}')"><span>${d}</span><em>${dots}</em></button>`}
- return `<div class="card calc"><div class="ch2"><button type="button" onclick="calMove(-1)" aria-label="이전 달">‹</button><b>${Y}년 ${Mo+1}월</b><button type="button" onclick="calMove(1)" aria-label="다음 달">›</button></div><div class="cw">${[...'일월화수목금토'].map(w=>`<span>${w}</span>`).join('')}</div><div class="cg">${cells}</div><div class="clg"><span><i class="cd bd"></i>공고</span><span><i class="cd nt"></i>공지</span><span><i class="cd ev"></i>행사·포럼</span><span><i class="cd cf"></i>학회 마감</span></div></div>`;
+ const cell=(dt,muted)=>{const k=dkey(dt),L=by[k]||[];const dots=['bd','nt','ev','cf'].filter(z=>L.some(x=>calKind(x)===z)).map(z=>`<i class="cd ${z}"></i>`).join('');
+  return `<button type="button" class="cc${k===tk?' td':''}${k===calSel?' sel':''}${muted?' mu':''}" onclick="calPick('${k}')"><span>${dt.getDate()}</span><em>${dots}</em></button>`};
+ let head,cells='';
+ if(calExp){const Y=calM.getFullYear(),Mo=calM.getMonth(),first=new Date(Y,Mo,1).getDay(),days=new Date(Y,Mo+1,0).getDate();
+  for(let i=0;i<first;i++)cells+='<span></span>';for(let d=1;d<=days;d++)cells+=cell(new Date(Y,Mo,d),false);
+  head=`<button type="button" onclick="calMove(-1)" aria-label="이전 달">‹</button><b>${Y}년 ${Mo+1}월</b><button type="button" onclick="calMove(1)" aria-label="다음 달">›</button>`}
+ else{for(let i=0;i<14;i++){const d=new Date(calW0.getFullYear(),calW0.getMonth(),calW0.getDate()+i);cells+=cell(d,false)}
+  const e=new Date(calW0.getFullYear(),calW0.getMonth(),calW0.getDate()+13);const thisW=dkey(calW0)===dkey(new Date(t.getFullYear(),t.getMonth(),t.getDate()-t.getDay()));
+  head=`<button type="button" onclick="calMoveW(-2)" aria-label="이전 2주">‹</button><b>${thisW?'이번 주 · 다음 주':`${calW0.getMonth()+1}/${calW0.getDate()} ~ ${e.getMonth()+1}/${e.getDate()}`}</b><button type="button" onclick="calMoveW(2)" aria-label="다음 2주">›</button>`}
+ return `<div class="card calc"><div class="ch2">${head}</div><div class="cw">${[...'일월화수목금토'].map(w=>`<span>${w}</span>`).join('')}</div><div class="cg">${cells}</div><div class="clg"><span><i class="cd bd"></i>공고</span><span><i class="cd nt"></i>공지</span><span><i class="cd ev"></i>행사·포럼</span><span><i class="cd cf"></i>학회 마감</span></div><button type="button" class="cexp" onclick="calToggle()">${calExp?'접기 ▴':'한 달 보기 ▾'}</button></div>`;
 }
 function renderList(){
  const V=VIEWS[view],c=sub[view],q=$('q').value.trim().toLowerCase();
@@ -417,12 +428,11 @@ function renderList(){
  $('chips').innerHTML=V.chips.map(([k,n])=>`<button class="chip" data-sub="${k}" aria-pressed="${k===c}">${n}<span class="n">${of(k).length}</span></button>`).join('');
  let a=of(c);if(q)a=a.filter(x=>match(x,q));
  a=(view==='sched'||c==='bid'||c==='etc')?byDue(a):byDate(a);
- const isN=view==='notice';
- $('nmode').innerHTML=isN?`<div class="seg">${[['list','목록'],['cal','달력']].map(([k,n])=>`<button type="button" onclick="setNV('${k}')" aria-pressed="${k===nview}">${n}</button>`).join('')}</div>`:'';
- if(isN&&nview==='cal'){a=calAll();if(q)a=a.filter(x=>match(x,q));$('chips').innerHTML='';$('cal').innerHTML=calView(a);const M0=`${calM.getFullYear()}-${String(calM.getMonth()+1).padStart(2,'0')}`;
-  a=a.filter(x=>calSel?calDate(x)===calSel:calDate(x).startsWith(M0)).sort((x,y)=>calDate(x).localeCompare(calDate(y)));
-  $('list').innerHTML=a.length?a.map(x=>rowFor(x,false)).join(''):`<div class="empty">${calSel?'이 날짜에는 항목이 없습니다.':'이 달에는 항목이 없습니다.'}</div>`;return}
- $('cal').innerHTML='';
+ const isN=view==='notice';$('nmode').innerHTML='';
+ if(isN){let all=calAll();if(q)all=all.filter(x=>match(x,q));$('cal').innerHTML=calView(all);
+  if(calSel){a=all.filter(x=>calDate(x)===calSel);$('chips').innerHTML=`<button class="chip" aria-pressed="true" onclick="calPick('${calSel}')">${+calSel.slice(5,7)}월 ${+calSel.slice(8)}일 ✕</button>`;
+   $('list').innerHTML=a.length?a.map(x=>rowFor(x,false)).join(''):'<div class="empty">이 날짜에는 일정이 없습니다.</div>';return}}
+ else $('cal').innerHTML='';
  $('list').innerHTML=a.length?a.map(x=>rowFor(x,view==='sched')).join(''):`<div class="empty">${q?'검색 결과가 없습니다.':'아직 항목이 없습니다.'}</div>`;
 }
 function stats(){
@@ -578,7 +588,7 @@ const short=d=>d.id==='d6'?'수송전략':d.id==='d5'?'산업육성':d.id==='dre
 function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else renderList()}
 function go(v){
  if(v==='sched')v='notice:cal';
- if(v&&v.includes(':')){const [a,b]=v.split(':');if(a==='notice'&&b==='cal'){nview='cal'}else{sub[a]=b;if(a==='notice')nview='list'}v=a}
+ if(v&&v.includes(':')){const [a,b]=v.split(':');if(a==='notice'&&b==='cal'){calExp=true}else{sub[a]=b}v=a}
  if(!(v==='home'||v==='roadmap'||VIEWS[v]))return;view=v;
  $('v-home').classList.toggle('on',v==='home');$('v-list').classList.toggle('on',!!VIEWS[v]);$('v-road').classList.toggle('on',v==='roadmap');
  for(const b of $('tb').children){if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
@@ -595,7 +605,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-11g';
+const APPV='2026-12-11h';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

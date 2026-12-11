@@ -154,12 +154,25 @@ main{padding:4px 18px 0}
 </section>
 
 <section class="view" id="v-road">
- <div class="sh" style="margin-top:6px"><h2>국가 우주 로드맵</h2></div>
- <p class="rdesc" id="rdesc"></p>
- <div class="chips" id="rchips"></div>
+ <div class="sh" style="margin-top:6px"><h2>우주 전략</h2></div>
+ <div class="chips rchips" id="rchips"></div>
  <div id="road"></div>
 </section>
 <style>
+.rchips{flex-wrap:wrap;overflow:visible;margin:0 0 12px;padding:0;gap:6px}
+.rchips .chip{padding:7px 12px;font-size:13.5px}
+.mk{padding:4px 14px}.mk .mr{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.mk .mr:first-child{border-top:0}
+.mk .mh{font-size:12.5px;color:var(--sub);font-weight:600}.mk .mv{font-size:18px;font-weight:800;color:var(--ink);margin:1px 0 2px;letter-spacing:-.2px}
+.mk .ms2{font-size:13.5px;color:var(--ink);line-height:1.45}.mk .msrc{font-size:11.5px;color:var(--pri);text-decoration:none;font-weight:600}
+.mk .mi2{flex:1;min-width:0}
+.ins{background:#fff7ef;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.ins h3{margin:0 0 6px;font-size:14px;color:var(--pri)}.ins ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}.ins li{margin:3px 0}
+.upd{font-size:12px;color:var(--sub);margin:0 2px 10px}
+.pop{position:fixed;inset:0;background:rgba(20,20,30,.42);display:flex;align-items:center;justify-content:center;z-index:100;padding:24px}
+.pop>div{background:#fff;border-radius:18px;padding:20px 18px 14px;max-width:340px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.pop h3{margin:0 0 6px;font-size:17px}.pop p{margin:0 0 14px;font-size:14px;color:var(--sub);line-height:1.5}
+.pop .pb{display:flex;gap:8px}.pop button{flex:1;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.pop .go{background:var(--pri);color:#fff}.pop .x{background:#eef0f3;color:var(--ink)}
 .rdesc{margin:-4px 0 12px;font-size:13.5px;color:var(--sub)}
 .rdesc b{color:var(--pri)}
 .ic{padding:12px 14px;margin-bottom:12px}
@@ -232,7 +245,7 @@ main{padding:4px 18px 0}
 <style>
 .foot{margin:26px 4px 8px;font-size:12.5px;color:var(--sub);line-height:1.6}
 </style>
-<p class="foot">점선 D-day는 공지 전 예상 일정입니다.</p>
+
 </main>
 
 <style>
@@ -248,7 +261,7 @@ main{padding:4px 18px 0}
  <button data-go="hanwha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 9h8M8 13h8M8 16.5h5"/></svg>우리 회사</button>
  <button data-go="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>공고</button>
  <button data-go="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="15.5" cy="15" r="1.4" fill="currentColor"/></svg>일정</button>
- <button data-go="roadmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><circle cx="18" cy="8" r="1.6" fill="currentColor"/></svg>로드맵</button>
+ <button data-go="roadmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><circle cx="18" cy="8" r="1.6" fill="currentColor"/></svg>전략</button>
 </div></nav>
 </div>
 
@@ -355,11 +368,12 @@ function stats(){
 }
 let road={docs:[],milestones:[]},rsub='tl';
 function renderRoad(){
- $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','해외 발사체'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
+ $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','해외 발사체'],['mkt','위성 수요·시장'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
  const D=Object.fromEntries(road.docs.map(d=>[d.id,d]));const y=new Date().getFullYear();
- $('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ‘위키백과’를 누르면 발사체 설명이, ‘근거’를 누르면 현황 기사가 열립니다. <span class="tag plan">예정</span>은 아직 궤도에 오르지 않은 개발 중 발사체입니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
+ if(false)$('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ‘위키백과’를 누르면 발사체 설명이, ‘근거’를 누르면 현황 기사가 열립니다. <span class="tag plan">예정</span>은 아직 궤도에 오르지 않은 개발 중 발사체입니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
  if(rsub==='lv'){$('road').innerHTML=lvView();return}
  if(rsub==='intl'){$('road').innerHTML=intlView();return}
+ if(rsub==='mkt'){$('road').innerHTML=mktView();return}
  if(rsub==='tl'){
   $('road').innerHTML=`<div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year<=y+1&&+m.year>=y?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(short(d))}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`;
  }else{
@@ -380,7 +394,7 @@ function vcard(v,C){
  return `<div class="row iv"><div class="meta"><span class="tag c${v.cls}">${esc(C[v.cls].n)}</span>${v.plan?'<span class="tag plan">예정</span>':''}<span>${esc(v.co)}</span><span>·</span><span>${esc(v.cc)}</span></div>
  <div class="tt">${esc(v.name)} <a class="wk" href="${safe(v.wiki)}" target="_blank" rel="noopener">위키백과 ›</a>${v.src?` <a class="src2" href="${safe(v.src)}" target="_blank" rel="noopener" aria-label="근거 기사">근거 ↗</a>`:''}</div>
  <div class="ob">${v.orb.map(o=>`<span>${ORBN[o]}</span>`).join('')}<span class="ru">${esc(v.reuse)}</span></div>
- <dl class="ivd"><dt>탑재체</dt><dd>${esc(v.pl)}</dd><dt>현황</dt><dd>${esc(v.st)}</dd>${v.nx?`<dt>다음</dt><dd>${esc(v.nx)}</dd>`:''}<dt>kg당 비용</dt><dd>${esc(v.cost)}${/달러/.test(v.cost)?' <small>(추정)</small>':''}</dd></dl></div>`;
+ <dl class="ivd"><dt>탑재체</dt><dd>${esc(v.pl)}</dd><dt>현황</dt><dd>${esc(v.st)}</dd>${v.nx?`<dt>다음</dt><dd>${esc(v.nx)}</dd>`:''}<dt>kg당 발사단가</dt><dd>${esc(v.cost)}${/달러/.test(v.cost)?' <small>(추정)</small>':''}</dd></dl></div>`;
 }
 function intlView(){
  const I=road.intl;if(!I||!I.vehicles)return '<div class="card"><div class="empty">아직 항목이 없습니다.</div></div>';
@@ -393,15 +407,29 @@ function intlView(){
  const grp=(title,list)=>list.length?`<div class="sh"><h2>${esc(title)}</h2><span class="cnt">${list.length}종</span></div><div class="card">${list.map(v=>vcard(v,C)).join('')}</div>`:'';
  const ord=v=>'XLMS'.indexOf(v.cls)+(v.plan?.5:0);
  const byCls=()=>cls.map(c=>grp(c.n+' 발사체',vs.filter(v=>v.cls===c.k).sort((a,b)=>a.plan-b.plan))).join('');
- const note=`<p class="cnote">${esc(I.costNote||'')}</p>`;
+ const note='';
  if(imode==='nat')return seg+(I.nations||[]).map(n=>grp(n,vs.filter(v=>v.nat===n).sort((a,b)=>ord(a)-ord(b)))).join('')+note;
  if(imode==='cls')return seg+legend+byCls()+note;
  if(imode==='reuse'){
   const R=[['완전 재사용','완전'],['1단 재사용','1단|재사용'],['소모형','소모']];
   const kind=v=>/완전/.test(v.reuse)?0:/소모형/.test(v.reuse)&&!/재사용/.test(v.reuse)?2:1;
-  return seg+`<div class="card ic"><h3 class="ih">재사용 방식 비교 <small>kg당 비용은 추정</small></h3><div class="mxw"><table class="mx rx"><thead><tr><th>발사체 · 회사</th><th>급</th><th>kg당 비용(추정)</th></tr></thead><tbody>${R.map((r,i)=>{const L=vs.filter(v=>kind(v)===i).sort((a,b)=>ord(a)-ord(b));return L.length?`<tr class="mxh"><td colspan="3">${r[0]} · ${L.length}종</td></tr>`+L.map(v=>`<tr><td>${esc(v.name)}${v.plan?' <span class="pl">예정</span>':''}<small>${esc(v.co)} · ${esc(v.cc)}</small><small class="rs">${esc(v.reuse)}</small></td><td><span class="tag c${v.cls}">${esc(C[v.cls].n)}</span></td><td class="l">${esc(v.cost)}</td></tr>`).join(''):''}).join('')}</tbody></table></div></div>`+note;
+  return seg+`<div class="card ic"><h3 class="ih">재사용 방식 비교 </h3><div class="mxw"><table class="mx rx"><thead><tr><th>발사체 · 회사</th><th>급</th><th>kg당 발사단가(추정)</th></tr></thead><tbody>${R.map((r,i)=>{const L=vs.filter(v=>kind(v)===i).sort((a,b)=>ord(a)-ord(b));return L.length?`<tr class="mxh"><td colspan="3">${r[0]} · ${L.length}종</td></tr>`+L.map(v=>`<tr><td>${esc(v.name)}${v.plan?' <span class="pl">예정</span>':''}<small>${esc(v.co)} · ${esc(v.cc)}</small><small class="rs">${esc(v.reuse)}</small></td><td><span class="tag c${v.cls}">${esc(C[v.cls].n)}</span></td><td class="l">${esc(v.cost)}</td></tr>`).join(''):''}).join('')}</tbody></table></div></div>`+note;
  }
  return seg+legend+mx+pl+byCls()+note;
+}
+function mktView(){
+ const M=road.market;if(!M)return '<div class="card"><div class="empty">아직 항목이 없습니다.</div></div>';
+ const rows=a=>`<div class="card mk">${a.map(r=>`<div class="mr"><div class="mi2"><div class="mh">${esc(r.h)}</div><div class="mv">${esc(r.v)}</div><div class="ms2">${esc(r.s)}</div><a class="msrc" href="${safe(r.url)}" target="_blank" rel="noopener">${esc(r.src)} ›</a></div></div>`).join('')}</div>`;
+ const ins=(t,a)=>`<div class="ins"><h3>${t}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ return `<p class="upd">${ymd(M.updated)} 업데이트</p><div class="sh"><h2>글로벌</h2></div>${rows(M.global)}${ins('발사 사업 관점',M.insight.global)}<div class="sh"><h2>국내</h2></div>${rows(M.domestic)}${ins('발사 사업 관점',M.insight.domestic)}`;
+}
+function mktPopup(){
+ const M=road.market;if(!M||!M.updated)return;let seen='';try{seen=localStorage.getItem('mktSeen')||''}catch(e){}
+ if(seen===M.updated)return;
+ const d=document.createElement('div');d.className='pop';d.innerHTML=`<div role="dialog" aria-modal="true"><h3>위성 수요·시장 분석 업데이트</h3><p>${ymd(M.updated)} 기준으로 글로벌·국내 위성 수요와 시장 분석이 새로 정리됐어요.</p><div class="pb"><button class="x">닫기</button><button class="go">보기</button></div></div>`;
+ const close=()=>{try{localStorage.setItem('mktSeen',M.updated)}catch(e){}d.remove()};
+ d.querySelector('.x').onclick=close;d.querySelector('.go').onclick=()=>{close();rsub='mkt';go('roadmap')};
+ d.addEventListener('click',e=>{if(e.target===d)close()});document.body.appendChild(d);
 }
 function lvView(){
  const B=200,H=150;
@@ -459,8 +487,7 @@ function lvView(){
  return `<div class="sec" style="margin-top:4px"><div class="sh"><h2>한국 발사체</h2></div><div class="card fig">${lvsvg}</div></div>
  <div class="sec"><div class="sh"><h2>발사체 개요</h2></div><div class="card">${cards}</div></div>
  <div class="sec"><div class="sh"><h2>탑재체 — 위성 종류</h2></div><div class="card">${sats}</div></div>
- <div class="sec"><div class="sh"><h2>위성은 어디에 올라가나</h2></div><div class="card fig">${orb}<p class="vab"><b>밴앨런대</b>는 지구 자기장에 붙잡힌 고에너지 입자가 모인 방사선 띠예요. 전자장비와 태양전지가 손상될 수 있어서 위성은 이 구간에 오래 머물지 않게 궤도를 정하고, 지나가는 위성은 방사선 차폐를 강화해요.</p></div></div>
- <p class="foot">그림은 개념도라 실제 크기·제원과 다릅니다. 일정·계획은 우주항공청 공식발표 기준이고, 위성 설명은 일반적인 소개입니다.</p>`;
+ <div class="sec"><div class="sh"><h2>위성은 어디에 올라가나</h2></div><div class="card fig">${orb}<p class="vab"><b>밴앨런대</b>는 지구 자기장에 붙잡힌 고에너지 입자가 모인 방사선 띠예요. 전자장비와 태양전지가 손상될 수 있어서 위성은 이 구간에 오래 머물지 않게 궤도를 정하고, 지나가는 위성은 방사선 차폐를 강화해요.</p></div></div>`;
 }
 const short=d=>d.id==='d6'?'수송전략':d.id==='d5'?'산업육성':d.id==='dre'?'차세대 확정':d.id==='d4'?'기본계획':d.id==='dv'?'청 비전':d.id==='d26'?'업무계획':d.id==='dn5'?'5차 발사':d.id==='dnl'?'발사 계획':d.id==='dk3'?'차세대 간담회':'우주청';
 function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else renderList()}
@@ -482,7 +509,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render()}).catch(()=>{});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
 go(start);
 }

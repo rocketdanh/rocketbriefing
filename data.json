@@ -7918,6 +7918,137 @@
 "인도"
 ],
 "costNote": "kg당 비용은 저궤도 전용 발사 기준으로 공개된 발사 가격을 최대 탑재량으로 나눈 대략적 추정치입니다. 계약·궤도·재사용 여부에 따라 크게 달라집니다."
+},
+"market": {
+"updated": "2026-12-11",
+"global": [
+{
+"h": "우주경제 규모",
+"v": "4,290억 달러",
+"s": "2025년, 전년 대비 +3% · 위성산업 3,030억 달러(71%)",
+"src": "SIA 위성산업 보고서(2026.5)",
+"url": "https://sia.org/affordability-productivity-drive-historic-satellite-industry-growth-satellite-industry-association-releases-29th-annual-state-of-the-satellite-industry-report/"
+},
+{
+"h": "우주경제 규모(넓은 기준)",
+"v": "6,860억 달러",
+"s": "2025년, 전년 대비 +12% · 정부 예산 포함",
+"src": "Space Foundation(2026.7)",
+"url": "https://payloadspace.com/breaking-down-the-686b-space-economy/"
+},
+{
+"h": "한 해 발사된 위성",
+"v": "4,434기",
+"s": "2025년, 전년 대비 +65% · 위성 브로드밴드 가입자 1,000만 명 돌파",
+"src": "SIA(2026.5)",
+"url": "https://www.exterrajsc.com/p/record-launches-and-broadband-growth"
+},
+{
+"h": "운용 중 위성",
+"v": "약 1만8천기",
+"s": "2026년 → 2036년 5만~10만기 전망",
+"src": "Novaspace(2026.9)",
+"url": "https://www.defensenews.com/space/2026/09/15/space-based-isr-launches-to-grow-fourfold-in-next-decade-novaspace-says/"
+},
+{
+"h": "향후 10년 발사 수요",
+"v": "약 4만3천기",
+"s": "2025~2034년, 하루 평균 12기 · 5대 메가컨스텔레이션이 수량 66%, 가치는 11%",
+"src": "Novaspace",
+"url": "https://www.compositesworld.com/news/novaspace-reports-43000-satellites-to-be-launched-2025-2034"
+},
+{
+"h": "소형위성(500kg 미만)",
+"v": "1만6,900기",
+"s": "2026~2035년 발사 전망 · 연평균 230톤",
+"src": "Novaspace(2026.4)",
+"url": "https://nova.space/2026/04/23/"
+},
+{
+"h": "국방 정찰(ISR) 위성",
+"v": "2,306기",
+"s": "2026~2035년 · 직전 10년(485기)의 4배 이상, 대부분 군집",
+"src": "Novaspace(2026.9)",
+"url": "https://www.militarytimes.com/space/2026/09/15/space-based-isr-launches-to-grow-fourfold-in-next-decade-novaspace-says/"
+},
+{
+"h": "위성 서비스 매출",
+"v": "1,450억 달러",
+"s": "2035년 전망 · 데이터 서비스 비중 26% → 68%",
+"src": "Novaspace(2026.10)",
+"url": "https://satnews.com/2026/10/17/novaspace-forecasts-global-satellite-services-revenues-to-reach-145-billion-by-2035/"
+},
+{
+"h": "발사 공급",
+"v": "스페이스X 약 200회",
+"s": "2026년 전망 · 중국 CASC 90회 이상",
+"src": "ABI Research",
+"url": "https://www.abiresearch.com/news-resources/chart-data//satellite-launches-per-year-by-operator-forecast?hsLang=en"
+}
+],
+"domestic": [
+{
+"h": "누리호 국가위성 발사",
+"v": "'27~'32 연 1회 이상",
+"s": "6차 초소형군집 7~11호 → 7차 차세대중형 5호 → 8차 달궤도 통신 → 9·10차 저궤도 통신·소형 달 착륙선 → 11차 국방 EO위성 4기 → 12차 아리랑 8호 동반위성",
+"src": "우주항공청 정책브리핑",
+"url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148974012"
+},
+{
+"h": "발사 공백 대응",
+"v": "4회 반복발사 사업",
+"s": "고도화사업은 6차('27)까지 · 7차 이후는 예타 면제 추진 중",
+"src": "우주청장 간담회 보도(2026.6)",
+"url": "https://v.daum.net/v/20260625142203794"
+},
+{
+"h": "해외 발사 의존 리스크",
+"v": "아리랑 6호 지연",
+"s": "베가 C 동반 위성 지연으로 2027년 2분기로 재연기 → 자력 발사 필요성",
+"src": "머니투데이(2026.6)",
+"url": "https://v.daum.net/v/20260625142203794"
+},
+{
+"h": "저궤도 위성통신망",
+"v": "2035 구축 완성",
+"s": "2030 다량 양산·발사 생태계 → 2032 궤도 검증 → 2035 통신망 완성",
+"src": "우주항공 산업육성 전략(2026.7)",
+"url": "https://www.newsis.com/view/NISX20260703_0003695421"
+},
+{
+"h": "달 탐사 수요",
+"v": "2029~2032",
+"s": "달궤도 통신위성('29) → 민간 소형 달 착륙선('30) → 우주과학 탐사선('31) → 국가 달 착륙선('32)",
+"src": "우주항공 산업육성 전략(2026.7)",
+"url": "https://www.newsis.com/view/NISX20260703_0003695421"
+},
+{
+"h": "우주청 2027 예산",
+"v": "1조6,251억 원",
+"s": "약 45% 증액, 발사체 분야 최대 배정",
+"src": "아시아경제(2026.12.3)",
+"url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE43WXlwZkd3VE1rVUJ4b0duQTVZeXpMMmVRdm1kWG9SMG9HSGtCa1p4NEE2bkpOdEEwVjZ1UzJ0Q21ocy14dE9NdGtLTFI4R2FScEJXSGVvWDN2M3oyRnoydg?oc=5"
+},
+{
+"h": "민간 투자",
+"v": "뉴스페이스 펀드 2,000억 원",
+"s": "2026년, 정부 1,000억 출자 + 민간·해외 매칭",
+"src": "뉴스1(2026.4)",
+"url": "https://v.daum.net/v/20260420055802926"
+}
+],
+"insight": {
+"global": [
+"위성 수는 메가컨스텔레이션이 끌지만 돈은 정부·국방·대형 위성 쪽에 있음 → 수량보다 임무 가치 중심으로 고객 선별 필요",
+"국방 정찰 위성이 군집화되면서 원하는 시점에 쏘는 전용 발사 수요 증가 → 중·소형 발사체의 반응형 발사 시장",
+"발사 공급은 스페이스X 편중 → 각국이 자국 발사체 확보를 안보 이슈로 다룸"
+],
+"domestic": [
+"2032년까지 국가 위성 수요는 누리호 연 1회 수준이 기본 물량 → 추가 발사는 국방·통신 위성에서 확보 필요",
+"저궤도 통신망(2030~2035)이 가장 큰 잠재 물량 → 다량 발사 대응 체계와 차세대발사체 일정 연계가 관건",
+"해외 발사 지연 사례(아리랑 6호)가 자력 발사 수요의 근거 → 국내 위성은 국내 발사체로 정책 강화 흐름"
+]
+}
 }
 }
 }

@@ -115,10 +115,50 @@ def naver_news(q):
     return out
 
 
+def naver_api(q, n=50):
+    """네이버 검색 오픈API(공식). 깃허브 서버에서도 동작. NAVER_ID/NAVER_SECRET 필요"""
+    cid, sec = os.environ.get("NAVER_ID", "").strip(), os.environ.get("NAVER_SECRET", "").strip()
+    if not cid or not sec:
+        return None
+    url = "https://openapi.naver.com/v1/search/news.json?" + urllib.parse.urlencode({"query": q, "display": str(n), "sort": "date"})
+    try:
+        req = urllib.request.Request(url, headers={"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": sec})
+        body = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8"))
+    except Exception as e:
+        print("  ! 네이버API 실패", q, type(e).__name__, file=sys.stderr)
+        return []
+    out = []
+    for it in body.get("items", []):
+        title = html.unescape(re.sub("<[^>]+>", "", it.get("title", ""))).strip()
+        link = it.get("originallink") or it.get("link")
+        try:
+            pub = dt.datetime.strptime(it["pubDate"], "%a, %d %b %Y %H:%M:%S %z").astimezone(KST)
+        except Exception:
+            continue
+        host = urllib.parse.urlparse(link).netloc.replace("www.", "")
+        out.append({"title": title, "source": PRESS.get(host, host), "url": link,
+                    "date": pub.strftime("%Y-%m-%d"), "ts": pub.isoformat()})
+    time.sleep(0.15)
+    return out
+
+
+PRESS = {"yna.co.kr": "연합뉴스", "news1.kr": "뉴스1", "asiae.co.kr": "아시아경제", "newsis.com": "뉴시스", "mk.co.kr": "매일경제",
+         "hankyung.com": "한국경제", "chosun.com": "조선일보", "donga.com": "동아일보", "joongang.co.kr": "중앙일보", "sedaily.com": "서울경제",
+         "edaily.co.kr": "이데일리", "mt.co.kr": "머니투데이", "etnews.com": "전자신문", "fnnews.com": "파이낸셜뉴스", "heraldcorp.com": "헤럴드경제",
+         "hellodd.com": "헬로디디", "dongascience.com": "동아사이언스", "zdnet.co.kr": "지디넷코리아", "newspim.com": "뉴스핌", "kmib.co.kr": "국민일보",
+         "hani.co.kr": "한겨레", "khan.co.kr": "경향신문", "seoul.co.kr": "서울신문", "munhwa.com": "문화일보", "ajunews.com": "아주경제",
+         "dt.co.kr": "디지털타임스", "inews24.com": "아이뉴스24", "bloter.net": "블로터", "thelec.kr": "디일렉", "news.kbs.co.kr": "KBS",
+         "imnews.imbc.com": "MBC", "news.sbs.co.kr": "SBS", "ytn.co.kr": "YTN", "biz.chosun.com": "조선비즈", "businesspost.co.kr": "비즈니스포스트",
+         "newstomato.com": "뉴스토마토", "etoday.co.kr": "이투데이", "nocutnews.co.kr": "노컷뉴스", "ohmynews.com": "오마이뉴스", "segye.com": "세계일보",
+         "hankookilbo.com": "한국일보", "kookje.co.kr": "국제신문", "busan.com": "부산일보", "dailian.co.kr": "데일리안", "newsway.co.kr": "뉴스웨이",
+         "sisajournal-e.com": "시사저널e", "the-pr.co.kr": "더피알", "spacenews.co.kr": "스페이스뉴스", "newsinspace.co.kr": "뉴스인스페이스"}
+
+
 def verify_date(a):
     """구글 뉴스 날짜는 재수집 시각일 때가 있어 네이버에서 같은 제목을 찾아 실제 날짜로 바꿈"""
     key = norm(a["title"])[:40]
-    for b in naver_news(a["title"][:60]):
+    got = naver_api(a["title"][:60], 10)
+    for b in (got if got is not None else naver_news(a["title"][:60])):
         if norm(b["title"])[:40] == key or difflib.SequenceMatcher(None, norm(b["title"]), norm(a["title"])).ratio() >= 0.85:
             if b["date"] < a["date"]:
                 a["date"], a["ts"] = b["date"], b["ts"]
@@ -537,7 +577,8 @@ def main():
         for q, lang in qs:
             got = gnews(q, lang)
             if lang == "ko":
-                got = [dict(x, via="google") for x in got] + naver_news(q)
+                nv = naver_api(q)
+                got = [dict(x, via="google") for x in got] + (nv if nv is not None else naver_news(q))
             for a in got:
                 if dt.date.fromisoformat(a["date"]) < cutoff:
                     continue

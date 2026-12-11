@@ -16,6 +16,8 @@ jobs:
       - run: python collect.py
         env:
           G2B_KEY: ${{ secrets.G2B_KEY || secrets.G3B_KEY || vars.G2B_KEY }}
+          NAVER_ID: ${{ secrets.NAVER_ID }}
+          NAVER_SECRET: ${{ secrets.NAVER_SECRET }}
       - run: |
           git config user.name "lv-briefing-bot"
           git config user.email "actions@users.noreply.github.com"

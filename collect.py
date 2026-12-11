@@ -461,13 +461,12 @@ def kari_boards(known):
         except Exception as e:
             print("  ! 항우연 게시판 실패", src, e, file=sys.stderr)
             continue
-        print("  항우연", src, len(h), "링크", [h[i-300:i+400] for i in [h.find("여대생")] ], re.findall(r'href="([^"]*'+url.split('/')[-1]+'[^"]*)"', h)[:30], file=sys.stderr)
         for m in re.finditer(r'href="(/kor/article/ATCL[0-9a-f]+/\d+)"[^>]*>\s*(?:<strong[^>]*>)?(.*?)</', h, re.S):
             link = "https://www.kari.re.kr" + m.group(1)
             title = html.unescape(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", m.group(2)))).strip()
             if not title or KARI_SKIP.search(title):
                 continue
-            tail = h[m.end(): m.end() + 800]
+            tail = h[m.end(): m.end() + 4000].split("/kor/article/ATCL")[0]
             d = re.search(r"(20\d\d-\d\d-\d\d)", tail)
             if not d or dt.date.fromisoformat(d.group(1)) < (NOW - dt.timedelta(days=KARI_KEEP_DAYS)).date():
                 continue

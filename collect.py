@@ -16,7 +16,9 @@ QUERIES = {
     "hanwha": [("한화에어로스페이스", "ko"), ("한화에어로", "ko"), ("한화에어로스페이스 우주", "ko")],
     "kr": [("누리호", "ko"), ("차세대발사체", "ko"), ("재사용발사체", "ko"), ("우주발사체", "ko"),
            ("나로우주센터", "ko"), ("제2우주센터", "ko"), ("이노스페이스 발사", "ko"), ("메탄엔진 발사체", "ko"),
-           ("고체발사체", "ko"), ("페리지 발사체", "ko"), ("우주항공청 발사체", "ko"), ("발사체 엔진", "ko")],
+           ("고체발사체", "ko"), ("페리지 발사체", "ko"), ("우주항공청 발사체", "ko"), ("발사체 엔진", "ko"),
+           ("우주 추진기관", "ko"), ("우주 부품 국책과제", "ko"), ("우주 3D프린팅", "ko"), ("현대로템 우주", "ko"),
+           ("우주항공 스타트업", "ko"), ("위성 발사 계약", "ko"), ("우주산업 클러스터", "ko"), ("발사서비스", "ko")],
     "intl": [("rocket launch", "en"), ("SpaceX Starship", "en"), ("Falcon 9 launch", "en"),
              ("Rocket Lab Neutron", "en"), ("Blue Origin New Glenn", "en"), ("Ariane 6", "en"),
              ("ULA Vulcan", "en"), ("China rocket launch", "en"), ("H3 rocket JAXA", "en"), ("ISRO launch", "en")],
@@ -296,7 +298,8 @@ def group(items, existing):
 
 
 OTHER_HANWHA = ["한화시스템", "한화오션", "한화생명", "한화솔루션", "한화손해", "한화투자", "한화이글스", "한화호텔", "한화갤러리아", "한화큐셀", "한화토탈", "한화건설", "한화엔진", "한화비전"]
-KR_WORDS = ["발사체", "누리호", "로켓", "우주센터", "발사", "엔진", "우주수송", "이노스페이스", "페리지", "우나스텔라", "발사장", "발사대"]
+KR_WORDS = ["발사체", "누리호", "로켓", "우주센터", "발사", "엔진", "우주수송", "이노스페이스", "페리지", "우나스텔라", "발사장", "발사대",
+            "우주산업", "우주항공", "우주·방산", "우주 부품", "추진기관", "우주 사업", "우주사업"]
 FOREIGN = ["스페이스X", "스페이스x", "머스크", "블루오리진", "로켓랩", "중국", "일본", "미국", "아리안"]
 INTL_WORDS = ["launch", "rocket", "starship", "falcon", "neutron", "booster", "engine", "vulcan", "ariane", "new glenn",
               "long march", "h3", "pslv", "gslv", "static fire", "pad", "orbit", "liftoff", "spaceport", "electron", "soyuz", "kairos", "zhuque"]

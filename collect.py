@@ -405,7 +405,8 @@ def translate_many(texts):
 
 KARI_BOARDS = [("https://www.kari.re.kr/kor/article/ATCL90a22172e", "항우연 공지사항"),
                ("https://www.kari.re.kr/kor/article/ATCLd4f64ac47", "항우연 연구사업공고")]
-KARI_SPACE = re.compile("위성|발사체|누리호|로켓|추진기관|발사")
+KARI_SPACE = re.compile("위성|발사체|누리호|로켓|추진기관|발사|우주|나로|큐브|규제자유특구|위탁연구|달 착륙|착륙선")
+KARI_KEEP_DAYS = 365  # 항우연 게시판은 글이 드물어 1년치 유지
 KARI_SKIP = re.compile("채용|명절|청탁|친인척|인사|직원|휴무|개인정보")
 DATE_RE = r"(20\d\d)\s*[.\-년]\s*(\d{1,2})\s*[.\-월]\s*(\d{1,2})"
 
@@ -467,7 +468,7 @@ def kari_boards(known):
                 continue
             tail = h[m.end(): m.end() + 800]
             d = re.search(r"(20\d\d-\d\d-\d\d)", tail)
-            if not d or dt.date.fromisoformat(d.group(1)) < (NOW - dt.timedelta(days=KEEP_DAYS)).date():
+            if not d or dt.date.fromisoformat(d.group(1)) < (NOW - dt.timedelta(days=KARI_KEEP_DAYS)).date():
                 continue
             item = known.get(link)
             if item is None:
@@ -667,7 +668,7 @@ def main():
     known_kari = {x["url"]: x for x in items if x["cat"] == "kari"}
     kari = kari_boards(known_kari)
     if not kari:  # 접속 실패 시 기존 유지
-        kari = [x for x in known_kari.values() if dt.date.fromisoformat(x["date"]) >= cutoff]
+        kari = [x for x in known_kari.values() if dt.date.fromisoformat(x["date"]) >= NOW.date() - dt.timedelta(days=KARI_KEEP_DAYS)]
     others += kari + new_events
     evs = make_events([a for a in uniq if a["cat"] == "kasa" and a["source"].startswith("우주항공청")] + kari, known_events)
     got = {e["url"] for e in evs}

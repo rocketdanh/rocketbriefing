@@ -150,6 +150,8 @@ main{padding:4px 18px 0}
  .kv b{color:var(--ink);font-weight:600}
  </style>
  <div class="chips" id="chips"></div>
+ <div id="nmode"></div>
+ <div id="cal"></div>
  <div class="card" id="list"></div>
 </section>
 
@@ -201,6 +203,18 @@ main{padding:4px 18px 0}
 .chn{font-size:12.5px;color:var(--ink);margin:8px 0 4px;line-height:1.45}
 .sm2 td.dt{color:#f37321;letter-spacing:-1px;font-size:12px}.sm2 td:first-child{width:38%}
 .rec{margin:10px 0 2px;padding-left:16px;font-size:13.5px;line-height:1.5}.rec li{margin:5px 0}.rec b{color:var(--pri)}
+.calc{padding:10px 10px 8px;margin-bottom:12px}
+.ch2{display:flex;align-items:center;justify-content:space-between;margin:0 4px 6px}.ch2 b{font-size:15.5px}
+.ch2 button{border:0;background:#f1f2f4;width:34px;height:34px;border-radius:10px;font-size:20px;color:var(--ink);cursor:pointer;touch-action:manipulation}
+.cw,.cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cw span{font-size:11.5px;color:var(--sub);padding:4px 0}.cw span:first-child{color:#e0483e}
+.cc{border:0;background:transparent;padding:4px 0 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;cursor:pointer;touch-action:manipulation;min-height:44px}
+.cc>span{font-size:13.5px;width:28px;height:28px;line-height:28px;border-radius:50%}
+.cc.td>span{box-shadow:inset 0 0 0 1.5px var(--pri);color:var(--pri);font-weight:700}
+.cc.sel>span{background:var(--pri);color:#fff;font-weight:700}
+.cc em{display:flex;gap:2px;height:6px}.cd{display:inline-block;width:6px;height:6px;border-radius:50%}
+.cd.bd{background:#f37321}.cd.nt{background:#4b5563}.cd.ev{background:#2f9e6b}
+.clg{display:flex;gap:12px;justify-content:center;font-size:11.5px;color:var(--sub);margin-top:6px}.clg i{margin-right:4px;vertical-align:0}
 .rdesc{margin:-4px 0 12px;font-size:13.5px;color:var(--sub)}
 .rdesc b{color:var(--pri)}
 .ic{padding:12px 14px;margin-bottom:12px}
@@ -300,14 +314,14 @@ const isSpace=x=>{if(SPACE.test(x.title))return true;const r=x.related||[],n=r.f
 const VIEWS={
  news:{t:'발사체 소식',chips:[['kr','국내'],['intl','해외']]},
  hanwha:{t:'한화에어로스페이스',chips:[['hw-space','우주'],['hw-other','우주 외']]},
- notice:{t:'공고·공지',chips:[['bid','공고'],['ntc','공지'],['etc','학회·포럼']]},
+ notice:{t:'공고·공지',chips:[['nall','전체'],['bid','공고'],['ntc','공지'],['etc','학회·포럼']]},
  sched:{t:'다가오는 일정',chips:[['sched','전체'],['event','행사'],['conf','학회'],['dl','공고 마감']]}
 };
 const CATN={kr:'국내',intl:'해외',hanwha:'한화',kasa:'우주청',kari:'항우연',g2b:'나라장터',conf:'학회',event:'행사'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https?:\/\//.test(String(u||''))?esc(u):'#';
 const $=id=>document.getElementById(id);
-let items=[],updatedAt='',view='home',sub={news:'kr',hanwha:'hw-space',notice:'bid',sched:'sched'};
+let items=[],updatedAt='',view='home',sub={news:'kr',hanwha:'hw-space',notice:'nall',sched:'sched'};
 
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 function dday(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');if(!m)return null;return Math.round((new Date(+m[1],m[2]-1,+m[3])-today())/864e5)}
@@ -359,7 +373,7 @@ const isBid=x=>x.cat==='g2b'||(x.cat==='kari'&&/공고/.test(x.source||'')&&KSPA
 const isNtc=x=>!isBid(x)&&((x.cat==='kasa'&&isKasa(x))||(x.cat==='kari'&&KSPACE.test(x.title))||(x.cat==='event'&&isKasa(x)));
 const of=c=>c==='hw-space'?items.filter(x=>x.cat==='hanwha'&&isSpace(x)):c==='hw-other'?items.filter(x=>x.cat==='hanwha'&&!isSpace(x))
  :c==='sched'?items.filter(upcoming):c==='dl'?items.filter(x=>['g2b','kari','kasa'].includes(x.cat)&&upcoming(x))
- :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='kr'?items.filter(x=>x.cat==='kr'||(x.cat==='kasa'&&!isKasa(x))):c==='etc'?items.filter(x=>x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):items.filter(x=>x.cat===c);
+ :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='nall'?items.filter(x=>isBid(x)||isNtc(x)||x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='kr'?items.filter(x=>x.cat==='kr'||(x.cat==='kasa'&&!isKasa(x))):c==='etc'?items.filter(x=>x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):items.filter(x=>x.cat===c);
 const match=(x,q)=>[x.title,x.orig,x.source,x.summary,x.org,x.agency,x.note,x.place,...(x.related||[]).map(r=>r.title)].join(' ').toLowerCase().includes(q);
 
 function dcard(x){
@@ -380,12 +394,35 @@ function renderHome(){
  +sec('공고','notice:bid',byDue(items.filter(isBid)).slice(0,3),false)
  +sec('공지','notice:ntc',byDate(items.filter(isNtc)).slice(0,3),false);
 }
+let nview='list',calM=null,calSel=null;
+function setNV(k){nview=k;renderList()}
+function calMove(d){calM=new Date(calM.getFullYear(),calM.getMonth()+d,1);calSel=null;renderList()}
+function calPick(k){calSel=calSel===k?null:k;renderList()}
+const calDate=x=>String((x.cat==='event'?x.eventDate:x.cat==='conf'?x.firstDeadline:(x.deadline||x.date))||'').slice(0,10);
+const calKind=x=>x.cat==='event'||x.cat==='conf'?'ev':isBid(x)?'bd':'nt';
+function calView(a){
+ if(!calM){const n=new Date();calM=new Date(n.getFullYear(),n.getMonth(),1)}
+ const Y=calM.getFullYear(),Mo=calM.getMonth(),first=new Date(Y,Mo,1).getDay(),days=new Date(Y,Mo+1,0).getDate();
+ const by={};a.forEach(x=>{const d=calDate(x);if(/^\d{4}-\d{2}-\d{2}$/.test(d))(by[d]=by[d]||[]).push(x)});
+ const t=new Date(),tk=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+ let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
+ for(let d=1;d<=days;d++){const k=`${Y}-${String(Mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,L=by[k]||[];
+  const dots=['bd','nt','ev'].filter(z=>L.some(x=>calKind(x)===z)).map(z=>`<i class="cd ${z}"></i>`).join('');
+  cells+=`<button type="button" class="cc${k===tk?' td':''}${k===calSel?' sel':''}${L.length?' has':''}" onclick="calPick('${k}')"><span>${d}</span><em>${dots}</em></button>`}
+ return `<div class="card calc"><div class="ch2"><button type="button" onclick="calMove(-1)" aria-label="이전 달">‹</button><b>${Y}년 ${Mo+1}월</b><button type="button" onclick="calMove(1)" aria-label="다음 달">›</button></div><div class="cw">${[...'일월화수목금토'].map(w=>`<span>${w}</span>`).join('')}</div><div class="cg">${cells}</div><div class="clg"><span><i class="cd bd"></i>공고·마감</span><span><i class="cd nt"></i>공지</span><span><i class="cd ev"></i>학회·행사</span></div></div>`;
+}
 function renderList(){
  const V=VIEWS[view],c=sub[view],q=$('q').value.trim().toLowerCase();
  $('lt').textContent=V.t;
  $('chips').innerHTML=V.chips.map(([k,n])=>`<button class="chip" data-sub="${k}" aria-pressed="${k===c}">${n}<span class="n">${of(k).length}</span></button>`).join('');
  let a=of(c);if(q)a=a.filter(x=>match(x,q));
  a=(view==='sched'||c==='bid'||c==='etc')?byDue(a):byDate(a);
+ const isN=view==='notice';
+ $('nmode').innerHTML=isN?`<div class="seg">${[['list','목록'],['cal','달력']].map(([k,n])=>`<button type="button" onclick="setNV('${k}')" aria-pressed="${k===nview}">${n}</button>`).join('')}</div>`:'';
+ if(isN&&nview==='cal'){$('cal').innerHTML=calView(a);const M0=`${calM.getFullYear()}-${String(calM.getMonth()+1).padStart(2,'0')}`;
+  a=a.filter(x=>calSel?calDate(x)===calSel:calDate(x).startsWith(M0)).sort((x,y)=>calDate(x).localeCompare(calDate(y)));
+  $('list').innerHTML=a.length?a.map(x=>rowFor(x,false)).join(''):`<div class="empty">${calSel?'이 날짜에는 항목이 없습니다.':'이 달에는 항목이 없습니다.'}</div>`;return}
+ $('cal').innerHTML='';
  $('list').innerHTML=a.length?a.map(x=>rowFor(x,view==='sched')).join(''):`<div class="empty">${q?'검색 결과가 없습니다.':'아직 항목이 없습니다.'}</div>`;
 }
 function stats(){
@@ -557,7 +594,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-11e';
+const APPV='2026-12-11f';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

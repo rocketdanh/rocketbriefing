@@ -91,7 +91,7 @@ main{padding:4px 18px 0}
   <p id="upd"></p>
   <div class="stats">
    <button class="stat" data-go="news"><b id="st-new">0</b><span>최근 3일 소식</span></button>
-   <button class="stat" data-go="sched"><b id="st-due">0</b><span>30일 내 일정</span></button>
+   <button class="stat" data-go="notice:cal"><b id="st-due">0</b><span>30일 내 일정</span></button>
    <button class="stat" data-go="notice"><b id="st-not">0</b><span>공고·공지</span></button>
   </div>
  </div>
@@ -213,7 +213,7 @@ main{padding:4px 18px 0}
 .cc.td>span{box-shadow:inset 0 0 0 1.5px var(--pri);color:var(--pri);font-weight:700}
 .cc.sel>span{background:var(--pri);color:#fff;font-weight:700}
 .cc em{display:flex;gap:2px;height:6px}.cd{display:inline-block;width:6px;height:6px;border-radius:50%}
-.cd.bd{background:#f37321}.cd.nt{background:#4b5563}.cd.ev{background:#2f9e6b}
+.cd.bd{background:#f37321}.cd.nt{background:#4b5563}.cd.ev{background:#2f9e6b}.cd.cf{background:#7c5cd6}
 .clg{display:flex;gap:12px;justify-content:center;font-size:11.5px;color:var(--sub);margin-top:6px}.clg i{margin-right:4px;vertical-align:0}
 .rdesc{margin:-4px 0 12px;font-size:13.5px;color:var(--sub)}
 .rdesc b{color:var(--pri)}
@@ -301,8 +301,7 @@ main{padding:4px 18px 0}
  <button data-go="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>홈</button>
  <button data-go="news"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#lv"/></svg>발사체</button>
  <button data-go="hanwha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 9h8M8 13h8M8 16.5h5"/></svg>우리 회사</button>
- <button data-go="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>공고</button>
- <button data-go="sched"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><circle cx="15.5" cy="15" r="1.4" fill="currentColor"/></svg>일정</button>
+ <button data-go="notice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>일정·공고</button>
  <button data-go="roadmap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 5-6"/><circle cx="18" cy="8" r="1.6" fill="currentColor"/></svg>전략</button>
 </div></nav>
 </div>
@@ -314,7 +313,7 @@ const isSpace=x=>{if(SPACE.test(x.title))return true;const r=x.related||[],n=r.f
 const VIEWS={
  news:{t:'발사체 소식',chips:[['kr','국내'],['intl','해외']]},
  hanwha:{t:'한화에어로스페이스',chips:[['hw-space','우주'],['hw-other','우주 외']]},
- notice:{t:'공고·공지',chips:[['nall','전체'],['bid','공고'],['ntc','공지'],['etc','학회·포럼']]},
+ notice:{t:'일정·공고',chips:[['nall','전체'],['bid','공고'],['ntc','공지'],['etc','학회·포럼']]},
  sched:{t:'다가오는 일정',chips:[['sched','전체'],['event','행사'],['conf','학회'],['dl','공고 마감']]}
 };
 const CATN={kr:'국내',intl:'해외',hanwha:'한화',kasa:'우주청',kari:'항우연',g2b:'나라장터',conf:'학회',event:'행사'};
@@ -388,7 +387,7 @@ function renderHome(){
  const due=byDue(items.filter(upcoming)).slice(0,12);
  const sec=(title,go,a,c)=>`<div class="sec"><div class="sh"><h2>${title}</h2><button class="more" data-go="${go}">더보기 ›</button></div><div class="card">${a.length?a.map(x=>rowFor(x,c)).join(''):'<div class="empty">아직 항목이 없습니다.</div>'}</div></div>`;
  $('home').innerHTML=
- `<div class="sec"><div class="sh"><h2>다가오는 일정</h2><button class="more" data-go="sched">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
+ `<div class="sec"><div class="sh"><h2>다가오는 일정</h2><button class="more" data-go="notice:cal">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
  +sec('발사체 주요 소식','news',byDate(items.filter(x=>x.cat==='kr'||x.cat==='intl'||(x.cat==='kasa'&&!isKasa(x)))).slice(0,4),true)
  +sec('우리 회사 · 우주','hanwha',byDate(of('hw-space')).slice(0,4),false)
  +sec('공고','notice:bid',byDue(items.filter(isBid)).slice(0,3),false)
@@ -399,7 +398,8 @@ function setNV(k){nview=k;renderList()}
 function calMove(d){calM=new Date(calM.getFullYear(),calM.getMonth()+d,1);calSel=null;renderList()}
 function calPick(k){calSel=calSel===k?null:k;renderList()}
 const calDate=x=>String((x.cat==='event'?x.eventDate:x.cat==='conf'?x.firstDeadline:(x.deadline||x.date))||'').slice(0,10);
-const calKind=x=>x.cat==='event'||x.cat==='conf'?'ev':isBid(x)?'bd':'nt';
+const calKind=x=>x.cat==='conf'?'cf':x.cat==='event'?'ev':isBid(x)?'bd':'nt';
+const calAll=()=>items.filter(x=>isBid(x)||isNtc(x)||x.cat==='conf'||x.cat==='event');
 function calView(a){
  if(!calM){const n=new Date();calM=new Date(n.getFullYear(),n.getMonth(),1)}
  const Y=calM.getFullYear(),Mo=calM.getMonth(),first=new Date(Y,Mo,1).getDay(),days=new Date(Y,Mo+1,0).getDate();
@@ -407,9 +407,9 @@ function calView(a){
  const t=new Date(),tk=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
  let cells='';for(let i=0;i<first;i++)cells+='<span></span>';
  for(let d=1;d<=days;d++){const k=`${Y}-${String(Mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,L=by[k]||[];
-  const dots=['bd','nt','ev'].filter(z=>L.some(x=>calKind(x)===z)).map(z=>`<i class="cd ${z}"></i>`).join('');
+  const dots=['bd','nt','ev','cf'].filter(z=>L.some(x=>calKind(x)===z)).map(z=>`<i class="cd ${z}"></i>`).join('');
   cells+=`<button type="button" class="cc${k===tk?' td':''}${k===calSel?' sel':''}${L.length?' has':''}" onclick="calPick('${k}')"><span>${d}</span><em>${dots}</em></button>`}
- return `<div class="card calc"><div class="ch2"><button type="button" onclick="calMove(-1)" aria-label="이전 달">‹</button><b>${Y}년 ${Mo+1}월</b><button type="button" onclick="calMove(1)" aria-label="다음 달">›</button></div><div class="cw">${[...'일월화수목금토'].map(w=>`<span>${w}</span>`).join('')}</div><div class="cg">${cells}</div><div class="clg"><span><i class="cd bd"></i>공고·마감</span><span><i class="cd nt"></i>공지</span><span><i class="cd ev"></i>학회·행사</span></div></div>`;
+ return `<div class="card calc"><div class="ch2"><button type="button" onclick="calMove(-1)" aria-label="이전 달">‹</button><b>${Y}년 ${Mo+1}월</b><button type="button" onclick="calMove(1)" aria-label="다음 달">›</button></div><div class="cw">${[...'일월화수목금토'].map(w=>`<span>${w}</span>`).join('')}</div><div class="cg">${cells}</div><div class="clg"><span><i class="cd bd"></i>공고</span><span><i class="cd nt"></i>공지</span><span><i class="cd ev"></i>행사·포럼</span><span><i class="cd cf"></i>학회 마감</span></div></div>`;
 }
 function renderList(){
  const V=VIEWS[view],c=sub[view],q=$('q').value.trim().toLowerCase();
@@ -419,7 +419,7 @@ function renderList(){
  a=(view==='sched'||c==='bid'||c==='etc')?byDue(a):byDate(a);
  const isN=view==='notice';
  $('nmode').innerHTML=isN?`<div class="seg">${[['list','목록'],['cal','달력']].map(([k,n])=>`<button type="button" onclick="setNV('${k}')" aria-pressed="${k===nview}">${n}</button>`).join('')}</div>`:'';
- if(isN&&nview==='cal'){$('cal').innerHTML=calView(a);const M0=`${calM.getFullYear()}-${String(calM.getMonth()+1).padStart(2,'0')}`;
+ if(isN&&nview==='cal'){a=calAll();if(q)a=a.filter(x=>match(x,q));$('chips').innerHTML='';$('cal').innerHTML=calView(a);const M0=`${calM.getFullYear()}-${String(calM.getMonth()+1).padStart(2,'0')}`;
   a=a.filter(x=>calSel?calDate(x)===calSel:calDate(x).startsWith(M0)).sort((x,y)=>calDate(x).localeCompare(calDate(y)));
   $('list').innerHTML=a.length?a.map(x=>rowFor(x,false)).join(''):`<div class="empty">${calSel?'이 날짜에는 항목이 없습니다.':'이 달에는 항목이 없습니다.'}</div>`;return}
  $('cal').innerHTML='';
@@ -577,7 +577,8 @@ function lvView(){
 const short=d=>d.id==='d6'?'수송전략':d.id==='d5'?'산업육성':d.id==='dre'?'차세대 확정':d.id==='d4'?'기본계획':d.id==='dv'?'청 비전':d.id==='d26'?'업무계획':d.id==='dn5'?'5차 발사':d.id==='dnl'?'발사 계획':d.id==='dk3'?'차세대 간담회':'우주청';
 function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else renderList()}
 function go(v){
- if(v&&v.includes(':')){const [a,b]=v.split(':');sub[a]=b;v=a}
+ if(v==='sched')v='notice:cal';
+ if(v&&v.includes(':')){const [a,b]=v.split(':');if(a==='notice'&&b==='cal'){nview='cal'}else{sub[a]=b;if(a==='notice')nview='list'}v=a}
  if(!(v==='home'||v==='roadmap'||VIEWS[v]))return;view=v;
  $('v-home').classList.toggle('on',v==='home');$('v-list').classList.toggle('on',!!VIEWS[v]);$('v-road').classList.toggle('on',v==='roadmap');
  for(const b of $('tb').children){if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
@@ -594,7 +595,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-11f';
+const APPV='2026-12-11g';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

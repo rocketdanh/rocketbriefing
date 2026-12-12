@@ -301,7 +301,23 @@ PLACES = set("""노르웨이 폴란드 미국 독일 프랑스 영국 유럽 호
 
 NUMTOK = re.compile(r"\d+(?:[.,]\d+)?(?:조|억|만|종|개국|개|대|기|t|톤|차|호|%)")
 
+COMPANIES = [("한화", "한화"), ("현대로템", "현대로템"), ("로템", "현대로템"), ("페리지", "페리지"), ("이노스페이스", "이노스페이스"),
+             ("우나스텔라", "우나스텔라"), ("링크솔루션", "링크솔루션"), ("KAI", "KAI"), ("한국항공우주산업", "KAI"),
+             ("LIG", "LIG"), ("쎄트렉", "쎄트렉아이"), ("나라스페이스", "나라스페이스"), ("컨텍", "컨텍"), ("루미르", "루미르"),
+             ("스페이스X", "스페이스X"), ("SpaceX", "스페이스X"), ("블루오리진", "블루오리진"), ("Blue Origin", "블루오리진"),
+             ("로켓랩", "로켓랩"), ("Rocket Lab", "로켓랩"), ("ULA", "ULA"), ("아리안", "아리안"), ("Ariane", "아리안"),
+             ("랜드스페이스", "랜드스페이스"), ("LandSpace", "랜드스페이스"), ("Firefly", "파이어플라이"), ("파이어플라이", "파이어플라이"),
+             ("Relativity", "렐러티비티"), ("Stoke", "스토크"), ("Isar", "이자르"), ("RFA", "RFA")]
+
+
+def companies(t):
+    return {v for k, v in COMPANIES if k.lower() in t.lower()}
+
+
 def similar(a, b):
+    ca, cb = companies(a), companies(b)
+    if ca and cb and not (ca & cb):
+        return False          # 서로 다른 회사 기사는 묶지 않음
     na, nb = norm(a), norm(b)
     if not na or not nb:
         return False

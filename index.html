@@ -313,7 +313,7 @@ main{padding:4px 18px 0}
 const SPACE=/우주|발사체|누리호|위성|나로|고흥|순천사업장|KSAT|콩스버그|HLV|궤도|달 착륙|메탄엔진|우주항공청|우주청/;
 const isSpace=x=>{if(SPACE.test(x.title))return true;const r=x.related||[],n=r.filter(z=>SPACE.test(z.title)).length;return n>=2&&n>=r.length/2};
 const VIEWS={
- news:{t:'발사체 소식',chips:[['kr','국내뉴스'],['intl','해외뉴스']]},
+ news:{t:'발사체 소식',chips:[['kr','국내뉴스'],['intl','해외뉴스'],['press','우주청·항우연 보도자료']]},
  hanwha:{t:'한화에어로스페이스',chips:[['hw-space','우주'],['hw-other','우주 외']]},
  notice:{t:'일정·공고',chips:[['nall','전체'],['bid','공고'],['ntc','공지'],['etc','학회·포럼']]},
  sched:{t:'다가오는 일정',chips:[['sched','전체'],['event','행사'],['conf','학회'],['dl','공고 마감']]}
@@ -370,13 +370,13 @@ const byDate=a=>a.sort((x,y)=>String(y.date).localeCompare(String(x.date))||tsv(
 const dueKey=x=>{const n=dday(dl(x));return n!==null&&n>=0?n:5000};
 const byDue=a=>a.sort((x,y)=>dueKey(x)-dueKey(y)||String(y.date).localeCompare(String(x.date)));
 const isKasa=x=>/우주항공청|우주청/.test(x.source||'');
-const isPress=x=>x.cat==='kasa'&&/보도자료/.test(x.source||'');
+const isPress=x=>(x.cat==='kasa'||x.cat==='kari')&&/보도자료/.test(x.source||'');
 const KSPACE=/위성|발사체|누리호|로켓|추진기관|발사/;
 const isBid=x=>!isPress(x)&&(x.cat==='g2b'||(x.cat==='kari'&&/연구사업공고/.test(x.source||''))||(x.cat==='kasa'&&isKasa(x)&&(/사업공고/.test(x.source||'')||/공고|공모|입찰|모집/.test(x.title))));
 const isNtc=x=>!isPress(x)&&!isBid(x)&&((x.cat==='kasa'&&isKasa(x))||x.cat==='kari'||(x.cat==='event'&&isKasa(x)));
 const of=c=>c==='hw-space'?items.filter(x=>x.cat==='hanwha'&&isSpace(x)):c==='hw-other'?items.filter(x=>x.cat==='hanwha'&&!isSpace(x))
  :c==='sched'?items.filter(upcoming):c==='dl'?items.filter(x=>['g2b','kari','kasa'].includes(x.cat)&&upcoming(x))
- :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='nall'?items.filter(x=>isBid(x)||isNtc(x)||x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='kr'?items.filter(x=>x.cat==='kr'||(x.cat==='kasa'&&(!isKasa(x)||isPress(x)))):c==='etc'?items.filter(x=>x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):items.filter(x=>x.cat===c);
+ :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='nall'?items.filter(x=>isBid(x)||isNtc(x)||x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='press'?items.filter(isPress):c==='kr'?items.filter(x=>x.cat==='kr'||isPress(x)||(x.cat==='kasa'&&!isKasa(x))):c==='etc'?items.filter(x=>x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):items.filter(x=>x.cat===c);
 const match=(x,q)=>[x.title,x.orig,x.source,x.summary,x.org,x.agency,x.note,x.place,...(x.related||[]).map(r=>r.title)].join(' ').toLowerCase().includes(q);
 
 function dcard(x){
@@ -392,7 +392,7 @@ function renderHome(){
  const sec=(title,go,a,c)=>`<div class="sec"><div class="sh"><h2>${title}</h2><button class="more" data-go="${go}">더보기 ›</button></div><div class="card">${a.length?a.map(x=>rowFor(x,c)).join(''):'<div class="empty">아직 항목이 없습니다.</div>'}</div></div>`;
  $('home').innerHTML=
  `<div class="sec"><div class="sh"><h2>다가오는 일정</h2><button class="more" data-go="notice:cal">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
- +sec('발사체 주요 소식','news',byDate(items.filter(x=>x.cat==='kr'||x.cat==='intl'||(x.cat==='kasa'&&!isKasa(x)))).slice(0,4),true)
+ +sec('국내 발사체 소식','news:kr',byDate(of('kr')).slice(0,5),true)+sec('해외 발사체 소식','news:intl',byDate(of('intl')).slice(0,3),true)
  +sec('우리 회사 · 우주','hanwha',byDate(of('hw-space')).slice(0,4),false)
  +sec('공고','notice:bid',byDue(items.filter(isBid)).slice(0,3),false)
  +sec('공지','notice:ntc',byDate(items.filter(isNtc)).slice(0,3),false);
@@ -607,7 +607,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-12d';
+const APPV='2026-12-12e';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

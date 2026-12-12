@@ -485,7 +485,8 @@ def translate_many(texts):
     return out
 
 
-KARI_BOARDS = [("https://www.kari.re.kr/kor/article/ATCL90a22172e", "항우연 공지사항"),
+KARI_BOARDS = [("https://www.kari.re.kr/kor/article/ATCL87374b48c", "항우연 보도자료"),
+               ("https://www.kari.re.kr/kor/article/ATCL90a22172e", "항우연 공지사항"),
                ("https://www.kari.re.kr/kor/article/ATCLd4f64ac47", "항우연 연구사업공고")]
 KARI_SPACE = re.compile("위성|발사체|누리호|로켓|추진기관|발사|우주|나로|큐브|규제자유특구|위탁연구|달 착륙|착륙선")
 KARI_KEEP_DAYS = 365  # 항우연 게시판은 글이 드물어 1년치 유지
@@ -550,7 +551,8 @@ def kari_boards(known):
                 continue
             tail = h[m.end(): m.end() + 4000].split("/kor/article/ATCL")[0]
             d = re.search(r"(20\d\d-\d\d-\d\d)", tail)
-            if not d or dt.date.fromisoformat(d.group(1)) < (NOW - dt.timedelta(days=KARI_KEEP_DAYS)).date():
+            days = 120 if "보도자료" in src else KARI_KEEP_DAYS
+            if not d or dt.date.fromisoformat(d.group(1)) < (NOW - dt.timedelta(days=days)).date():
                 continue
             item = known.get(link)
             if item is None:

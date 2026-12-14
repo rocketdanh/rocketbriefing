@@ -412,17 +412,19 @@ def kasa_board():
     boards = [("https://www.kasa.go.kr/bbs/BBSMSTR_000000000016/list.do", "우주항공청 공지사항"),
               ("https://www.kasa.go.kr/bbs/BBSMSTR_000000000018/list.do", "우주항공청 사업공고"),
               ("https://www.kasa.go.kr/prog/plcyBrf/brief/kor/sub01_01_04/list.do", "우주항공청 보도자료")]
+    boards += [(boards[2][0] + "?pageIndex=%d" % p, boards[2][1]) for p in (2, 3)]  # 보도자료는 3쪽(30건)까지
     for url, src in boards:
         try:
             h = fetch(url).decode("utf-8", "ignore")
         except Exception as e:
             print("  ! 우주청 게시판 실패", src, e, file=sys.stderr)
             continue
-        if "보도자료" in src:
-            _i = h.find("80톤")
-            print("  우주청진단", len(h), len(re.findall(r"<tr", h)), len(re.findall("plcyBrfNo", h)), repr(h[_i-2500:_i+3000]), re.findall(r"fn_\w+\([^)]*\)", h)[:40], file=sys.stderr)
         for row in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S):
             a = re.search(r'href="([^"]*(?:nttId|plcyBrfNo)=[^"]+)"[^>]*>(.*?)</a>', row, re.S)
+            if not a:  # 보도자료 게시판: <button onclick="fn_view('577')"> ... <strong>제목</strong>
+                v = re.search(r"fn_view\('(\d+)'\).*?<strong[^>]*>(.*?)</strong>", row, re.S)
+                if v:
+                    a = re.match(r"(.*)\n(.*)", "view.do?plcyBrfNo=%s\n%s" % (v.group(1), v.group(2).replace("\n", " ")))
             d = re.search(r"(20\d\d[.-]\d\d[.-]\d\d)", row)
             if not a or not d:
                 continue
@@ -431,6 +433,8 @@ def kasa_board():
                 continue  # 사업공고 게시판은 모두 포함
             link = urllib.parse.urljoin(url, html.unescape(a.group(1)))
             link = re.sub(r";jsessionid=[^?]*", "", link)
+            if any(o["url"] == link for o in out):
+                continue
             out.append({"cat": "kasa", "title": title, "source": src, "url": link,
                         "date": d.group(1).replace(".", "-"), "ts": d.group(1)})
     return out

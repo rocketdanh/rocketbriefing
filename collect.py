@@ -418,6 +418,9 @@ def kasa_board():
         except Exception as e:
             print("  ! 우주청 게시판 실패", src, e, file=sys.stderr)
             continue
+        if "보도자료" in src:
+            _i = h.find("plcyBrfNo")
+            print("  우주청진단", len(h), len(re.findall(r"<tr", h)), len(re.findall("plcyBrfNo", h)), repr(h[_i-1500:_i+2500]), file=sys.stderr)
         for row in re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S):
             a = re.search(r'href="([^"]*(?:nttId|plcyBrfNo)=[^"]+)"[^>]*>(.*?)</a>', row, re.S)
             d = re.search(r"(20\d\d[.-]\d\d[.-]\d\d)", row)

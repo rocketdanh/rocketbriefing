@@ -680,6 +680,73 @@ def g2b_bids():
     return out
 
 
+# ── 유튜브: 공식 채널 RSS(최근 15개)만 사용 ─────────────────────────
+YT_CHANNELS = [  # (이름, 주소 또는 채널ID, 국내?, 제목 필터)
+    ("우주항공청", "https://www.youtube.com/@kasamedia", True, None),
+    ("항우연 KARI TV", "https://www.youtube.com/user/KARItelevision", True, None),
+    ("한화에어로스페이스", "https://www.youtube.com/@hanwhaaerospaceofficial", True, "우주|발사|누리|위성|로켓|스페이스|space|launch|엔진"),
+    ("SpaceX", "UCtI0Hodo5o5dUb67FeUjDeA", False, None),
+    ("Rocket Lab", "UCsWq7LZaizhIi-c-Yo_bcpw", False, None),
+    ("Blue Origin", "UCVxTHEKKLxNjGcvVaZindlg", False, None),
+    ("NASA", "UCLA_DiR1FfKNvjuUpBHmylQ", False, "launch|rocket|artemis|sls|starship|crew|cargo|발사"),
+    ("ESA", "UCIBaDdAbGlFDeS33shmlD0A", False, "ariane|vega|launch|rocket"),
+    ("NASASpaceflight", "UCSUu1lih2RifWkKtDOJdsBA", False, None),
+    ("Everyday Astronaut", "UC6uKrU_WqJ1R2HMTY3LIx5Q", False, None),
+    ("Scott Manley", "UCxzC4EngIsMrPmbm6Nxvb-A", False, None),
+]
+YT_DAYS = 60
+
+
+def youtube(old_videos, idcache):
+    out, ok = [], set()
+    for name, ref, kr, flt in YT_CHANNELS:
+        cid = ref if ref.startswith("UC") else idcache.get(ref)
+        try:
+            if not cid:
+                h = fetch(ref).decode("utf-8", "ignore")
+                m = re.search(r'<link rel="canonical" href="https://www.youtube.com/channel/(UC[\w-]{22})"', h) \
+                    or re.search(r'"channelId":"(UC[\w-]{22})"', h)
+                if not m:
+                    raise ValueError("채널 ID 없음")
+                cid = idcache[ref] = m.group(1)
+            x = fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid).decode("utf-8", "ignore")
+        except Exception as e:
+            print("  ! 유튜브 실패", name, e, file=sys.stderr)
+            continue
+        ok.add(name)
+        for ent in re.findall(r"<entry>(.*?)</entry>", x, re.S):
+            vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", ent)
+            title = re.search(r"<title>(.*?)</title>", ent, re.S)
+            pub = re.search(r"<published>(.*?)</published>", ent)
+            if not (vid and title and pub):
+                continue
+            t = html.unescape(title.group(1)).strip()
+            if flt and not re.search(flt, t, re.I):
+                continue
+            ts = dt.datetime.fromisoformat(pub.group(1)).astimezone(NOW.tzinfo)
+            if ts < NOW - dt.timedelta(days=YT_DAYS):
+                continue
+            out.append({"ch": name, "kr": kr, "title": t, "vid": vid.group(1),
+                        "url": "https://www.youtube.com/watch?v=" + vid.group(1),
+                        "date": ts.date().isoformat(), "ts": ts.isoformat(timespec="minutes")})
+        print("  유튜브", name, sum(1 for v in out if v["ch"] == name), "개", file=sys.stderr)
+    # 실패한 채널은 이전 목록 유지
+    cut = (NOW - dt.timedelta(days=YT_DAYS)).date().isoformat()
+    out += [v for v in old_videos if v["ch"] not in ok and v["date"] >= cut]
+    prev = {v["vid"]: v for v in old_videos}
+    for v in out:  # 번역은 이전 결과 재사용
+        if v["vid"] in prev and prev[v["vid"]].get("orig"):
+            v["orig"], v["title"] = prev[v["vid"]]["orig"], prev[v["vid"]]["title"]
+    new = [v for v in out if not v["kr"] and not v.get("orig")]
+    if new:
+        ko = translate_many([v["title"] for v in new])
+        for v, t in zip(new, ko):
+            if t != v["title"]:
+                v["orig"], v["title"] = v["title"], t
+    out.sort(key=lambda v: v["ts"], reverse=True)
+    return out
+
+
 def main():
     try:
         old = json.load(open(DATA, encoding="utf-8"))
@@ -829,6 +896,9 @@ def main():
     out = {"updatedAt": NOW.isoformat(timespec="minutes"), "items": res, "stale": sorted(stale)[-3000:], "gnmap": gcache}
     if old.get("roadmap"):
         out["roadmap"] = old["roadmap"]  # 로드맵은 직접 관리
+    ytc = dict(old.get("ytc") or {})
+    out["videos"] = youtube(old.get("videos") or [], ytc)
+    out["ytc"] = ytc
     json.dump(out, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     cnt = {c: sum(1 for x in res if x["cat"] == c) for c in ["kr", "intl", "hanwha", "kasa", "kari", "event", "g2b", "conf"]}
     print("완료", cnt)

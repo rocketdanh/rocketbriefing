@@ -105,6 +105,7 @@ main{padding:4px 18px 0}
 .more{border:0;background:none;color:var(--sub);font-size:14px;cursor:pointer;min-height:36px;padding:0 2px}
 .card{background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .row{display:block;padding:14px 16px;border-top:1px solid var(--line)}
+.row.yt{display:flex;gap:12px;align-items:flex-start;color:inherit;text-decoration:none}.row.yt img{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:#eee}.row.yt span{display:flex;flex-direction:column;gap:4px;min-width:0}.row.yt b{font-size:14.5px;line-height:1.35}.row.yt small{font-size:12px;color:var(--sub)}.row.yt small.o{font-size:11.5px;color:#9aa0a6}
 .row:first-child{border-top:0}
 .row:active{background:var(--pri-bg)}
 .meta{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub);flex-wrap:wrap}
@@ -313,7 +314,7 @@ main{padding:4px 18px 0}
 const SPACE=/우주|발사체|누리호|위성|나로|고흥|순천사업장|KSAT|콩스버그|HLV|궤도|달 착륙|메탄엔진|우주항공청|우주청/;
 const isSpace=x=>{if(SPACE.test(x.title))return true;const r=x.related||[],n=r.filter(z=>SPACE.test(z.title)).length;return n>=2&&n>=r.length/2};
 const VIEWS={
- news:{t:'발사체 소식',chips:[['kr','국내뉴스'],['intl','해외뉴스'],['press','우주청·항우연 보도자료']]},
+ news:{t:'발사체 소식',chips:[['kr','국내뉴스'],['intl','해외뉴스'],['press','우주청·항우연 보도자료'],['yt','유튜브']]},
  hanwha:{t:'한화에어로스페이스',chips:[['hw-space','우주'],['hw-other','우주 외']]},
  notice:{t:'일정·공고',chips:[['nall','전체'],['bid','공고'],['ntc','공지'],['etc','학회·포럼']]},
  sched:{t:'다가오는 일정',chips:[['sched','전체'],['event','행사'],['conf','학회'],['dl','공고 마감']]}
@@ -322,7 +323,7 @@ const CATN={kr:'국내',intl:'해외',hanwha:'한화',kasa:'우주청',kari:'항
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>/^https?:\/\//.test(String(u||''))?esc(u):'#';
 const $=id=>document.getElementById(id);
-let items=[],updatedAt='',view='home',sub={news:'kr',hanwha:'hw-space',notice:'nall',sched:'sched'};
+let items=[],videos=[],ytm='kr',updatedAt='',view='home',sub={news:'kr',hanwha:'hw-space',notice:'nall',sched:'sched'};
 
 const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
 function dday(s){const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||'');if(!m)return null;return Math.round((new Date(+m[1],m[2]-1,+m[3])-today())/864e5)}
@@ -374,7 +375,7 @@ const isPress=x=>(x.cat==='kasa'||x.cat==='kari')&&/보도자료/.test(x.source|
 const KSPACE=/위성|발사체|누리호|로켓|추진기관|발사/;
 const isBid=x=>!isPress(x)&&(x.cat==='g2b'||(x.cat==='kari'&&/연구사업공고/.test(x.source||''))||(x.cat==='kasa'&&isKasa(x)&&(/사업공고/.test(x.source||'')||/공고|공모|입찰|모집/.test(x.title))));
 const isNtc=x=>!isPress(x)&&!isBid(x)&&((x.cat==='kasa'&&isKasa(x))||x.cat==='kari'||(x.cat==='event'&&isKasa(x)));
-const of=c=>c==='hw-space'?items.filter(x=>x.cat==='hanwha'&&isSpace(x)):c==='hw-other'?items.filter(x=>x.cat==='hanwha'&&!isSpace(x))
+const of=c=>c==='yt'?videos:c==='hw-space'?items.filter(x=>x.cat==='hanwha'&&isSpace(x)):c==='hw-other'?items.filter(x=>x.cat==='hanwha'&&!isSpace(x))
  :c==='sched'?items.filter(upcoming):c==='dl'?items.filter(x=>['g2b','kari','kasa'].includes(x.cat)&&upcoming(x))
  :c==='event'?items.filter(x=>x.cat==='event'&&upcoming(x)):c==='nall'?items.filter(x=>isBid(x)||isNtc(x)||x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):c==='bid'?items.filter(isBid):c==='ntc'?items.filter(isNtc):c==='press'?items.filter(isPress):c==='kr'?items.filter(x=>x.cat==='kr'||isPress(x)||(x.cat==='kasa'&&!isKasa(x))):c==='etc'?items.filter(x=>x.cat==='conf'||(x.cat==='event'&&!isKasa(x))):items.filter(x=>x.cat===c);
 const match=(x,q)=>[x.title,x.orig,x.source,x.summary,x.org,x.agency,x.note,x.place,...(x.related||[]).map(r=>r.title)].join(' ').toLowerCase().includes(q);
@@ -428,6 +429,9 @@ function renderList(){
  const V=VIEWS[view],c=sub[view],q=$('q').value.trim().toLowerCase();
  $('lt').textContent=V.t;
  $('chips').innerHTML=V.chips.map(([k,n])=>`<button class="chip" data-sub="${k}" aria-pressed="${k===c}">${n}<span class="n">${of(k).length}</span></button>`).join('');
+ if(c==='yt'){$('nmode').innerHTML=`<div class="seg"><button aria-pressed="${ytm==='kr'}" onclick="ytm='kr';renderList()">국내 채널</button><button aria-pressed="${ytm==='intl'}" onclick="ytm='intl';renderList()">해외 채널</button></div>`;$('cal').innerHTML='';
+  let v=videos.filter(x=>ytm==='kr'?x.kr:!x.kr);if(q)v=v.filter(x=>(x.title+' '+(x.orig||'')+' '+x.ch).toLowerCase().includes(q));
+  $('list').innerHTML=v.length?v.map(x=>`<a class="row yt" href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(x.vid)}/mqdefault.jpg" alt=""><span><small>${esc(x.ch)} · ${+x.date.slice(5,7)}.${+x.date.slice(8)}</small><b>${esc(x.title)}</b>${x.orig?`<small class="o">${esc(x.orig)}</small>`:''}</span></a>`).join(''):'<div class="empty">아직 영상이 없습니다.</div>';return}
  let a=of(c);if(q)a=a.filter(x=>match(x,q));
  a=(view==='sched'||c==='bid'||c==='etc'||c==='nall')?byDue(a):byDate(a);
  const isN=view==='notice';$('nmode').innerHTML='';
@@ -611,9 +615,9 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-14b';
+const APPV='2026-12-15a';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
 go(start);
 }

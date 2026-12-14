@@ -521,13 +521,15 @@ const RST={s:['성공','ok'],f:['실패','ng'],pf:['부분 실패','ng'],t:['시
 function rkIcon(r){const c=RST[r][1];if(c==='gd')return `<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l1.6 4.2 4.2-1.9-1.6 4.3 4.6.6-3.6 2.8 3.2 3.4-4.6-.4.6 4.6-3.5-3-1.4 4.4-1.4-4.4-3.5 3 .6-4.6-4.6.4 3.2-3.4-3.6-2.8 4.6-.6-1.6-4.3 4.2 1.9z" fill="#7c4a1e"/><path d="M12 7.5l1 2.6 2.7-.9-1.3 2.5 2.3 1.6-2.8.4.3 2.8-2.2-1.7-2.2 1.7.3-2.8-2.8-.4 2.3-1.6-1.3-2.5 2.7.9z" fill="#ffb066"/></svg>`;
  const fill=c==='ok'?'#f37321':c==='ng'?'#e0483e':c==='ts'?'#9aa3ad':'#fff';const st=c==='pn'?'#f37321':'none';
  return `<svg class="ri" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 2.6 4.5 6 4.5 10v5h-9v-5C7.5 8 9 4.6 12 2z" fill="${fill}" stroke="${st}" stroke-width="1.4" ${c==='pn'?'stroke-dasharray="2 1.6"':''}/><path d="M7.5 14l-3 4h3zM16.5 14l3 4h-3z" fill="${c==='pn'?'#ffd2ad':fill}"/><path d="M10 18.5h4l-2 3.5z" fill="${c==='ng'?'#e0483e':'#ffb066'}"/>${c==='ng'?'<path d="M8.6 7.6l6.8 6.8M15.4 7.6l-6.8 6.8" stroke="#fff" stroke-width="1.8"/>':''}</svg>`}
-function isReuse(n){const k=String(n).replace(/\s/g,'');if(/재사용|1단회수|차세대발사체/.test(k))return true;
- return ((road.intl||{}).vehicles||[]).some(v=>{const vn=String(v.name).replace(/\s|계열/g,'');return vn&&k.startsWith(vn)&&/재사용|회수/.test(v.reuse||'')&&!/^소모성/.test(v.reuse||'')})}
+function reuseTag(n){const k=String(n).replace(/\s/g,'');
+ if(/시연체|1단회수/.test(k))return '재사용 시험';
+ if(/^차세대발사체/.test(k))return '';
+ return ((road.intl||{}).vehicles||[]).some(v=>{const vn=String(v.name).replace(/\s|계열/g,'');return vn&&k.startsWith(vn)&&/재사용|회수/.test(v.reuse||'')&&!/^소모성/.test(v.reuse||'')})?'재사용':''}
 function launchGraph(m){
  const L=(road.launches||{})[m]||[];const yr=new Date().getFullYear();
  const leg=`<div class="lgd">${[['s','성공'],['f','실패'],['g','지상 사고'],['t','시험'],['p','예정']].map(([k,n])=>`<span>${rkIcon(k)}${n}</span>`).join('')}</div>`;
  let rows='';for(let y=2021;y<=2040;y++){const ev=L.filter(e=>e.y===y);
-  rows+=`<div class="ly${y===yr?' now':''}${ev.length?'':' empty'}"><b>${y}</b><div class="lc">${ev.map(e=>`<span class="le ${RST[e.r][1]}" title="${esc(e.note)}">${rkIcon(e.r)}<span class="ln"><em>${esc(e.name)}${e.n>1?` <i>(${e.n}대)</i>`:''}</em><small>${esc(RST[e.r][0])}${e.note?' · '+esc(e.note):''}${m==='intl'&&e.co?' · '+esc(e.co):''}</small></span>${isReuse(e.name)&&e.r!=='g'?'<span class="rtag">재사용</span>':''}</span>`).join('')}</div></div>`}
+  rows+=`<div class="ly${y===yr?' now':''}${ev.length?'':' empty'}"><b>${y}</b><div class="lc">${ev.map(e=>`<span class="le ${RST[e.r][1]}" title="${esc(e.note)}">${rkIcon(e.r)}<span class="ln"><em>${esc(e.name)}${e.n>1?` <i>(${e.n}대)</i>`:''}</em><small>${esc(RST[e.r][0])}${e.note?' · '+esc(e.note):''}${m==='intl'&&e.co?' · '+esc(e.co):''}</small></span>${e.r!=='g'&&reuseTag(e.name)?`<span class="rtag">${reuseTag(e.name)}</span>`:''}</span>`).join('')}</div></div>`}
  return `<div class="card ic lg">${leg}${rows}</div>`;
 }
 function lvView(){
@@ -609,7 +611,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-14a';
+const APPV='2026-12-14b';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

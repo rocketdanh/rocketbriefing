@@ -181,7 +181,7 @@ main{padding:4px 18px 0}
 .lgd{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--sub);margin:0 0 8px}.lgd span{display:flex;align-items:center;gap:3px}
 .ri{width:20px;height:20px;flex:none}
 .ly{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.ly:first-of-type{border-top:0}
-.ly>b{flex:none;width:40px;font-size:13.5px;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:2px}
+.ly>b .tot{display:block;font-size:10.5px;font-weight:600;color:var(--pri);margin-top:2px;white-space:nowrap}.ly>b{flex:none;width:48px;font-size:13.5px;color:var(--sub);font-variant-numeric:tabular-nums;padding-top:2px}
 .ly.now>b{color:var(--pri)}.ly.empty{padding:3px 0}.ly.empty>b{font-size:11.5px;color:#c4c8ce;font-weight:500}
 .lc{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .le{display:flex;gap:6px;align-items:flex-start}.le .rtag{margin-left:auto;flex:none;font-size:10.5px;font-weight:700;color:#0f7a5c;background:#e3f5ee;border-radius:6px;padding:2px 6px;white-space:nowrap}.ln{display:flex;flex-direction:column;min-width:0}
@@ -535,7 +535,7 @@ function launchGraph(m){
  const L=(road.launches||{})[m]||[];const yr=new Date().getFullYear();
  const leg=`<div class="lgd">${[['s','성공'],['f','실패'],['g','지상 사고'],['t','시험'],['p','예정']].map(([k,n])=>`<span>${rkIcon(k)}${n}</span>`).join('')}</div>`;
  let rows='';for(let y=2021;y<=2040;y++){const ev=L.filter(e=>e.y===y);
-  rows+=`<div class="ly${y===yr?' now':''}${ev.length?'':' empty'}"><b>${y}</b><div class="lc">${ev.map(e=>`<span class="le ${RST[e.r][1]}" title="${esc(e.note)}">${rkIcon(e.r)}<span class="ln"><em>${esc(e.name)}${e.n>1?` <i>(${e.n}대)</i>`:''}</em><small>${esc(RST[e.r][0])}${e.note?' · '+esc(e.note):''}${m==='intl'&&e.co?' · '+esc(e.co):''}</small></span>${e.r!=='g'&&reuseTag(e.name)?`<span class="rtag">${reuseTag(e.name)}</span>`:''}</span>`).join('')}</div></div>`}
+  rows+=`<div class="ly${y===yr?' now':''}${ev.length?'':' empty'}"><b>${y}${(()=>{const t=ev.filter(e=>e.r!=='g').reduce((a,e)=>a+(e.n||1),0);return m==='intl'&&t?`<small class="tot">총 ${t}대</small>`:''})()}</b><div class="lc">${ev.map(e=>`<span class="le ${RST[e.r][1]}" title="${esc(e.note)}">${rkIcon(e.r)}<span class="ln"><em>${esc(e.name)}${e.n>1?` <i>(${e.n}대)</i>`:''}</em><small>${esc(RST[e.r][0])}${e.note?' · '+esc(e.note):''}${m==='intl'&&e.co?' · '+esc(e.co):''}</small></span>${e.r!=='g'&&reuseTag(e.name)?`<span class="rtag">${reuseTag(e.name)}</span>`:''}</span>`).join('')}</div></div>`}
  return `<div class="card ic lg">${leg}${rows}</div>`;
 }
 function lvView(){
@@ -617,7 +617,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-15c';
+const APPV='2026-12-15d';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

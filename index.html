@@ -430,7 +430,7 @@ function renderList(){
  const V=VIEWS[view],c=sub[view],q=$('q').value.trim().toLowerCase();
  $('lt').textContent=V.t;
  $('chips').innerHTML=V.chips.map(([k,n])=>`<button class="chip" data-sub="${k}" aria-pressed="${k===c}">${n}<span class="n">${of(k).length}</span></button>`).join('');
- if(c==='yt'){$('nmode').innerHTML=`<div class="seg"><button aria-pressed="${ytm==='kr'}" onclick="ytm='kr';renderList()">국내 채널</button><button aria-pressed="${ytm==='intl'}" onclick="ytm='intl';renderList()">해외 채널</button></div>`;$('cal').innerHTML='';
+ if(c==='yt'){$('nmode').innerHTML=`<div class="seg"><button aria-pressed="${ytm==='kr'}" onclick="setY('kr')">국내 채널</button><button aria-pressed="${ytm==='intl'}" onclick="setY('intl')">해외 채널</button></div>`;$('cal').innerHTML='';
   let v=videos.filter(x=>ytm==='kr'?x.kr:!x.kr);if(q)v=v.filter(x=>(x.title+' '+(x.orig||'')+' '+x.ch).toLowerCase().includes(q));
   $('list').innerHTML=v.length?v.map(x=>`<a class="row yt" href="${esc(x.url)}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(x.vid)}/mqdefault.jpg" alt=""><span><small>${esc(x.ch)} · ${+x.date.slice(5,7)}.${+x.date.slice(8)}</small><b>${esc(x.title)}</b>${x.orig?`<small class="o">${esc(x.orig)}</small>`:''}</span></a>`).join(''):'<div class="empty">아직 영상이 없습니다.</div>';return}
  let a=of(c);if(q)a=a.filter(x=>match(x,q));
@@ -449,6 +449,7 @@ function stats(){
  if(updatedAt){const d=new Date(updatedAt);if(!isNaN(d))$('upd').textContent=`${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 기준`}
 }
 let road={docs:[],milestones:[]},rsub='tl',tmode='dom';
+function setY(k){ytm=k;renderList()}
 function setT(k){tmode=k;renderRoad()}
 function setI(k){imode=k;renderRoad()}
 function renderRoad(){
@@ -616,7 +617,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-15b';
+const APPV='2026-12-15c';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

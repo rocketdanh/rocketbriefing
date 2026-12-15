@@ -18,10 +18,12 @@ QUERIES = {
            ("나로우주센터", "ko"), ("제2우주센터", "ko"), ("이노스페이스 발사", "ko"), ("메탄엔진 발사체", "ko"),
            ("고체발사체", "ko"), ("페리지 발사체", "ko"), ("우주항공청 발사체", "ko"), ("발사체 엔진", "ko"),
            ("우주 추진기관", "ko"), ("우주 부품 국책과제", "ko"), ("우주 3D프린팅", "ko"), ("현대로템 우주", "ko"),
-           ("우주항공 스타트업", "ko"), ("위성 발사 계약", "ko"), ("우주산업 클러스터", "ko"), ("발사서비스", "ko")],
+           ("우주항공 스타트업", "ko"), ("위성 발사 계약", "ko"), ("우주산업 클러스터", "ko"), ("발사서비스", "ko"),
+           ("달 착륙선", "ko"), ("달탐사", "ko"), ("달 탐사 로버", "ko"), ("다누리", "ko")],
     "intl": [("rocket launch", "en"), ("SpaceX Starship", "en"), ("Falcon 9 launch", "en"),
              ("Rocket Lab Neutron", "en"), ("Blue Origin New Glenn", "en"), ("Ariane 6", "en"),
-             ("ULA Vulcan", "en"), ("China rocket launch", "en"), ("H3 rocket JAXA", "en"), ("ISRO launch", "en")],
+             ("ULA Vulcan", "en"), ("China rocket launch", "en"), ("H3 rocket JAXA", "en"), ("ISRO launch", "en"),
+             ("lunar lander", "en"), ("Artemis moon mission", "en"), ("moon landing mission", "en")],
     "kasa": [("우주항공청 공고", "ko"), ("우주항공청 발표", "ko")],
 }
 EXCLUDE = {  # 카테고리별 제외어 (발사체와 무관한 기사 줄이기)
@@ -383,10 +385,12 @@ def group(items, existing):
 
 OTHER_HANWHA = ["한화시스템", "한화오션", "한화생명", "한화솔루션", "한화손해", "한화투자", "한화이글스", "한화호텔", "한화갤러리아", "한화큐셀", "한화토탈", "한화건설", "한화엔진", "한화비전"]
 KR_WORDS = ["발사체", "누리호", "로켓", "우주센터", "발사", "엔진", "우주수송", "이노스페이스", "페리지", "우나스텔라", "발사장", "발사대",
-            "우주산업", "우주항공", "우주·방산", "우주 부품", "추진기관", "우주 사업", "우주사업"]
+            "우주산업", "우주항공", "우주·방산", "우주 부품", "추진기관", "우주 사업", "우주사업",
+            "달 착륙", "달착륙", "착륙선", "달 탐사", "달탐사", "다누리", "로버", "월면", "아르테미스"]
 FOREIGN = ["스페이스X", "스페이스x", "머스크", "블루오리진", "로켓랩", "중국", "일본", "미국", "아리안"]
 INTL_WORDS = ["launch", "rocket", "starship", "falcon", "neutron", "booster", "engine", "vulcan", "ariane", "new glenn",
-              "long march", "h3", "pslv", "gslv", "static fire", "pad", "orbit", "liftoff", "spaceport", "electron", "soyuz", "kairos", "zhuque"]
+              "long march", "h3", "pslv", "gslv", "static fire", "pad", "orbit", "liftoff", "spaceport", "electron", "soyuz", "kairos", "zhuque",
+              "lunar", "moon", "lander", "artemis", "rover", "chang'e", "chandrayaan"]
 INTL_BAD = ["korea", "goheung", "nuri", "innospace", "kasa", "missile", "ballistic", "strike", "stock", "shares", "ipo", "lockup", "price target", "investor", "earnings", "buy ", "sell "]
 
 def relevant(cat, a):

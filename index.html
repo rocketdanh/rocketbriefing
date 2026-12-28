@@ -476,7 +476,7 @@ let smode='';
 function setS(c){smode=c;renderRoad();scrollTo({top:0})}
 function sysView(){const S=road.systems||[];const cats=[smode];
  const DF=road.sysdef||{};
- return cats.map(c=>`<div class="sysh"><h2>${esc(c)} <small class="cnt">${S.filter(x=>x.cat===c).length}</small></h2>${DF[c]?`<p class="sysd">${esc(DF[c])}</p>`:''}</div><div class="card sysl">${S.filter(x=>x.cat===c).map(x=>`<div class="row sys"><div class="meta"><span class="stg ${STC[x.st]||''}">${esc(x.st)}</span><span>${esc(x.co)} · ${esc(x.nat)}</span></div><b class="tt">${esc(x.name)}</b><p class="ds">${esc(x.desc)}</p>${x.mass?`<p class="wt">중량 <b>${esc(x.mass)}</b></p>`:''}<a class="lk" href="${safe(x.wiki)}" target="_blank" rel="noopener">위키백과 ›</a></div>`).join('')}</div>`).join('')}
+ return cats.map(c=>`<div class="sysh"><h2>${esc(c)} <small class="cnt">${S.filter(x=>x.cat===c).length}</small></h2>${DF[c]?`<p class="sysd">${esc(DF[c])}</p>`:''}</div><div class="card sysl">${S.filter(x=>x.cat===c).map(x=>`<div class="row sys"><div class="meta"><span class="stg ${STC[x.st]||''}">${esc(x.st)}</span><span>${esc(x.co)} · ${esc(x.nat)}</span></div><b class="tt">${esc(x.name)}</b><p class="ds">${esc(x.desc)}</p>${x.mass?`<p class="wt">중량 <b>${esc(x.mass)}</b></p>`:''}<a class="lk" href="${safe(x.wiki)}" target="_blank" rel="noopener">${esc(x.link||'위키백과')} ›</a></div>`).join('')}</div>`).join('')}
 function setI(k){imode=k;renderRoad()}
 function renderRoad(){
  $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','발사체별 분류'],['sys','우주 체계'],['mkt','위성 수요·시장'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
@@ -664,7 +664,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-28h';
+const APPV='2026-12-28i';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

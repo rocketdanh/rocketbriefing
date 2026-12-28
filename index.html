@@ -619,12 +619,39 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-28a';
+const APPV='2026-12-28b';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
 go(start);
 }
 </script>
+<style>
+/* ── 컴퓨터 화면(넓은 화면) 전용 배치 ── */
+@media (min-width:1000px){
+ body{padding-left:224px}
+ .app{max-width:1160px;padding:0 36px 48px}
+ .top{padding:18px 18px 12px}
+ .tb{top:0;bottom:0;right:auto;width:224px;border-top:0;border-right:1px solid var(--line);padding:84px 0 0;background:var(--card);backdrop-filter:none}
+ .tb::before{content:"메뉴";display:block;padding:0 26px 8px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.04em}
+ .tb div{display:flex;flex-direction:column;gap:4px;max-width:none;margin:0;padding:0 14px}
+ .tb button{flex-direction:row;justify-content:flex-start;gap:12px;padding:10px 14px;min-height:46px;font-size:15px;border-radius:12px}
+ .tb button:hover{background:var(--bg)}
+ .tb button[aria-current=page]{background:var(--pri-bg)}
+ .tb svg{width:22px;height:22px}
+ #home{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
+ #home>.sec:first-child,#home>.sec:only-child{grid-column:1/-1}
+ .dcard{flex:0 0 280px;max-width:280px}
+ #list{display:grid;grid-template-columns:1fr 1fr}
+ #list>.row{border-top:1px solid var(--line)}
+ #list>.row:nth-child(-n+2){border-top:0}
+ #list>.row:nth-child(odd){border-right:1px solid var(--line)}
+ #list>.empty{grid-column:1/-1}
+ .row:hover{background:var(--pri-bg)}
+ .chips{margin:0 0 14px;padding:0}
+ .hero{padding:28px 30px 24px}
+}
+
+</style>
 </body>
 </html>

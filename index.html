@@ -78,7 +78,7 @@ main{padding:4px 18px 0}
 .row.sys .ds{margin:4px 0 6px;font-size:13.5px;line-height:1.5;color:var(--sub)}
 .row.sys .lk{font-size:12.5px;font-weight:700;color:var(--pri);text-decoration:none}
 .stg{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#eee;color:#555}
-.stg.run{background:#e3f5ee;color:#0f7a5c}.stg.dev{background:var(--pri-bg);color:var(--pri)}.stg.plan{background:#eef0ff;color:#4b55c8}.stg.stop{background:#f1f1f1;color:#888;text-decoration:line-through}
+.stg.run{background:#e3f5ee;color:#0f7a5c}.stg.dev{background:var(--pri-bg);color:var(--pri)}.stg.plan{background:#eef0ff;color:#4b55c8}.stg.done{background:#eef1f4;color:#5b6570}.stg.stop{background:#f1f1f1;color:#888;text-decoration:line-through}
 .sh h2 .cnt{font-size:13px;color:var(--sub);font-weight:600}
 </style>
 <section class="view on" id="v-home">
@@ -471,7 +471,7 @@ function topH(){const t=document.querySelector('.top');return t?t.getBoundingCli
 function syncTop(){document.documentElement.style.setProperty('--toph',topH()+'px')}
 addEventListener('resize',syncTop);
 function scrollNow(){const el=document.querySelector('#road .ly.now');if(!el)return;const h=topH()+$('v-road').querySelector('.rhead').getBoundingClientRect().height;scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-h-8)})}
-const STC={'운용':'run','개발':'dev','예정':'plan','중단':'stop'};
+const STC={'운용':'run','진행':'run','개발':'dev','예정':'plan','중단':'stop','완료':'done'};
 let smode='';
 function setS(c){smode=c;renderRoad();scrollTo({top:0})}
 function sysView(){const S=road.systems||[];const cats=[smode];
@@ -482,7 +482,7 @@ function renderRoad(){
  $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','발사체별 분류'],['sys','우주 체계'],['mkt','위성 수요·시장'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
  const D=Object.fromEntries(road.docs.map(d=>[d.id,d]));const y=new Date().getFullYear();
  if(false)$('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ‘위키백과’를 누르면 발사체 설명이, ‘근거’를 누르면 현황 기사가 열립니다. <span class="tag plan">예정</span>은 아직 궤도에 오르지 않은 개발 중 발사체입니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
- if(rsub==='sys'){const cats=[...new Set((road.systems||[]).map(x=>x.cat))];if(!cats.includes(smode))smode=cats[0];$('rseg').innerHTML=`<div class="chips sysc">${cats.map(c=>`<button class="chip" type="button" onclick="setS('${c}')" aria-pressed="${c===smode}">${esc(c.replace('궤도수송선(OTV)','궤도수송선'))}</button>`).join('')}</div>`;$('road').innerHTML=sysView();return}
+ if(rsub==='sys'){const cats=[...new Set((road.systems||[]).map(x=>x.cat))];if(!cats.includes(smode))smode=cats[0];$('rseg').innerHTML=`<div class="chips sysc">${cats.map(c=>`<button class="chip" type="button" onclick="setS('${c}')" aria-pressed="${c===smode}">${esc(c.replace('궤도수송선(OTV)','궤도수송선').replace('유인 탐사 프로그램','탐사 프로그램'))}</button>`).join('')}</div>`;$('road').innerHTML=sysView();return}
  $('rseg').innerHTML=rsub==='tl'?`<div class="seg">${[['dom','국내'],['intl','해외']].map(([k,n])=>`<button type="button" data-tmode="${k}" onclick="setT('${k}')" aria-pressed="${k===tmode}">${n}</button>`).join('')}</div>`:'';
  if(rsub==='sys'){$('road').innerHTML=sysView();return}
  if(rsub==='lv'){$('road').innerHTML=lvView();return}
@@ -568,14 +568,36 @@ function launchGraph(m){
   rows+=`<div class="ly${y===yr?' now':''}${ev.length?'':' empty'}"><b>${y}${(()=>{const t=ev.filter(e=>e.r!=='g').reduce((a,e)=>a+(e.n||1),0);return m==='intl'&&t?`<small class="tot">총 ${t}대</small>`:''})()}</b><div class="lc">${ev.map(e=>`<span class="le ${RST[e.r][1]}" title="${esc(e.note)}">${rkIcon(e.r)}<span class="ln"><em>${esc(e.name)}${e.n>1?` <i>(${e.n}대)</i>`:''}</em><small>${esc(RST[e.r][0])}${e.note?' · '+esc(e.note):''}${m==='intl'&&e.co?' · '+esc(e.co):''}</small></span>${e.r!=='g'&&reuseTag(e.name)?`<span class="rtag">${reuseTag(e.name)}</span>`:''}</span>`).join('')}</div></div>`}
  return `<div class="card ic lg">${leg}${rows}</div>`;
 }
+function rk2(x,base,h,w,o){ // 상세 실루엣(개념도) — o:{st:[아래→위 비율],nose,name,eng,band,legs,fairW}
+ const top=base-h,r=w/2,L=x-r,R=x+r,noseH=o.nose*w,bodyTop=top+noseH;
+ const fw=(o.fairW||w)/2;
+ let g=`<path d="M${x-fw} ${bodyTop} C ${x-fw} ${top+noseH*.35}, ${x-fw*.35} ${top+2}, ${x} ${top} C ${x+fw*.35} ${top+2}, ${x+fw} ${top+noseH*.35}, ${x+fw} ${bodyTop} Z" fill="url(#rkG)" stroke="#8b939c" stroke-width=".8"/>`;
+ if(fw!==r)g+=`<path d="M${x-fw} ${bodyTop} L${L} ${bodyTop+w*.5} M${x+fw} ${bodyTop} L${R} ${bodyTop+w*.5}" stroke="#8b939c" stroke-width=".8"/>`;
+ g+=`<rect x="${L}" y="${bodyTop+(fw!==r?w*.5:0)}" width="${w}" height="${base-bodyTop-(fw!==r?w*.5:0)-6}" fill="url(#rkG)" stroke="#8b939c" stroke-width=".8"/>`;
+ // 단 분리선·인터스테이지
+ let y=base-6;const tot=o.st.reduce((a,b)=>a+b,0),bodyH=base-6-bodyTop;
+ o.st.slice(0,-1).forEach(f=>{y-=bodyH*f/tot;g+=`<rect x="${L}" y="${y-2.2}" width="${w}" height="4.4" fill="#d9dde2" stroke="#8b939c" stroke-width=".6"/>`;for(let i=1;i<4;i++)g+=`<line x1="${L+w*i/4}" x2="${L+w*i/4}" y1="${y-2.2}" y2="${y+2.2}" stroke="#a9b0b8" stroke-width=".5"/>`});
+ // 하단 스커트 줄무늬
+ g+=`<rect x="${L}" y="${base-20}" width="${w}" height="12" fill="#e6e9ec" stroke="#8b939c" stroke-width=".6"/>`;
+ for(let i=1;i<w/2.6;i++)g+=`<line x1="${L+i*2.6}" x2="${L+i*2.6}" y1="${base-20}" y2="${base-8}" stroke="#b3b9c0" stroke-width=".45"/>`;
+ if(o.band)g+=`<rect x="${L}" y="${base-24}" width="${w}" height="2.6" fill="${o.band}"/><rect x="${L}" y="${bodyTop+w*.25}" width="${w}" height="2" fill="${o.band}"/>`;
+ // 태극기(단순화)
+ const fy=bodyTop+w*.55+(fw!==r?w*.5:0),fwid=Math.min(w*.62,13),fh=fwid*.66;
+ g+=`<rect x="${x-fwid/2}" y="${fy}" width="${fwid}" height="${fh}" fill="#fff" stroke="#9aa1a8" stroke-width=".4"/><circle cx="${x}" cy="${fy+fh/2}" r="${fh*.26}" fill="#cd2e3a"/><path d="M${x-fh*.26} ${fy+fh/2} a${fh*.13} ${fh*.13} 0 0 0 ${fh*.26} 0 a${fh*.13} ${fh*.13} 0 0 1 ${fh*.26} 0 a${fh*.26} ${fh*.26} 0 0 1 ${-fh*.52} 0z" fill="#0047a0"/>`;
+ // 세로 이름
+ if(o.name){const ch=[...o.name],fs=Math.min(w*.42,9.5),sy=o.ny?base-(base-bodyTop)*(1-o.ny):fy+fh+fs*1.6;g+=ch.map((c,i)=>`<text x="${x}" y="${sy+i*fs*1.15}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#2b3036" stroke="#f4f6f8" stroke-width="2.2" paint-order="stroke">${c}</text>`).join('')}
+ // 엔진 노즐
+ const n=o.eng||1,sp=w/(n+1);for(let i=1;i<=n;i++){const ex=L+sp*i,ew=Math.min(sp*.8,w*.34);g+=`<path d="M${ex-ew*.35} ${base-6} L${ex-ew/2} ${base} L${ex+ew/2} ${base} L${ex+ew*.35} ${base-6}Z" fill="#4a4f55"/>`}
+ if(o.legs)g+=`<path d="M${L} ${base-14} L${L-w*.55} ${base} M${R} ${base-14} L${R+w*.55} ${base}" stroke="#5c636b" stroke-width="1.2"/>`;
+ return g}
 function lvView(){
- const B=200,H=150;
- const nuri=rk(55,B,H*.62,22,[[23,'#fff4ea'],[14,'#ffe3cc'],[7,'#ffd2ad']],4);
- const k3=rk(145,B,H,27,[[50,'#fff4ea'],[9,'#ffd2ad']],12);
- const hlv=rk(235,B,H*.42,15,[[24,'#fff4ea'],[9,'#ffd2ad']],5);
- const demo=rk(318,B,H*.22,10,[[10,'#ffe3cc']],2.4);
- const lab=(x,a,b)=>`<text x="${x}" y="${B+30}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${a}</text><text x="${x}" y="${B+45}" text-anchor="middle" font-size="10.5" fill="var(--sub)">${b}</text>`;
- const lvsvg=`<svg viewBox="0 0 370 260" class="lvsvg" role="img" aria-label="한국 발사체 개념도"><line x1="20" x2="350" y1="${B}" y2="${B}" stroke="var(--line)"/>${nuri}${k3}${hlv}${demo}${lab(55,'누리호','3단 · 운용 중')}${lab(145,'차세대발사체','2단 · 개발 중')}${lab(235,'HLV-1','2단 · 독자 개발')}${lab(318,'재사용 시연체','수직 이착륙')}</svg>`;
+ const B=232,H=188;
+ const nuri=rk2(58,B,H*.70,22,{st:[46,30,24],nose:1.6,name:'누리',eng:2,fairW:22,ny:.62});
+ const k3=rk2(150,B,H,28,{st:[62,38],nose:1.9,name:'차세대발사체',eng:3,fairW:31});
+ const hlv=rk2(242,B,H*.50,17,{st:[70,30],nose:1.5,name:'HLV',eng:2,band:'#f37321'});
+ const demo=rk2(322,B,H*.24,12,{st:[1],nose:1.1,eng:1,legs:true});
+ const lab=(x,a,b)=>`<text x="${x}" y="${B+20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${a}</text><text x="${x}" y="${B+35}" text-anchor="middle" font-size="10.5" fill="var(--sub)">${b}</text>`;
+ const lvsvg=`<svg viewBox="0 0 370 280" class="lvsvg" role="img" aria-label="한국 발사체 개념도"><defs><linearGradient id="rkG" x1="0" x2="1"><stop offset="0" stop-color="#cfd5dc"/><stop offset=".45" stop-color="#ffffff"/><stop offset="1" stop-color="#c3cad2"/></linearGradient><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f8"/><stop offset="1" stop-color="#fbfbfd"/></linearGradient></defs><rect x="0" y="0" width="370" height="${B}" rx="10" fill="url(#skyG)"/><line x1="14" x2="356" y1="${B}" y2="${B}" stroke="#9aa1a8" stroke-width="1.2"/>${nuri}${k3}${hlv}${demo}${lab(58,'누리호','3단 · 운용 중')}${lab(150,'차세대발사체','2단 · 개발 중')}${lab(242,'HLV-1','2단 · 독자 개발')}${lab(322,'재사용 시연체','수직 이착륙')}<text x="358" y="16" text-anchor="end" font-size="9" fill="#8b939c">개념도 · 실제 크기·비율과 다름</text></svg>`;
  const cards=[
   ['누리호 (KSLV-II)','운용 중',[['구분','3단형 액체 발사체'],['임무','저궤도·태양동기궤도 실용위성 발사'],['향후','반복발사 · 2030년부터 연 2회 이상']]],
   ['차세대발사체 (KSLV-III)','개발 2023~2032',[['구분','2단형 · 메탄 엔진'],['임무','대형 위성 · 달 착륙선 발사'],['향후','2032 달 착륙선 발사 · 2033년부터 1단 회수(재사용) 시험']]],
@@ -664,7 +686,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-28j';
+const APPV='2026-12-28k';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

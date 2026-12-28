@@ -70,7 +70,7 @@ main{padding:4px 18px 0}
 .stat span{font-size:12px;opacity:.85;white-space:nowrap}
 
 .rhead{position:sticky;top:var(--toph,60px);z-index:9;background:var(--bg);margin:0 -18px;padding:0 18px 8px}
-.rhead .chips{margin-bottom:8px}
+.rhead .chips{margin-bottom:8px}.rhead .rchips{gap:6px}.rhead .rchips .chip{padding:7px 11px;font-size:13.5px}
 .rhead #rseg .seg{margin:0}
 .chips.sysc{margin:-2px 0 4px;padding:6px 8px;gap:6px;background:var(--pri-bg);border-radius:12px}.chips.sysc .chip{padding:4px 9px;min-height:0;font-size:12px;font-weight:600;background:transparent;border:1px solid transparent;color:#b5622a}.chips.sysc .chip[aria-pressed=true]{background:var(--card);color:var(--pri);border-color:#f6c9a6;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .sysh{margin:30px 2px 10px}.sysh:first-child{margin-top:8px}.sysh h2{font-size:19px;margin:0}.sysd{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--sub)}
@@ -482,10 +482,10 @@ function sysView(){const S=road.systems||[];const cats=[smode];
  return cats.map(c=>`<div class="sysh"><h2>${esc(c)} <small class="cnt">${S.filter(x=>x.cat===c).length}</small></h2>${DF[c]?`<p class="sysd">${esc(DF[c])}</p>`:''}</div><div class="card sysl">${S.filter(x=>x.cat===c).map(x=>`<div class="row sys"><div class="meta"><span class="stg ${STC[x.st]||''}">${esc(x.st)}</span><span>${esc(x.co)} · ${esc(x.nat)}</span></div><b class="tt">${esc(x.name)}</b><p class="ds">${esc(x.desc)}</p>${x.mass?`<p class="wt">중량 <b>${esc(x.mass)}</b></p>`:''}<a class="lk" href="${safe(x.wiki)}" target="_blank" rel="noopener">${esc(x.link||'위키백과')} ›</a></div>`).join('')}</div>`).join('')}
 function setI(k){imode=k;renderRoad()}
 function renderRoad(){
- $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','발사체별 분류'],['co','발사체 회사'],['sys','우주 체계'],['mkt','위성 수요·시장'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
+ $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체 개요'],['intl','발사체 분류'],['co','발사체 회사'],['sys','우주 체계'],['mkt','위성 시장'],['docs','공식 발표']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
  const D=Object.fromEntries(road.docs.map(d=>[d.id,d]));const y=new Date().getFullYear();
  if(false)$('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ‘위키백과’를 누르면 발사체 설명이, ‘근거’를 누르면 현황 기사가 열립니다. <span class="tag plan">예정</span>은 아직 궤도에 오르지 않은 개발 중 발사체입니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
- if(rsub==='co'){const ns=[...new Set((road.companies||[]).map(x=>x.nat))];if(!ns.includes(cmode))cmode=ns.includes('한국')?'한국':ns[0];$('rseg').innerHTML=`<div class="chips sysc">${ns.map(c=>`<button class="chip" type="button" onclick="setC('${c}')" aria-pressed="${c===cmode}">${esc(c)}</button>`).join('')}</div>`;$('road').innerHTML=coView();return}
+ if(rsub==='co'){const ns=[...new Set((road.companies||[]).map(x=>x.nat))].sort((a,b)=>(b==='한국')-(a==='한국'));if(!ns.includes(cmode))cmode=ns.includes('한국')?'한국':ns[0];$('rseg').innerHTML=`<div class="chips sysc">${ns.map(c=>`<button class="chip" type="button" onclick="setC('${c}')" aria-pressed="${c===cmode}">${esc(c)}</button>`).join('')}</div>`;$('road').innerHTML=coView();return}
  if(rsub==='sys'){const cats=[...new Set((road.systems||[]).map(x=>x.cat))];if(!cats.includes(smode))smode=cats[0];$('rseg').innerHTML=`<div class="chips sysc">${cats.map(c=>`<button class="chip" type="button" onclick="setS('${c}')" aria-pressed="${c===smode}">${esc(c.replace('궤도수송선(OTV)','궤도수송선').replace('유인 탐사 프로그램','탐사 프로그램'))}</button>`).join('')}</div>`;$('road').innerHTML=sysView();return}
  $('rseg').innerHTML=rsub==='tl'?`<div class="seg">${[['dom','국내'],['intl','해외']].map(([k,n])=>`<button type="button" data-tmode="${k}" onclick="setT('${k}')" aria-pressed="${k===tmode}">${n}</button>`).join('')}</div>`:'';
  if(rsub==='sys'){$('road').innerHTML=sysView();return}
@@ -690,7 +690,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-28l';
+const APPV='2026-12-28m';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

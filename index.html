@@ -69,6 +69,11 @@ main{padding:4px 18px 0}
 .stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
 .stat span{font-size:12px;opacity:.85;white-space:nowrap}
 
+.nd{position:relative}.nd::after{content:"";position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:#e5322d;box-shadow:0 0 0 2px var(--card)}
+.tb button.nd::after{top:6px;right:calc(50% - 18px)}
+.ralert{margin:4px 0 12px;padding:12px 14px;background:var(--card);border:1px solid #f6c9a6;border-left:4px solid var(--pri);border-radius:12px;font-size:13px}
+.ralert b{color:var(--pri);font-size:13px}.ralert ul{margin:6px 0 8px;padding-left:16px}.ralert li{margin:3px 0}.ralert li button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#f6c9a6}.ralert small{color:var(--sub)}
+.ralert .ok{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--pri)}
 .rhead{position:sticky;top:var(--toph,60px);z-index:9;background:var(--bg);margin:0 -18px;padding:0 18px 8px}
 .rhead .chips{margin-bottom:8px}.rhead .rchips{gap:6px}.rhead .rchips .chip{padding:7px 11px;font-size:13.5px}
 .rhead #rseg .seg{margin:0}
@@ -171,7 +176,7 @@ main{padding:4px 18px 0}
 
 <section class="view" id="v-road">
  <div class="rhead"><div class="sh" style="margin-top:6px"><h2>우주 전략</h2></div>
- <div class="chips rchips" id="rchips"></div><div id="rseg"></div></div>
+ <div class="chips rchips" id="rchips"></div><div id="rseg"></div></div><div id="ralert"></div>
  <div id="road"></div>
 </section>
 <style>
@@ -471,7 +476,7 @@ let rNow=true;
 function topH(){const t=document.querySelector('.top');return t?t.getBoundingClientRect().height:0}
 function syncTop(){document.documentElement.style.setProperty('--toph',topH()+'px')}
 addEventListener('resize',syncTop);
-function scrollNow(){const el=document.querySelector('#road .ly.now');if(!el)return;const h=topH()+$('v-road').querySelector('.rhead').getBoundingClientRect().height;scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-h-8)})}
+function scrollNow(){if(rNew().length)return;const el=document.querySelector('#road .ly.now');if(!el)return;const h=topH()+$('v-road').querySelector('.rhead').getBoundingClientRect().height;scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-h-8)})}
 const STC={'운용':'run','진행':'run','개발':'dev','예정':'plan','중단':'stop','완료':'done'};
 let smode='',cmode='';
 function setC(c){cmode=c;renderRoad();scrollTo({top:0})}
@@ -481,7 +486,7 @@ function sysView(){const S=road.systems||[];const cats=[smode];
  const DF=road.sysdef||{};
  return cats.map(c=>`<div class="sysh"><h2>${esc(c)} <small class="cnt">${S.filter(x=>x.cat===c).length}</small></h2>${DF[c]?`<p class="sysd">${esc(DF[c])}</p>`:''}</div><div class="card sysl">${S.filter(x=>x.cat===c).map(x=>`<div class="row sys"><div class="meta"><span class="stg ${STC[x.st]||''}">${esc(x.st)}</span><span>${esc(x.co)} · ${esc(x.nat)}</span></div><b class="tt">${esc(x.name)}</b><p class="ds">${esc(x.desc)}</p>${x.mass?`<p class="wt">중량 <b>${esc(x.mass)}</b></p>`:''}<a class="lk" href="${safe(x.wiki)}" target="_blank" rel="noopener">${esc(x.link||'위키백과')} ›</a></div>`).join('')}</div>`).join('')}
 function setI(k){imode=k;renderRoad()}
-function renderRoad(){
+function renderRoad(){setTimeout(rBadge,0);
  $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체 개요'],['intl','발사체 분류'],['co','발사체 회사'],['sys','우주 체계'],['mkt','위성 시장'],['docs','공식 발표']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
  const D=Object.fromEntries(road.docs.map(d=>[d.id,d]));const y=new Date().getFullYear();
  if(false)$('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ‘위키백과’를 누르면 발사체 설명이, ‘근거’를 누르면 현황 기사가 열립니다. <span class="tag plan">예정</span>은 아직 궤도에 오르지 않은 개발 중 발사체입니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
@@ -549,6 +554,12 @@ function mktView(){
  const CH=(M.charts||[]);
  return `<p class="upd">${ymd(M.updated)} 업데이트</p><div class="sh"><h2>한눈에 보기</h2></div>${CH.slice(0,5).map(chart).join('')}<div class="sh"><h2>국내</h2></div>${CH.slice(5).map(chart).join('')}${MX}<div class="sh"><h2>글로벌 세부</h2></div>${rows(M.global)}${ins('발사 사업 관점',M.insight.global)}<div class="sh"><h2>국내 세부</h2></div>${rows(M.domestic)}${ins('발사 사업 관점',M.insight.domestic)}`;
 }
+function rSeen(){try{return JSON.parse(localStorage.getItem('rseen')||'{}')}catch(e){return {}}}
+function rNew(){const S=rSeen(),lim=new Date(Date.now()-14*864e5).toISOString().slice(0,10);return (road.updates||[]).filter(u=>u.d>=lim&&(!S[u.k]||S[u.k]<u.d))}
+function rMark(k){const S=rSeen();(road.updates||[]).forEach(u=>{if(!k||u.k===k)S[u.k]=u.d});try{localStorage.setItem('rseen',JSON.stringify(S))}catch(e){};rBadge()}
+function rBadge(){const n=rNew();const b=document.querySelector('.tb button[data-go=roadmap]');if(b)b.classList.toggle('nd',n.length>0);
+ document.querySelectorAll('#rchips .chip').forEach(c=>c.classList.toggle('nd',n.some(u=>u.k===c.dataset.rsub)));
+ const al=$('ralert');if(al)al.innerHTML=n.length?`<div class="ralert"><b>업데이트</b><ul>${n.map(u=>`<li><button type="button" data-rsub="${u.k}">${esc(u.m)}</button> <small>${+u.d.slice(5,7)}/${+u.d.slice(8)}</small></li>`).join('')}</ul><button type="button" class="ok" onclick="rMark()">확인</button></div>`:''}
 function mktPopup(){
  const M=road.market;if(!M||!M.updated)return;let seen='';try{seen=localStorage.getItem('mktSeen')||''}catch(e){}
  if(seen===M.updated)return;
@@ -683,16 +694,16 @@ function go(v){
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
  const s=e.target.closest('[data-sub]');if(s){sub[view]=s.dataset.sub;renderList()}
- const r=e.target.closest('[data-rsub]');if(r){rsub=r.dataset.rsub;rNow=true;scrollTo({top:0});renderRoad()}
+ const r=e.target.closest('[data-rsub]');if(r){rsub=r.dataset.rsub;rNow=true;scrollTo({top:0});renderRoad();rMark(rsub)}
 
 });
 $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if($('sbox').classList.contains('on'))$('q').focus();else{$('q').value='';render()}});
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-28m';
+const APPV='2026-12-29a';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
 go(start);
 }

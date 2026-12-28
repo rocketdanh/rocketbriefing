@@ -1520,7 +1520,7 @@
    "costNote": "kg당 비용은 저궤도 전용 발사 기준으로 공개된 발사 가격을 최대 탑재량으로 나눈 대략적 추정치입니다. 계약·궤도·재사용 여부에 따라 크게 달라집니다."
   },
   "market": {
-   "updated": "2026-12-11b",
+   "updated": "2026-12-29",
    "global": [
     {
      "h": "우주경제 규모",
@@ -1683,8 +1683,8 @@
     {
      "t": "운용 중 위성 수 (연말)",
      "u": "기",
-     "src": "SIA · Novaspace",
-     "url": "https://sia.org/historic-number-of-launches-powers-commercial-satellite-industry-growth-satellite-industry-association-releases-the-28th-annual-state-of-the-satellite-industry-report/",
+     "src": "SIA 위성산업 보고서(2026.5) · Novaspace",
+     "url": "https://satnews.com/2026/05/14/global-space-economy-reaches-429-billion-dollars-as-commercial-satellite-sector-dominates/",
      "type": "bar",
      "data": [
       [
@@ -1704,12 +1704,16 @@
        11539
       ],
       [
+       "2025",
+       14266
+      ],
+      [
        "2036 전망",
        75000
       ]
      ],
      "est": [
-      4
+      5
      ],
      "note": "2036년은 5만~10만기 전망의 중간값"
     },
@@ -3722,6 +3726,33 @@
     "desc": "유인 준궤도 우주비행 목표, 2023년 시험 발사체 발사",
     "wiki": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EB%82%98%EC%8A%A4%ED%85%94%EB%9D%BC",
     "link": "위키백과"
+   }
+  ],
+  "updates": [
+   {
+    "k": "mkt",
+    "d": "2026-12-29",
+    "m": "운용 중 위성 수에 2025년 말 14,266기(SIA) 반영"
+   },
+   {
+    "k": "sys",
+    "d": "2026-12-28",
+    "m": "우주 체계 신설 — 정거장·유인선·화물선·궤도수송선·달 착륙선·탐사선·우주망원경"
+   },
+   {
+    "k": "co",
+    "d": "2026-12-28",
+    "m": "발사체 회사 신설 — 나라별 국영/민간·특징"
+   },
+   {
+    "k": "lv",
+    "d": "2026-12-28",
+    "m": "한국 발사체 개념도 상세화, HLV-1 추가"
+   },
+   {
+    "k": "tl",
+    "d": "2026-12-28",
+    "m": "HLV-1 첫 발사(2028)·궤도수송선(누리호 8차) 반영"
    }
   ]
  }

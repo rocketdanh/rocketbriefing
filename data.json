@@ -17682,7 +17682,315 @@
 "note": "2030년대 첫 비행 목표"
 }
 ]
+},
+"systems": [
+{
+"cat": "우주정거장",
+"name": "국제우주정거장 (ISS)",
+"co": "NASA·로스코스모스·ESA·JAXA·CSA",
+"nat": "국제",
+"st": "운용",
+"desc": "1998년 조립 시작, 2000년부터 상시 유인 운용. 2030년 운용 종료 후 궤도 이탈 예정",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EA%B5%AD%EC%A0%9C%EC%9A%B0%EC%A3%BC%EC%A0%95%EA%B1%B0%EC%9E%A5"
+},
+{
+"cat": "우주정거장",
+"name": "톈궁 (天宫)",
+"co": "CMSA",
+"nat": "중국",
+"st": "운용",
+"desc": "2022년 완공된 중국 독자 우주정거장. 선저우 유인선·톈저우 화물선이 오감",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%ED%86%88%EA%B6%81%20%EC%9A%B0%EC%A3%BC%EC%A0%95%EA%B1%B0%EC%9E%A5"
+},
+{
+"cat": "우주정거장",
+"name": "Haven-1",
+"co": "Vast",
+"nat": "미국",
+"st": "예정",
+"desc": "단일 모듈 상업 우주정거장. 팰컨 9으로 2027년 1분기 발사 목표 · 후속 Haven-2",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Vast%20%28company%29"
+},
+{
+"cat": "우주정거장",
+"name": "Axiom Station",
+"co": "Axiom Space",
+"nat": "미국",
+"st": "개발",
+"desc": "ISS에 첫 모듈을 붙였다가 ISS 퇴역 전 분리해 독립 정거장으로 운용하는 계획",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Axiom%20Space"
+},
+{
+"cat": "우주정거장",
+"name": "Starlab",
+"co": "Voyager·에어버스 등",
+"nat": "미국·유럽",
+"st": "개발",
+"desc": "스타십 한 번에 발사하는 단일 구조 상업 정거장 계획",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Starlab%20Space"
+},
+{
+"cat": "우주정거장",
+"name": "Orbital Reef",
+"co": "블루오리진·시에라 스페이스",
+"nat": "미국",
+"st": "개발",
+"desc": "다목적 상업 우주 비즈니스 파크 개념",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Orbital%20Reef"
+},
+{
+"cat": "우주정거장",
+"name": "루나 게이트웨이",
+"co": "NASA·ESA 등",
+"nat": "국제",
+"st": "중단",
+"desc": "달 궤도 정거장 계획. 2026년 3월 NASA가 달 표면 기지 중심으로 전환하며 중단, 모듈 재활용 검토",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EB%A3%A8%EB%82%98%20%EA%B2%8C%EC%9D%B4%ED%8A%B8%EC%9B%A8%EC%9D%B4"
+},
+{
+"cat": "우주정거장",
+"name": "ROS (러시아 궤도정거장)",
+"co": "로스코스모스",
+"nat": "러시아",
+"st": "개발",
+"desc": "ISS 이후 러시아 독자 정거장 계획",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Russian%20Orbital%20Station"
+},
+{
+"cat": "유인우주선",
+"name": "크루 드래건",
+"co": "스페이스X",
+"nat": "미국",
+"st": "운용",
+"desc": "ISS 승무원 교대와 민간 유인 임무의 주력. 캡슐 재사용",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%ED%81%AC%EB%A3%A8%20%EB%93%9C%EB%9E%98%EA%B3%A4"
+},
+{
+"cat": "유인우주선",
+"name": "스타라이너",
+"co": "보잉",
+"nat": "미국",
+"st": "개발",
+"desc": "2024년 첫 유인 시험비행 후 기술 문제로 무인 귀환, 인증 재추진 중",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=CST-100%20%EC%8A%A4%ED%83%80%EB%9D%BC%EC%9D%B4%EB%84%88"
+},
+{
+"cat": "유인우주선",
+"name": "소유즈 MS",
+"co": "로스코스모스",
+"nat": "러시아",
+"st": "운용",
+"desc": "ISS 러시아 측 승무원 수송",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EC%86%8C%EC%9C%A0%EC%A6%88%20MS"
+},
+{
+"cat": "유인우주선",
+"name": "선저우",
+"co": "CMSA",
+"nat": "중국",
+"st": "운용",
+"desc": "톈궁 정거장 승무원 수송",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EC%84%A0%EC%A0%80%EC%9A%B0%20%28%EC%9A%B0%EC%A3%BC%EC%84%A0%29"
+},
+{
+"cat": "유인우주선",
+"name": "멍저우",
+"co": "CMSA",
+"nat": "중국",
+"st": "개발",
+"desc": "선저우 후속 차세대 유인선, 달 유인 탐사용",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Mengzhou"
+},
+{
+"cat": "유인우주선",
+"name": "오리온",
+"co": "NASA·록히드마틴·ESA",
+"nat": "미국·유럽",
+"st": "운용",
+"desc": "SLS로 발사하는 아르테미스 유인선. 2026년 4월 아르테미스 2호 유인 달 선회 비행",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EC%98%A4%EB%A6%AC%EC%98%A8%20%28%EC%9A%B0%EC%A3%BC%EC%84%A0%29"
+},
+{
+"cat": "유인우주선",
+"name": "가간얀",
+"co": "ISRO",
+"nat": "인도",
+"st": "개발",
+"desc": "인도 첫 유인우주선. 무인 시험비행 후 유인 비행 예정",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EA%B0%80%EA%B0%84%EC%96%80"
+},
+{
+"cat": "화물선",
+"name": "카고 드래건",
+"co": "스페이스X",
+"nat": "미국",
+"st": "운용",
+"desc": "ISS 보급·실험물 회수(지구 귀환 가능)",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EB%93%9C%EB%9E%98%EA%B3%A4%202"
+},
+{
+"cat": "화물선",
+"name": "시그너스",
+"co": "노스롭그루먼",
+"nat": "미국",
+"st": "운용",
+"desc": "ISS 보급, 귀환 시 폐기물 소각",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EC%8B%9C%EA%B7%B8%EB%84%88%EC%8A%A4%20%28%EC%9A%B0%EC%A3%BC%EC%84%A0%29"
+},
+{
+"cat": "화물선",
+"name": "프로그레스",
+"co": "로스코스모스",
+"nat": "러시아",
+"st": "운용",
+"desc": "ISS 러시아 구역 보급·궤도 유지",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%ED%94%84%EB%A1%9C%EA%B7%B8%EB%A0%88%EC%8A%A4%20%28%EC%9A%B0%EC%A3%BC%EC%84%A0%29"
+},
+{
+"cat": "화물선",
+"name": "톈저우",
+"co": "CMSA",
+"nat": "중국",
+"st": "운용",
+"desc": "톈궁 보급·추진제 공급",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%ED%86%88%EC%A0%80%EC%9A%B0"
+},
+{
+"cat": "화물선",
+"name": "HTV-X",
+"co": "JAXA",
+"nat": "일본",
+"st": "운용",
+"desc": "HTV 후속 무인 보급선",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=HTV-X"
+},
+{
+"cat": "화물선",
+"name": "드림 체이서",
+"co": "시에라 스페이스",
+"nat": "미국",
+"st": "예정",
+"desc": "활주로 착륙형 우주비행기. 첫 비행은 ISS 도킹 없는 단독 시험비행으로 변경",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EB%93%9C%EB%A6%BC%20%EC%B2%B4%EC%9D%B4%EC%84%9C"
+},
+{
+"cat": "궤도수송선(OTV)",
+"name": "ION 위성 캐리어",
+"co": "D-Orbit",
+"nat": "이탈리아",
+"st": "운용",
+"desc": "라이드셰어로 올라간 소형위성을 원하는 궤도로 옮겨 배치",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=D-Orbit"
+},
+{
+"cat": "궤도수송선(OTV)",
+"name": "Vigoride",
+"co": "Momentus",
+"nat": "미국",
+"st": "운용",
+"desc": "소형위성 궤도 이동·배치 서비스",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Momentus%20Space"
+},
+{
+"cat": "궤도수송선(OTV)",
+"name": "Helios",
+"co": "Impulse Space",
+"nat": "미국",
+"st": "개발",
+"desc": "고에너지 킥 스테이지 — 저궤도에서 정지궤도 등으로 빠르게 이송",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Impulse%20Space"
+},
+{
+"cat": "궤도수송선(OTV)",
+"name": "Mira",
+"co": "Impulse Space",
+"nat": "미국",
+"st": "운용",
+"desc": "저궤도 기동·호스팅용 궤도이동선",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Impulse%20Space"
+},
+{
+"cat": "궤도수송선(OTV)",
+"name": "Elytra",
+"co": "파이어플라이",
+"nat": "미국",
+"st": "개발",
+"desc": "궤도 이동·장기 체류형 다목적 기체",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Firefly%20Aerospace"
+},
+{
+"cat": "달 착륙선",
+"name": "한국 달 착륙선",
+"co": "우주항공청·항우연",
+"nat": "한국",
+"st": "개발",
+"desc": "2032년 차세대발사체로 발사해 달 착륙 목표 · 2031 성능검증선, 2032 연착륙검증선·달착륙선",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%ED%95%9C%EA%B5%AD%20%EB%8B%AC%20%ED%83%90%EC%82%AC"
+},
+{
+"cat": "달 착륙선",
+"name": "스타십 HLS",
+"co": "스페이스X",
+"nat": "미국",
+"st": "개발",
+"desc": "아르테미스 유인 달 착륙선",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EC%8A%A4%ED%83%80%EC%8B%AD%20HLS"
+},
+{
+"cat": "달 착륙선",
+"name": "블루문",
+"co": "블루오리진",
+"nat": "미국",
+"st": "개발",
+"desc": "MK1 무인 화물 착륙선 · MK2 유인 착륙선",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EB%B8%94%EB%A3%A8%20%EB%AC%B8%20%28%EC%9A%B0%EC%A3%BC%EC%84%A0%29"
+},
+{
+"cat": "달 착륙선",
+"name": "블루 고스트",
+"co": "파이어플라이",
+"nat": "미국",
+"st": "운용",
+"desc": "2025년 3월 달 착륙 성공(NASA CLPS)",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Blue%20Ghost%20%28spacecraft%29"
+},
+{
+"cat": "달 착륙선",
+"name": "Nova-C",
+"co": "인튜이티브 머신스",
+"nat": "미국",
+"st": "운용",
+"desc": "2024년 미국 민간 첫 달 착륙(CLPS)",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Nova-C"
+},
+{
+"cat": "달 착륙선",
+"name": "창어 7호",
+"co": "CNSA",
+"nat": "중국",
+"st": "예정",
+"desc": "달 남극 자원 탐사 착륙선·로버",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=%EC%B0%BD%EC%96%B4%207%ED%98%B8"
+},
+{
+"cat": "달 착륙선",
+"name": "란웨 (揽月)",
+"co": "CMSA",
+"nat": "중국",
+"st": "개발",
+"desc": "중국 유인 달 착륙선, 2030년 이전 유인 착륙 목표",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Lanyue"
+},
+{
+"cat": "재진입·회수",
+"name": "W 시리즈 캡슐",
+"co": "Varda Space",
+"nat": "미국",
+"st": "운용",
+"desc": "궤도에서 의약품 등을 만들어 지구로 회수",
+"wiki": "https://ko.wikipedia.org/wiki/Special:Search?go=Go&search=Varda%20Space%20Industries"
 }
+]
 },
 "videos": [
 {

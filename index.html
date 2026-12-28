@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;color:inherit}
 </defs></svg>
 <div class="app">
 <style>
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:color-mix(in srgb,var(--bg) 97%,transparent);backdrop-filter:blur(12px)}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em}
 .logo svg{width:28px;height:28px}
 .logo span{color:var(--pri)}
@@ -68,6 +68,15 @@ main{padding:4px 18px 0}
 .stat{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border-radius:14px;padding:10px 12px;cursor:pointer;border:0;color:#fff;text-align:left}
 .stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
 .stat span{font-size:12px;opacity:.85;white-space:nowrap}
+
+.rhead{position:sticky;top:var(--toph,60px);z-index:9;background:var(--bg);margin:0 -18px;padding:0 18px 8px}
+.rhead .chips{margin-bottom:8px}
+.rhead #rseg .seg{margin:0}
+.row.sys .ds{margin:4px 0 6px;font-size:13.5px;line-height:1.5;color:var(--sub)}
+.row.sys .lk{font-size:12.5px;font-weight:700;color:var(--pri);text-decoration:none}
+.stg{font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px;background:#eee;color:#555}
+.stg.run{background:#e3f5ee;color:#0f7a5c}.stg.dev{background:var(--pri-bg);color:var(--pri)}.stg.plan{background:#eef0ff;color:#4b55c8}.stg.stop{background:#f1f1f1;color:#888;text-decoration:line-through}
+.sh h2 .cnt{font-size:13px;color:var(--sub);font-weight:600}
 </style>
 <section class="view on" id="v-home">
  <div class="hero">
@@ -157,8 +166,8 @@ main{padding:4px 18px 0}
 </section>
 
 <section class="view" id="v-road">
- <div class="sh" style="margin-top:6px"><h2>우주 전략</h2></div>
- <div class="chips rchips" id="rchips"></div>
+ <div class="rhead"><div class="sh" style="margin-top:6px"><h2>우주 전략</h2></div>
+ <div class="chips rchips" id="rchips"></div><div id="rseg"></div></div>
  <div id="road"></div>
 </section>
 <style>
@@ -453,17 +462,28 @@ function stats(){
 }
 let road={docs:[],milestones:[]},rsub='tl',tmode='dom';
 function setY(k){ytm=k;renderList()}
-function setT(k){tmode=k;renderRoad()}
+function setT(k){tmode=k;rNow=true;renderRoad()}
+let rNow=true;
+function topH(){const t=document.querySelector('.top');return t?t.getBoundingClientRect().height:0}
+function syncTop(){document.documentElement.style.setProperty('--toph',topH()+'px')}
+addEventListener('resize',syncTop);
+function scrollNow(){const el=document.querySelector('#road .ly.now');if(!el)return;const h=topH()+$('v-road').querySelector('.rhead').getBoundingClientRect().height;scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-h-8)})}
+const STC={'운용':'run','개발':'dev','예정':'plan','중단':'stop'};
+function sysView(){const S=road.systems||[];const cats=[...new Set(S.map(x=>x.cat))];
+ return cats.map(c=>`<div class="sh"><h2>${esc(c)} <small class="cnt">${S.filter(x=>x.cat===c).length}</small></h2></div><div class="card sysl">${S.filter(x=>x.cat===c).map(x=>`<div class="row sys"><div class="meta"><span class="stg ${STC[x.st]||''}">${esc(x.st)}</span><span>${esc(x.co)} · ${esc(x.nat)}</span></div><b class="tt">${esc(x.name)}</b><p class="ds">${esc(x.desc)}</p><a class="lk" href="${safe(x.wiki)}" target="_blank" rel="noopener">위키백과 ›</a></div>`).join('')}</div>`).join('')}
 function setI(k){imode=k;renderRoad()}
 function renderRoad(){
- $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','발사체별 분류'],['mkt','위성 수요·시장'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
+ $('rchips').innerHTML=[['tl','연도별 로드맵'],['lv','발사체·위성 개요'],['intl','발사체별 분류'],['sys','우주 체계'],['mkt','위성 수요·시장'],['docs','공식 발표 자료']].map(([k,n])=>`<button class="chip" data-rsub="${k}" aria-pressed="${k===rsub}">${n}</button>`).join('');
  const D=Object.fromEntries(road.docs.map(d=>[d.id,d]));const y=new Date().getFullYear();
  if(false)$('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ‘위키백과’를 누르면 발사체 설명이, ‘근거’를 누르면 현황 기사가 열립니다. <span class="tag plan">예정</span>은 아직 궤도에 오르지 않은 개발 중 발사체입니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
+ $('rseg').innerHTML=rsub==='tl'?`<div class="seg">${[['dom','국내'],['intl','해외']].map(([k,n])=>`<button type="button" data-tmode="${k}" onclick="setT('${k}')" aria-pressed="${k===tmode}">${n}</button>`).join('')}</div>`:'';
+ if(rsub==='sys'){$('road').innerHTML=sysView();return}
  if(rsub==='lv'){$('road').innerHTML=lvView();return}
  if(rsub==='intl'){$('road').innerHTML=intlView();return}
  if(rsub==='mkt'){$('road').innerHTML=mktView();return}
  if(rsub==='tl'){
-  $('road').innerHTML=`<div class="seg">${[['dom','국내'],['intl','해외']].map(([k,n])=>`<button type="button" data-tmode="${k}" onclick="setT('${k}')" aria-pressed="${k===tmode}">${n}</button>`).join('')}</div>`+launchGraph(tmode)+(tmode==='intl'?'':`<div class="sh"><h2>국내 주요 계획</h2></div><div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year<=y+1&&+m.year>=y?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(short(d))}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`);
+  syncTop();$('road').innerHTML=launchGraph(tmode)+(tmode==='intl'?'':`<div class="sh"><h2>국내 주요 계획</h2></div><div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year<=y+1&&+m.year>=y?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(short(d))}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`);
+  if(rNow){rNow=false;requestAnimationFrame(()=>requestAnimationFrame(scrollNow))}
  }else{
   $('road').innerHTML=`<div class="card">${road.docs.map(d=>`<div class="row doc"><div class="meta"><span class="tag">${ymd(d.date)}</span><span>${esc(d.body)}</span></div><a class="tt" href="${safe(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a><ul class="pts">${d.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="src">출처 <b>${esc(d.org||'우주항공청')}</b><a class="lk" href="${safe(d.url)}" target="_blank" rel="noopener">${esc(d.link||'원문')} ›</a></div></div>`).join('')}</div>`;
  }
@@ -624,19 +644,20 @@ function go(v){
  $('v-home').classList.toggle('on',v==='home');$('v-list').classList.toggle('on',!!VIEWS[v]);$('v-road').classList.toggle('on',v==='roadmap');
  for(const b of $('tb').children){if(b.dataset.go===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
  try{history.replaceState(null,'','#'+v)}catch(e){}
+ if(v==='roadmap')rNow=true;
  render();scrollTo({top:0});
 }
 document.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
  const s=e.target.closest('[data-sub]');if(s){sub[view]=s.dataset.sub;renderList()}
- const r=e.target.closest('[data-rsub]');if(r){rsub=r.dataset.rsub;renderRoad()}
+ const r=e.target.closest('[data-rsub]');if(r){rsub=r.dataset.rsub;rNow=true;scrollTo({top:0});renderRoad()}
 
 });
 $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if($('sbox').classList.contains('on'))$('q').focus();else{$('q').value='';render()}});
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-28e';
+const APPV='2026-12-28f';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
@@ -702,6 +723,11 @@ go(start);
  .lvsvg{max-width:430px;margin:0 auto}
  .ch{max-width:none}
  #v-road .seg{max-width:420px}
+ .rhead{margin:0 -28px;padding:0 28px 8px}
+ .card.sysl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .card.sysl>.row{border-top:1px solid var(--line)}
+ .card.sysl>.row:nth-child(-n+3){border-top:0}
+ .card.sysl>.row:not(:nth-child(3n)){border-right:1px solid var(--line)}
 }
 @media (min-width:1360px){
  #list{grid-template-columns:repeat(3,minmax(0,1fr))}

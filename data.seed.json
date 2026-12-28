@@ -3314,6 +3314,105 @@
     "mass": "약 11톤",
     "wiki": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
     "link": "위키백과(영문)"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "낸시 그레이스 로먼 우주망원경",
+    "co": "NASA",
+    "nat": "미국",
+    "st": "운용",
+    "desc": "2026년 8월 30일 팰컨 헤비로 발사, 라그랑주점(L2)으로 이동 후 시운전 · 넓은 시야로 암흑에너지·외계행성 탐색",
+    "mass": "약 4톤",
+    "wiki": "https://ko.wikipedia.org/wiki/%EB%82%B8%EC%8B%9C_%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%8A%A4_%EB%A1%9C%EB%A8%BC_%EC%9A%B0%EC%A3%BC%EB%A7%9D%EC%9B%90%EA%B2%BD",
+    "link": "위키백과"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "유클리드",
+    "co": "ESA",
+    "nat": "유럽",
+    "st": "운용",
+    "desc": "2023년 발사. 우주의 3분의 1을 촬영해 암흑물질·암흑에너지 지도 작성",
+    "mass": "약 2톤",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%9C%A0%ED%81%B4%EB%A6%AC%EB%93%9C_%28%EC%9A%B0%EC%A3%BC%EB%A7%9D%EC%9B%90%EA%B2%BD%29",
+    "link": "위키백과"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "찬드라 X선 관측선",
+    "co": "NASA",
+    "nat": "미국",
+    "st": "운용",
+    "desc": "1999년 발사. 블랙홀·초신성 잔해 등 X선 관측",
+    "mass": "약 4.8톤",
+    "wiki": "https://en.wikipedia.org/wiki/Chandra_X-ray_Observatory",
+    "link": "위키백과(영문)"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "스피어엑스 (SPHEREx)",
+    "co": "NASA · 한국천문연구원 참여",
+    "nat": "미국·한국",
+    "st": "운용",
+    "desc": "2025년 3월 발사. 전천(全天)을 102개 색으로 관측하는 적외선 우주망원경, 한국천문연구원이 개발·운영에 참여",
+    "mass": "약 0.5톤",
+    "wiki": "https://en.wikipedia.org/wiki/SPHEREx",
+    "link": "위키백과(영문)"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "XRISM",
+    "co": "JAXA·NASA",
+    "nat": "일본·미국",
+    "st": "운용",
+    "desc": "2023년 발사. X선 분광으로 은하단·블랙홀 주변 가스 관측",
+    "mass": "약 2.3톤",
+    "wiki": "https://en.wikipedia.org/wiki/X-Ray_Imaging_and_Spectroscopy_Mission",
+    "link": "위키백과(영문)"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "TESS",
+    "co": "NASA",
+    "nat": "미국",
+    "st": "운용",
+    "desc": "2018년 발사. 밝은 별 주변 외계행성을 찾는 탐색 위성",
+    "mass": "약 0.36톤",
+    "wiki": "https://en.wikipedia.org/wiki/Transiting_Exoplanet_Survey_Satellite",
+    "link": "위키백과(영문)"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "쉰톈 (巡天)",
+    "co": "CMSA",
+    "nat": "중국",
+    "st": "예정",
+    "desc": "2m급 광시야 우주망원경. 톈궁 정거장과 같은 궤도를 돌며 정비받는 방식, 2027년 발사 목표",
+    "mass": "약 15.5톤",
+    "wiki": "https://en.wikipedia.org/wiki/Xuntian",
+    "link": "위키백과(영문)"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "가이아",
+    "co": "ESA",
+    "nat": "유럽",
+    "st": "완료",
+    "desc": "2013~2025년 은하수 별 약 20억 개의 위치·거리 측정",
+    "mass": "약 2톤",
+    "wiki": "https://ko.wikipedia.org/wiki/%EA%B0%80%EC%9D%B4%EC%95%84_%28%EC%9A%B0%EC%A3%BC%EB%A7%9D%EC%9B%90%EA%B2%BD%29",
+    "link": "위키백과"
+   },
+   {
+    "cat": "우주망원경",
+    "name": "케플러 우주망원경",
+    "co": "NASA",
+    "nat": "미국",
+    "st": "완료",
+    "desc": "2009~2018년 외계행성 수천 개 발견",
+    "mass": "약 1톤",
+    "wiki": "https://ko.wikipedia.org/wiki/%EC%BC%80%ED%94%8C%EB%9F%AC_%EC%9A%B0%EC%A3%BC%EB%A7%9D%EC%9B%90%EA%B2%BD",
+    "link": "위키백과"
    }
   ],
   "sysdef": {

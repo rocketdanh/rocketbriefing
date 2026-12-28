@@ -540,14 +540,16 @@ function launchGraph(m){
 }
 function lvView(){
  const B=200,H=150;
- const nuri=rk(70,B,H*.62,22,[[23,'#fff4ea'],[14,'#ffe3cc'],[7,'#ffd2ad']],4);
- const k3=rk(185,B,H,27,[[50,'#fff4ea'],[9,'#ffd2ad']],12);
- const demo=rk(300,B,H*.22,10,[[10,'#ffe3cc']],2.4);
+ const nuri=rk(55,B,H*.62,22,[[23,'#fff4ea'],[14,'#ffe3cc'],[7,'#ffd2ad']],4);
+ const k3=rk(145,B,H,27,[[50,'#fff4ea'],[9,'#ffd2ad']],12);
+ const hlv=rk(235,B,H*.42,15,[[24,'#fff4ea'],[9,'#ffd2ad']],5);
+ const demo=rk(318,B,H*.22,10,[[10,'#ffe3cc']],2.4);
  const lab=(x,a,b)=>`<text x="${x}" y="${B+30}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">${a}</text><text x="${x}" y="${B+45}" text-anchor="middle" font-size="10.5" fill="var(--sub)">${b}</text>`;
- const lvsvg=`<svg viewBox="0 0 370 260" class="lvsvg" role="img" aria-label="한국 발사체 개념도"><line x1="20" x2="350" y1="${B}" y2="${B}" stroke="var(--line)"/>${nuri}${k3}${demo}${lab(70,'누리호','3단 · 운용 중')}${lab(185,'차세대발사체','2단 · 재사용 개발')}${lab(300,'재사용 시연체','수직 이착륙 시험')}</svg>`;
+ const lvsvg=`<svg viewBox="0 0 370 260" class="lvsvg" role="img" aria-label="한국 발사체 개념도"><line x1="20" x2="350" y1="${B}" y2="${B}" stroke="var(--line)"/>${nuri}${k3}${hlv}${demo}${lab(55,'누리호','3단 · 운용 중')}${lab(145,'차세대발사체','2단 · 개발 중')}${lab(235,'HLV-1','2단 · 독자 개발')}${lab(318,'재사용 시연체','수직 이착륙')}</svg>`;
  const cards=[
   ['누리호 (KSLV-II)','운용 중',[['구분','3단형 액체 발사체'],['임무','저궤도·태양동기궤도 실용위성 발사'],['향후','반복발사 · 2030년부터 연 2회 이상']]],
-  ['차세대발사체 (KSLV-III)','개발 2023~2032',[['구분','2단형 · 메탄 엔진 · 1단 재사용'],['임무','대형 위성 · 달 착륙선 발사'],['향후','2032 달 착륙선 발사 · 이후 1단 회수 실증']]],
+  ['차세대발사체 (KSLV-III)','개발 2023~2032',[['구분','2단형 · 메탄 엔진'],['임무','대형 위성 · 달 착륙선 발사'],['향후','2032 달 착륙선 발사 · 2033년부터 1단 회수(재사용) 시험']]],
+  ['HLV-1 (한화에어로스페이스 독자 발사체)','개발 2026~2028',[['구분','2단형 소모성 · 메탄 엔진'],['임무','한화시스템 초저궤도 위성 등 그룹 위성 발사 · 상업 발사 서비스'],['향후','2028년 4분기 나로우주센터 민간 발사장 첫 발사 · 2029 상업 서비스 · 후속 HLV-1A·HLV-2']]],
   ['재사용 기술 시연체','2028 시험',[['구분','재사용 핵심기술 실증용 시연체'],['시험','저고도 수직 이륙·착륙']]]
  ].map(([t,b,r])=>`<div class="row spec"><div class="meta"><span class="tag">${b}</span></div><span class="tt">${t}</span><dl>${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></div>`).join('');
 
@@ -617,7 +619,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-15e';
+const APPV='2026-12-28a';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

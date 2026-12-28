@@ -72,7 +72,7 @@ main{padding:4px 18px 0}
 .rhead{position:sticky;top:var(--toph,60px);z-index:9;background:var(--bg);margin:0 -18px;padding:0 18px 8px}
 .rhead .chips{margin-bottom:8px}
 .rhead #rseg .seg{margin:0}
-.sysc{margin:0 0 4px}.sysc .chip{padding:6px 12px;font-size:13px;background:var(--card)}.sysc .chip[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chips.sysc{margin:-2px 0 4px;padding:6px 8px;gap:6px;background:var(--pri-bg);border-radius:12px}.chips.sysc .chip{padding:4px 9px;min-height:0;font-size:12px;font-weight:600;background:transparent;border:1px solid transparent;color:#b5622a}.chips.sysc .chip[aria-pressed=true]{background:var(--card);color:var(--pri);border-color:#f6c9a6;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .sysh{margin:30px 2px 10px}.sysh:first-child{margin-top:8px}.sysh h2{font-size:19px;margin:0}.sysd{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--sub)}
 .row.sys .wt{margin:0 0 6px;padding:0;font-size:12.5px;color:var(--sub)}.row.sys .wt b{color:var(--ink);font-weight:700}
 .row.sys .ds{margin:4px 0 6px;font-size:13.5px;line-height:1.5;color:var(--sub)}
@@ -664,7 +664,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-28i';
+const APPV='2026-12-28j';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();mktPopup()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

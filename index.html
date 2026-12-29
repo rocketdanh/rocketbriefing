@@ -69,8 +69,9 @@ main{padding:4px 18px 0}
 .stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
 .stat span{font-size:12px;opacity:.85;white-space:nowrap}
 
-.nd{position:relative}.nd::after{content:"";position:absolute;top:4px;right:6px;width:8px;height:8px;border-radius:50%;background:#e5322d;box-shadow:0 0 0 2px var(--card)}
-.tb button.nd::after{top:6px;right:calc(50% - 18px)}
+.nd::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pri);margin-left:6px;vertical-align:2px;opacity:.9}
+.chip.nd{position:relative}.chip.nd::after{position:absolute;top:6px;right:6px;margin:0;width:5px;height:5px}.chip.nd[aria-pressed=true]::after{background:#fff}
+.tb button.nd{position:relative}.tb button.nd::after{position:absolute;top:7px;left:calc(50% + 11px);margin:0;width:6px;height:6px}
 .ralert{margin:4px 0 12px;padding:12px 14px;background:var(--card);border:1px solid #f6c9a6;border-left:4px solid var(--pri);border-radius:12px;font-size:13px}
 .ralert b{color:var(--pri);font-size:13px}.ralert ul{margin:6px 0 8px;padding-left:16px}.ralert li{margin:3px 0}.ralert li button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#f6c9a6}.ralert small{color:var(--sub)}
 .ralert .ok{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--pri)}
@@ -701,7 +702,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-29a';
+const APPV='2026-12-29b';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

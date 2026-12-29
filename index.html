@@ -74,6 +74,13 @@ main{padding:4px 18px 0}
 .tb button.nd{position:relative}.tb button.nd::after{position:absolute;top:7px;left:calc(50% + 11px);margin:0;width:6px;height:6px}
 .ralert{margin:4px 0 12px;padding:12px 14px;background:var(--card);border:1px solid #f6c9a6;border-left:4px solid var(--pri);border-radius:12px;font-size:13px}
 .ralert b{color:var(--pri);font-size:13px}.ralert ul{margin:6px 0 8px;padding-left:16px}.ralert li{margin:3px 0}.ralert li button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#f6c9a6}.ralert small{color:var(--sub)}
+.nbox{margin:0 0 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.nbox .nh{display:flex;align-items:center;gap:6px;padding:8px 16px 6px}.nbox .ni{font-size:14px}.nbox .nh b{font-size:14px;font-weight:700}
+.nbox .nh em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--pri);background:var(--pri-bg);border-radius:10px;padding:1px 7px}
+.nbox .nh button{all:unset;margin-left:auto;cursor:pointer;font-size:12.5px;color:var(--sub)}
+.nbox .nr{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:8px;width:100%;padding:9px 16px;border-top:1px solid var(--line);cursor:pointer;color:var(--ink);font-size:13.5px;line-height:1.4}
+.nbox .nr:hover{background:var(--bg)}.nbox .nt{flex:1;min-width:0}.nbox .nr small{flex:none;color:var(--sub);font-size:11.5px}
+.nbox .kt{flex:none;margin-top:1px}.nbox .nm{padding:6px 16px 4px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
 .kal{margin:0 0 14px}.kal li{margin:5px 0;line-height:1.4}.kal a{color:var(--ink);text-decoration:none}.kt{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:2px;background:var(--pri-bg);color:var(--pri)}.kt.ntc{background:#eef0f3;color:#555}.kt.press{background:#e3f5ee;color:#0f7a5c}
 .ralert .ok{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--pri)}
 .rhead{position:sticky;top:var(--toph,60px);z-index:9;background:var(--bg);margin:0 -18px;padding:0 18px 8px}
@@ -562,20 +569,20 @@ const KKIND=x=>(x.cat==='kasa'||x.cat==='kari')?(isPress(x)?'press':isBid(x)?'bi
 const KN={press:'보도자료',bid:'공고',ntc:'공지'};
 function kSeen(){try{const v=localStorage.getItem('kseen');return v?new Set(JSON.parse(v)):null}catch(e){return null}}
 function kSave(set){try{localStorage.setItem('kseen',JSON.stringify([...set].slice(-600)))}catch(e){}}
-function kNew(){let S=kSeen();const all=items.filter(x=>KKIND(x));if(!S){S=new Set(all.map(x=>x.url));kSave(S)}return byDate(all.filter(x=>!S.has(x.url)))}
+function kNew(){if(!items.length)return [];let S=kSeen();const all=items.filter(x=>KKIND(x));if(!S||!S.size){S=new Set(all.map(x=>x.url));kSave(S)}const lim=new Date(Date.now()-3*864e5).toISOString().slice(0,10);return byDate(all.filter(x=>!S.has(x.url)&&String(x.date)>=lim))}
 function kMark(kinds){const S=kSeen()||new Set();items.forEach(x=>{const k=KKIND(x);if(k&&(!kinds||kinds.includes(k)))S.add(x.url)});kSave(S);kBadge()}
 function kBadge(){const n=kNew();const has=k=>n.some(x=>KKIND(x)===k);
  const bn=document.querySelector('.tb button[data-go=news]'),bt=document.querySelector('.tb button[data-go=notice]');
  if(bn)bn.classList.toggle('nd',has('press'));if(bt)bt.classList.toggle('nd',has('bid')||has('ntc'));
  document.querySelectorAll('#chips .chip').forEach(c=>{const k=c.dataset.sub;c.classList.toggle('nd',(view==='news'&&k==='press'&&has('press'))||(view==='notice'&&((k==='bid'&&has('bid'))||(k==='ntc'&&has('ntc'))||(k==='nall'&&(has('bid')||has('ntc'))))))});
- const al=$('kalert');if(!al)return;al.innerHTML=(view==='home'&&n.length)?`<div class="ralert kal"><b>우주청·항우연 새 글 ${n.length}건</b><ul>${n.slice(0,5).map(x=>`<li><span class="kt ${KKIND(x)}">${KN[KKIND(x)]}</span> <a href="${esc(x.url)}" target="_blank" rel="noopener" onclick="kOne('${esc(x.url)}')">${esc(x.title)}</a></li>`).join('')}${n.length>5?`<li><small>외 ${n.length-5}건</small></li>`:''}</ul><button type="button" class="ok" onclick="kMark()">모두 확인</button></div>`:''}
+ const al=$('kalert');if(!al)return;al.innerHTML=(view==='home'&&n.length)?`<div class="nbox"><div class="nh"><b>우주청·항우연 새 글</b><em>${n.length}</em><button type="button" onclick="kMark()">모두 확인</button></div>${n.slice(0,5).map(x=>`<a class="nr" href="${esc(x.url)}" target="_blank" rel="noopener" onclick="kOne('${esc(x.url)}')"><span class="kt ${KKIND(x)}">${KN[KKIND(x)]}</span><span class="nt">${esc(x.title)}</span></a>`).join('')}${n.length>5?`<div class="nm">외 ${n.length-5}건</div>`:''}</div>`:''}
 function kOne(u){const S=kSeen()||new Set();S.add(u);kSave(S);setTimeout(kBadge,50)}
 function rSeen(){try{return JSON.parse(localStorage.getItem('rseen')||'{}')}catch(e){return {}}}
 function rNew(){const S=rSeen(),lim=new Date(Date.now()-14*864e5).toISOString().slice(0,10);return (road.updates||[]).filter(u=>u.d>=lim&&(!S[u.k]||S[u.k]<u.d))}
 function rMark(k){const S=rSeen();(road.updates||[]).forEach(u=>{if(!k||u.k===k)S[u.k]=u.d});try{localStorage.setItem('rseen',JSON.stringify(S))}catch(e){};rBadge()}
 function rBadge(){const n=rNew();const b=document.querySelector('.tb button[data-go=roadmap]');if(b)b.classList.toggle('nd',n.length>0);
  document.querySelectorAll('#rchips .chip').forEach(c=>c.classList.toggle('nd',n.some(u=>u.k===c.dataset.rsub)));
- const al=$('ralert');if(al)al.innerHTML=n.length?`<div class="ralert"><b>업데이트</b><ul>${n.map(u=>`<li><button type="button" data-rsub="${u.k}">${esc(u.m)}</button> <small>${+u.d.slice(5,7)}/${+u.d.slice(8)}</small></li>`).join('')}</ul><button type="button" class="ok" onclick="rMark()">확인</button></div>`:''}
+ const al=$('ralert');if(al)al.innerHTML=n.length?`<div class="nbox"><div class="nh"><b>전략 업데이트</b><em>${n.length}</em><button type="button" onclick="rMark()">확인</button></div>${n.map(u=>`<button type="button" class="nr" data-rsub="${u.k}"><span class="nt">${esc(u.m)}</span><small>${+u.d.slice(5,7)}/${+u.d.slice(8)}</small></button>`).join('')}</div>`:''}
 function mktPopup(){
  const M=road.market;if(!M||!M.updated)return;let seen='';try{seen=localStorage.getItem('mktSeen')||''}catch(e){}
  if(seen===M.updated)return;
@@ -717,7 +724,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-29c';
+const APPV='2026-12-29d';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge();kBadge()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

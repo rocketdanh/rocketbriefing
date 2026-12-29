@@ -74,6 +74,7 @@ main{padding:4px 18px 0}
 .tb button.nd{position:relative}.tb button.nd::after{position:absolute;top:7px;left:calc(50% + 11px);margin:0;width:6px;height:6px}
 .ralert{margin:4px 0 12px;padding:12px 14px;background:var(--card);border:1px solid #f6c9a6;border-left:4px solid var(--pri);border-radius:12px;font-size:13px}
 .ralert b{color:var(--pri);font-size:13px}.ralert ul{margin:6px 0 8px;padding-left:16px}.ralert li{margin:3px 0}.ralert li button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:#f6c9a6}.ralert small{color:var(--sub)}
+.kal{margin:0 0 14px}.kal li{margin:5px 0;line-height:1.4}.kal a{color:var(--ink);text-decoration:none}.kt{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:2px;background:var(--pri-bg);color:var(--pri)}.kt.ntc{background:#eef0f3;color:#555}.kt.press{background:#e3f5ee;color:#0f7a5c}
 .ralert .ok{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--pri)}
 .rhead{position:sticky;top:var(--toph,60px);z-index:9;background:var(--bg);margin:0 -18px;padding:0 18px 8px}
 .rhead .chips{margin-bottom:8px}.rhead .rchips{gap:6px}.rhead .rchips .chip{padding:7px 11px;font-size:13.5px}
@@ -114,7 +115,7 @@ main{padding:4px 18px 0}
    <button class="stat" data-go="notice"><b id="st-not">0</b><span>공고·공지</span></button>
   </div>
  </div>
- <div id="home"></div>
+ <div id="kalert"></div><div id="home"></div>
 </section>
 
 <style>
@@ -450,6 +451,7 @@ function calView(a){
 }
 function renderList(){
  const V=VIEWS[view],c=sub[view],q=$('q').value.trim().toLowerCase();
+ setTimeout(()=>{if(view==='news'&&c==='press')kMark(['press']);else if(view==='notice'&&(c==='bid'||c==='ntc'))kMark([c]);else kBadge()},400);
  $('lt').textContent=V.t;
  $('chips').innerHTML=V.chips.map(([k,n])=>`<button class="chip" data-sub="${k}" aria-pressed="${k===c}">${n}<span class="n">${of(k).length}</span></button>`).join('');
  if(c==='yt'){$('nmode').innerHTML=`<div class="seg"><button aria-pressed="${ytm==='kr'}" onclick="setY('kr')">국내 채널</button><button aria-pressed="${ytm==='intl'}" onclick="setY('intl')">해외 채널</button></div>`;$('cal').innerHTML='';
@@ -555,6 +557,19 @@ function mktView(){
  const CH=(M.charts||[]);
  return `<p class="upd">${ymd(M.updated)} 업데이트</p><div class="sh"><h2>한눈에 보기</h2></div>${CH.slice(0,5).map(chart).join('')}<div class="sh"><h2>국내</h2></div>${CH.slice(5).map(chart).join('')}${MX}<div class="sh"><h2>글로벌 세부</h2></div>${rows(M.global)}${ins('발사 사업 관점',M.insight.global)}<div class="sh"><h2>국내 세부</h2></div>${rows(M.domestic)}${ins('발사 사업 관점',M.insight.domestic)}`;
 }
+// 우주청·항우연 새 글 알림
+const KKIND=x=>(x.cat==='kasa'||x.cat==='kari')?(isPress(x)?'press':isBid(x)?'bid':isNtc(x)?'ntc':''):'';
+const KN={press:'보도자료',bid:'공고',ntc:'공지'};
+function kSeen(){try{const v=localStorage.getItem('kseen');return v?new Set(JSON.parse(v)):null}catch(e){return null}}
+function kSave(set){try{localStorage.setItem('kseen',JSON.stringify([...set].slice(-600)))}catch(e){}}
+function kNew(){let S=kSeen();const all=items.filter(x=>KKIND(x));if(!S){S=new Set(all.map(x=>x.url));kSave(S)}return byDate(all.filter(x=>!S.has(x.url)))}
+function kMark(kinds){const S=kSeen()||new Set();items.forEach(x=>{const k=KKIND(x);if(k&&(!kinds||kinds.includes(k)))S.add(x.url)});kSave(S);kBadge()}
+function kBadge(){const n=kNew();const has=k=>n.some(x=>KKIND(x)===k);
+ const bn=document.querySelector('.tb button[data-go=news]'),bt=document.querySelector('.tb button[data-go=notice]');
+ if(bn)bn.classList.toggle('nd',has('press'));if(bt)bt.classList.toggle('nd',has('bid')||has('ntc'));
+ document.querySelectorAll('#chips .chip').forEach(c=>{const k=c.dataset.sub;c.classList.toggle('nd',(view==='news'&&k==='press'&&has('press'))||(view==='notice'&&((k==='bid'&&has('bid'))||(k==='ntc'&&has('ntc'))||(k==='nall'&&(has('bid')||has('ntc'))))))});
+ const al=$('kalert');if(!al)return;al.innerHTML=(view==='home'&&n.length)?`<div class="ralert kal"><b>우주청·항우연 새 글 ${n.length}건</b><ul>${n.slice(0,5).map(x=>`<li><span class="kt ${KKIND(x)}">${KN[KKIND(x)]}</span> <a href="${esc(x.url)}" target="_blank" rel="noopener" onclick="kOne('${esc(x.url)}')">${esc(x.title)}</a></li>`).join('')}${n.length>5?`<li><small>외 ${n.length-5}건</small></li>`:''}</ul><button type="button" class="ok" onclick="kMark()">모두 확인</button></div>`:''}
+function kOne(u){const S=kSeen()||new Set();S.add(u);kSave(S);setTimeout(kBadge,50)}
 function rSeen(){try{return JSON.parse(localStorage.getItem('rseen')||'{}')}catch(e){return {}}}
 function rNew(){const S=rSeen(),lim=new Date(Date.now()-14*864e5).toISOString().slice(0,10);return (road.updates||[]).filter(u=>u.d>=lim&&(!S[u.k]||S[u.k]<u.d))}
 function rMark(k){const S=rSeen();(road.updates||[]).forEach(u=>{if(!k||u.k===k)S[u.k]=u.d});try{localStorage.setItem('rseen',JSON.stringify(S))}catch(e){};rBadge()}
@@ -681,7 +696,7 @@ function renderHomeWide(){
   <div>${sec('다가오는 일정','notice:cal',vl)}${sec('공고','notice:bid',rows(byDue(items.filter(isBid)).slice(0,4),false))}${sec('공지','notice:ntc',rows(byDate(items.filter(isNtc)).slice(0,4),false))}</div>
  </div>`;
 }
-function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else renderList()}
+function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else renderList();setTimeout(kBadge,0)}
 function go(v){
  if(v==='sched')v='notice:cal';
  if(v&&v.includes(':')){const [a,b]=v.split(':');if(a==='notice'&&b==='cal'){calExp=true}else{sub[a]=b}v=a}
@@ -702,9 +717,9 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-29b';
+const APPV='2026-12-29c';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
-fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge()}).catch(()=>{});
+fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge();kBadge()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
 go(start);
 }

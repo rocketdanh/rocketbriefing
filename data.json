@@ -16498,7 +16498,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=SpaceX%20Starship",
 "cost": "목표 약 200달러 이하",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 123m",
+"leo": "100t 이상 (재사용 기준)",
+"cfg": "2단 · 메탄"
+}
 },
 {
 "cls": "X",
@@ -16517,7 +16522,12 @@
 "nat": "중국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Long%20March%2010",
 "cost": "비공개",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 92m",
+"leo": "약 70t",
+"cfg": "3단+부스터 · 케로신"
+}
 },
 {
 "cls": "L",
@@ -16536,7 +16546,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Falcon%20Heavy",
 "cost": "약 1,500달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "70m",
+"leo": "약 64t (소모 기준)",
+"cfg": "2단+사이드 부스터 · 케로신"
+}
 },
 {
 "cls": "L",
@@ -16556,7 +16571,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=New%20Glenn",
 "cost": "약 1,500~2,500달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 98m",
+"leo": "약 45t",
+"cfg": "2단 · 메탄/수소"
+}
 },
 {
 "cls": "L",
@@ -16576,7 +16596,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Vulcan%20Centaur",
 "cost": "약 4,000~5,000달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 62m",
+"leo": "최대 약 27t",
+"cfg": "2단+고체 부스터 · 메탄/수소"
+}
 },
 {
 "cls": "L",
@@ -16596,7 +16621,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Terran%20R",
 "cost": "비공개",
-"plan": true
+"plan": true,
+"spec": {
+"h": "약 86m",
+"leo": "약 23t (재사용 기준)",
+"cfg": "2단 · 메탄"
+}
 },
 {
 "cls": "M",
@@ -16617,7 +16647,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Falcon%209",
 "cost": "약 3,000~4,000달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "70m",
+"leo": "약 17t (재사용) · 약 23t (소모)",
+"cfg": "2단 · 케로신"
+}
 },
 {
 "cls": "M",
@@ -16636,7 +16671,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Neutron%20%28rocket%29",
 "cost": "목표 약 4,000달러",
-"plan": true
+"plan": true,
+"spec": {
+"h": "약 43m",
+"leo": "약 13t (재사용 기준)",
+"cfg": "2단 · 메탄"
+}
 },
 {
 "cls": "M",
@@ -16655,7 +16695,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Eclipse%20%28rocket%29",
 "cost": "비공개",
-"plan": true
+"plan": true,
+"spec": {
+"h": "약 59m",
+"leo": "약 16t",
+"cfg": "2단 · 케로신"
+}
 },
 {
 "cls": "M",
@@ -16673,7 +16718,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Stoke%20Space",
 "cost": "비공개",
-"plan": true
+"plan": true,
+"spec": {
+"h": "약 40m",
+"leo": "약 3t (완전 재사용 기준)",
+"cfg": "2단 · 메탄/수소"
+}
 },
 {
 "cls": "M",
@@ -16692,7 +16742,12 @@
 "nat": "중국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Zhuque-3",
 "cost": "비공개",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 66m",
+"leo": "약 18t",
+"cfg": "2단 · 메탄"
+}
 },
 {
 "cls": "M",
@@ -16713,7 +16768,12 @@
 "nat": "일본",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=H3%20%28rocket%29",
 "cost": "약 6,000~10,000달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "57~63m",
+"leo": "태양동기 4t 이상 · 정지천이 최대 6.5t",
+"cfg": "2단+고체 부스터 · 수소"
+}
 },
 {
 "cls": "M",
@@ -16734,7 +16794,12 @@
 "nat": "인도",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=LVM3",
 "cost": "약 5,000~8,000달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "LVM3 약 43m · PSLV 약 44m",
+"leo": "LVM3 약 8t · PSLV 태양동기 약 1.7t",
+"cfg": "LVM3 3단(고체·액체·수소) · PSLV 4단"
+}
 },
 {
 "cls": "S",
@@ -16753,7 +16818,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Electron%20%28rocket%29",
 "cost": "약 25,000달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "18m",
+"leo": "약 300kg",
+"cfg": "2단+킥 스테이지 · 케로신"
+}
 },
 {
 "cls": "S",
@@ -16772,7 +16842,12 @@
 "nat": "유럽",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Spectrum%20%28rocket%29",
 "cost": "비공개",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 28m",
+"leo": "약 1t",
+"cfg": "2단 · 프로판"
+}
 },
 {
 "cls": "S",
@@ -16791,7 +16866,12 @@
 "nat": "미국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Firefly%20Alpha",
 "cost": "약 15,000달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 29m",
+"leo": "약 1t",
+"cfg": "2단 · 케로신"
+}
 },
 {
 "cls": "S",
@@ -16809,7 +16889,12 @@
 "nat": "인도",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Vikram%20%28rocket%29",
 "cost": "비공개",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 20m",
+"leo": "약 350kg",
+"cfg": "고체 3단+액체 상단"
+}
 },
 {
 "cls": "L",
@@ -16829,7 +16914,12 @@
 "nat": "유럽",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Ariane%206",
 "cost": "약 4,000~5,000달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 62m",
+"leo": "약 21t (정지천이 약 11.5t)",
+"cfg": "2단+고체 부스터 4기 · 수소"
+}
 },
 {
 "cls": "M",
@@ -16851,7 +16941,12 @@
 "nat": "유럽",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Ariane%206",
 "cost": "약 7,000~8,000달러",
-"plan": false
+"plan": false,
+"spec": {
+"h": "약 62m",
+"leo": "약 10t (정지천이 약 4.5t)",
+"cfg": "2단+고체 부스터 2기 · 수소"
+}
 },
 {
 "cls": "M",
@@ -16870,7 +16965,12 @@
 "nat": "유럽",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Vega%20C",
 "plan": false,
-"src": ""
+"src": "",
+"spec": {
+"h": "약 35m",
+"leo": "약 2.2t (태양동기)",
+"cfg": "고체 3단+액체 상단"
+}
 },
 {
 "cls": "S",
@@ -16889,7 +16989,12 @@
 "plan": true,
 "nat": "유럽",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=RFA%20One",
-"src": ""
+"src": "",
+"spec": {
+"h": "약 30m",
+"leo": "약 1.3t",
+"cfg": "3단 · 케로신"
+}
 },
 {
 "cls": "M",
@@ -16908,7 +17013,12 @@
 "plan": true,
 "nat": "유럽",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=MaiaSpace",
-"src": ""
+"src": "",
+"spec": {
+"h": "약 50m",
+"leo": "0.5~1.5t",
+"cfg": "2단 · 메탄"
+}
 },
 {
 "cls": "M",
@@ -16929,7 +17039,12 @@
 "nat": "러시아",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Soyuz-2",
 "plan": false,
-"src": ""
+"src": "",
+"spec": {
+"h": "약 46m",
+"leo": "약 8t",
+"cfg": "3단 · 케로신"
+}
 },
 {
 "cls": "L",
@@ -16948,7 +17063,12 @@
 "nat": "러시아",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Angara%20A5",
 "plan": false,
-"src": ""
+"src": "",
+"spec": {
+"h": "약 55m",
+"leo": "약 24t",
+"cfg": "3단 · 케로신"
+}
 },
 {
 "cls": "L",
@@ -16966,7 +17086,12 @@
 "nat": "러시아",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Proton-M",
 "plan": false,
-"src": ""
+"src": "",
+"spec": {
+"h": "약 58m",
+"leo": "약 23t",
+"cfg": "3단+상단 · 상온 저장성 추진제"
+}
 },
 {
 "cls": "M",
@@ -16985,7 +17110,12 @@
 "nat": "러시아",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Soyuz-5",
 "plan": false,
-"src": ""
+"src": "",
+"spec": {
+"h": "약 62m",
+"leo": "약 17t",
+"cfg": "2단 · 케로신"
+}
 },
 {
 "cls": "M",
@@ -17003,7 +17133,12 @@
 "plan": true,
 "nat": "러시아",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Amur%20%28rocket%29",
-"src": ""
+"src": "",
+"spec": {
+"h": "약 55m",
+"leo": "약 10t (재사용 기준)",
+"cfg": "2단 · 메탄"
+}
 },
 {
 "cls": "M",
@@ -17022,7 +17157,12 @@
 "nat": "중국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Tianlong-3",
 "plan": false,
-"src": ""
+"src": "",
+"spec": {
+"h": "약 71m",
+"leo": "약 17t",
+"cfg": "2단 · 케로신"
+}
 },
 {
 "cls": "X",
@@ -17041,7 +17181,12 @@
 "plan": true,
 "nat": "중국",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Long%20March%209",
-"src": ""
+"src": "",
+"spec": {
+"h": "약 114m",
+"leo": "약 150t (계획)",
+"cfg": "메탄 (계획)"
+}
 },
 {
 "cls": "L",
@@ -17061,7 +17206,12 @@
 "plan": true,
 "nat": "인도",
 "wiki": "https://en.wikipedia.org/wiki/Special:Search?go=Go&search=Next%20Generation%20Launch%20Vehicle",
-"src": ""
+"src": "",
+"spec": {
+"h": "약 93m",
+"leo": "약 30t (계획)",
+"cfg": "3단 · 메탄"
+}
 },
 {
 "cls": "M",

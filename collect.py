@@ -701,6 +701,32 @@ YT_CHANNELS = [  # (이름, 주소 또는 채널ID, 국내?, 제목 필터)
 YT_DAYS = 60
 
 
+def yt_backfill(cid):
+    """채널 '동영상' 탭 첫 화면(약 30개)에서 과거 영상을 읽는다. 날짜는 'N개월 전' 표기로 어림."""
+    h = fetch("https://www.youtube.com/channel/%s/videos" % cid).decode("utf-8", "ignore")
+    out, unit = [], [("년|year", 365), ("개월|month", 30), ("주|week", 7), ("일|day", 1), ("시간|hour|분|minute", 0)]
+    for ch in h.split('"videoRenderer":{')[1:]:
+        vid = re.search(r'"videoId":"([\w-]{11})"', ch)
+        ti = re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', ch)
+        pt = re.search(r'"publishedTimeText":\{"simpleText":"([^"]*)"', ch)
+        if not (vid and ti and pt):
+            continue
+        n = re.search(r"(\d+)", pt.group(1)); days = None
+        for pat, d in unit:
+            if re.search(pat, pt.group(1)):
+                days = d * int(n.group(1) if n else 1); break
+        if days is None:
+            continue
+        ts = NOW - dt.timedelta(days=days)
+        try:
+            title = json.loads('"%s"' % ti.group(1))
+        except Exception:
+            title = ti.group(1)
+        out.append({"title": title.strip(), "vid": vid.group(1), "date": ts.date().isoformat(),
+                    "ts": ts.isoformat(timespec="minutes"), "approx": True})
+    return out
+
+
 def youtube(old_videos, idcache):
     out, ok = [], set()
     for name, ref, kr, flt in YT_CHANNELS:
@@ -728,15 +754,28 @@ def youtube(old_videos, idcache):
             if flt and not re.search(flt, t, re.I):
                 continue
             ts = dt.datetime.fromisoformat(pub.group(1)).astimezone(NOW.tzinfo)
-            if ts < NOW - dt.timedelta(days=YT_DAYS):
+            if not kr and ts < NOW - dt.timedelta(days=YT_DAYS):
                 continue
             out.append({"ch": name, "kr": kr, "title": t, "vid": vid.group(1),
                         "url": "https://www.youtube.com/watch?v=" + vid.group(1),
                         "date": ts.date().isoformat(), "ts": ts.isoformat(timespec="minutes")})
+        if kr:  # 국내 채널: 예전 영상도 유지 + 채널 영상 목록에서 과거분 보충
+            have = {v["vid"] for v in out}
+            for v in old_videos:
+                if v["ch"] == name and v["vid"] not in have:
+                    out.append(v); have.add(v["vid"])
+            try:
+                for v in yt_backfill(cid):
+                    if v["vid"] in have or (flt and not re.search(flt, v["title"], re.I)):
+                        continue
+                    v.update(ch=name, kr=True, url="https://www.youtube.com/watch?v=" + v["vid"])
+                    out.append(v); have.add(v["vid"])
+            except Exception as e:
+                print("  ! 유튜브 과거분 실패", name, e, file=sys.stderr)
         print("  유튜브", name, sum(1 for v in out if v["ch"] == name), "개", file=sys.stderr)
     # 실패한 채널은 이전 목록 유지
     cut = (NOW - dt.timedelta(days=YT_DAYS)).date().isoformat()
-    out += [v for v in old_videos if v["ch"] not in ok and v["date"] >= cut]
+    out += [v for v in old_videos if v["ch"] not in ok and (v.get("kr") or v["date"] >= cut)]
     prev = {v["vid"]: v for v in old_videos}
     for v in out:  # 번역은 이전 결과 재사용
         if v["vid"] in prev and prev[v["vid"]].get("orig"):

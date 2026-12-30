@@ -704,26 +704,18 @@ YT_DAYS = 60
 def yt_backfill(cid):
     """채널 '동영상' 탭 첫 화면(약 30개)에서 과거 영상을 읽는다. 날짜는 'N개월 전' 표기로 어림."""
     h = fetch("https://www.youtube.com/channel/%s/videos" % cid).decode("utf-8", "ignore")
-    _c = re.split(r'"lockupViewModel":\{', h)
-    print("  유튜브진단", len(_c), repr(_c[1][:2500]) if len(_c) > 1 else "", file=sys.stderr)
     out = []
-    unit = [("년|year", 365), ("개월|month", 30), ("주|week", 7), ("일 전|day", 1), ("시간|hour|분 전|minute", 0)]
-    for ch in re.split(r'"lockupViewModel":\{|"videoRenderer":\{', h)[1:]:
-        vid = re.search(r'"contentId":"([\w-]{11})"', ch) or re.search(r'"videoId":"([\w-]{11})"', ch)
-        ti = re.search(r'"lockupMetadataViewModel":\{"title":\{"content":"((?:[^"\\]|\\.)*)"', ch) \
-            or re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', ch)
-        if not (vid and ti):
+    unit = [("년|year", 365), ("개월|month", 30), ("주|week", 7), ("일|day", 1), ("시간|hour|분|minute", 0)]
+    for ch in re.split(r'"lockupViewModel":\{', h)[1:]:
+        vid = re.search(r'/vi/([\w-]{11})/', ch[:400])
+        ti = re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', ch)
+        pt = re.search(r'"content":"((?:Streamed )?(\d+) (?:year|month|week|day|hour|minute)s? ago|(?:스트리밍 시간: )?(\d+)(?:년|개월|주|일|시간|분) 전)"', ch)
+        if not (vid and ti and pt):
             continue
-        days = None
-        for txt in re.findall(r'"(?:content|simpleText)":"([^"]{2,24})"', ch[:6000]):
-            if not re.search(r"\d", txt) or not re.search(r"전$|ago$", txt.strip()):
-                continue
-            n = re.search(r"(\d+)", txt)
-            for pat, d in unit:
-                if re.search(pat, txt):
-                    days = d * int(n.group(1)); break
-            if days is not None:
-                break
+        n = int(pt.group(2) or pt.group(3)); days = None
+        for pat, d in unit:
+            if re.search(pat, pt.group(1)):
+                days = d * n; break
         if days is None or days > 730:
             continue
         ts = NOW - dt.timedelta(days=days)
@@ -733,6 +725,7 @@ def yt_backfill(cid):
             title = ti.group(1)
         out.append({"title": title.strip(), "vid": vid.group(1), "date": ts.date().isoformat(),
                     "ts": ts.isoformat(timespec="minutes"), "approx": True})
+    print("  유튜브 과거분", len(out), file=sys.stderr)
     return out
 
 

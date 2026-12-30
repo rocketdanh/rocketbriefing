@@ -739,11 +739,17 @@ def youtube(old_videos, idcache):
                 if not m:
                     raise ValueError("채널 ID 없음")
                 cid = idcache[ref] = m.group(1)
-            x = fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid).decode("utf-8", "ignore")
         except Exception as e:
             print("  ! 유튜브 실패", name, e, file=sys.stderr)
             continue
-        ok.add(name)
+        try:
+            x = fetch("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid).decode("utf-8", "ignore")
+            ok.add(name)
+        except Exception as e:
+            print("  ! 유튜브 피드 실패", name, e, file=sys.stderr)
+            if not kr:
+                continue
+            x = ""
         for ent in re.findall(r"<entry>(.*?)</entry>", x, re.S):
             vid = re.search(r"<yt:videoId>(.*?)</yt:videoId>", ent)
             title = re.search(r"<title>(.*?)</title>", ent, re.S)
@@ -786,8 +792,12 @@ def youtube(old_videos, idcache):
         for v, t in zip(new, ko):
             if t != v["title"]:
                 v["orig"], v["title"] = v["title"], t
-    out.sort(key=lambda v: v["ts"], reverse=True)
-    return out
+    seen, uniq = set(), []
+    for v in out:
+        if v["vid"] not in seen:
+            seen.add(v["vid"]); uniq.append(v)
+    uniq.sort(key=lambda v: v["ts"], reverse=True)
+    return uniq
 
 
 def main():

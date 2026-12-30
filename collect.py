@@ -711,6 +711,10 @@ def yt_backfill(cid):
         ti = re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', ch)
         pt = re.search(r'"content":"((?:Streamed )?(\d+) (?:year|month|week|day|hour|minute)s? ago|(?:스트리밍 시간: )?(\d+)(?:년|개월|주|일|시간|분) 전)"', ch)
         if not (vid and ti and pt):
+            if not out and not globals().get("_ytd"):
+                globals()["_ytd"] = 1
+                i = ch.find("lockupMetadataViewModel")
+                print("  유튜브진단", bool(vid), bool(ti), bool(pt), repr(ch[i:i + 1800]), file=sys.stderr)
             continue
         n = int(pt.group(2) or pt.group(3)); days = None
         for pat, d in unit:

@@ -704,6 +704,8 @@ YT_DAYS = 60
 def yt_backfill(cid):
     """채널 '동영상' 탭 첫 화면(약 30개)에서 과거 영상을 읽는다. 날짜는 'N개월 전' 표기로 어림."""
     h = fetch("https://www.youtube.com/channel/%s/videos" % cid).decode("utf-8", "ignore")
+    _c = re.split(r'"lockupViewModel":\{', h)
+    print("  유튜브진단", len(_c), repr(_c[1][:2500]) if len(_c) > 1 else "", file=sys.stderr)
     out = []
     unit = [("년|year", 365), ("개월|month", 30), ("주|week", 7), ("일 전|day", 1), ("시간|hour|분 전|minute", 0)]
     for ch in re.split(r'"lockupViewModel":\{|"videoRenderer":\{', h)[1:]:

@@ -433,9 +433,10 @@ function renderHome(){
  const due=byDue(items.filter(upcoming)).slice(0,12);
  const sec=(title,go,a,c)=>`<div class="sec"><div class="sh"><h2>${title}</h2><button class="more" data-go="${go}">더보기 ›</button></div><div class="card">${a.length?a.map(x=>rowFor(x,c)).join(''):'<div class="empty">아직 항목이 없습니다.</div>'}</div></div>`;
  $('home').innerHTML=
- `<div class="sec"><div class="sh"><h2>다가오는 일정</h2><button class="more" data-go="notice:cal">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
+ sec('우리 회사 · 우주','hanwha:hw-space',byDate(of('hw-space')).slice(0,4),false)
  +sec('국내 발사체 소식','news:kr',byDate(of('kr')).slice(0,5),true)+sec('해외 발사체 소식','news:intl',byDate(of('intl')).slice(0,3),true)
- +sec('우리 회사 · 우주','hanwha',byDate(of('hw-space')).slice(0,4),false)
+ +sec('우리 회사 · 우주 외','hanwha:hw-other',byDate(of('hw-other')).slice(0,3),false)
+ +`<div class="sec"><div class="sh"><h2>다가오는 일정</h2><button class="more" data-go="notice:cal">더보기 ›</button></div><div class="strip">${due.map(dcard).join('')||'<div class="empty">예정된 일정이 없습니다.</div>'}</div></div>`
  +sec('공고','notice:bid',byDue(items.filter(isBid)).slice(0,3),false)
  +sec('공지','notice:ntc',byDate(items.filter(isNtc)).slice(0,3),false);
 }
@@ -723,9 +724,13 @@ function renderHomeWide(){
  const yv=videos.slice(0,4);
  const yt=yv.length?`<div class="ytg">${yv.map(v=>`<a href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="https://i.ytimg.com/vi/${esc(v.vid)}/mqdefault.jpg" alt=""><b>${esc(v.title)}</b><small>${esc(v.ch)}</small></a>`).join('')}</div>`:'<div class="empty">영상이 없습니다.</div>';
  $('home').innerHTML=`<div class="dash">
-  <div>${sec('국내 발사체 소식','news:kr',rows(byDate(of('kr')).slice(0,9),true))}${sec('우리 회사 · 우주','hanwha',rows(byDate(of('hw-space')).slice(0,5),false))}</div>
-  <div>${sec('해외 발사체 소식','news:intl',rows(byDate(of('intl')).slice(0,7),true))}${sec('유튜브 최신 영상','news:yt',yt)}</div>
-  <div>${sec('다가오는 일정','notice:cal',vl)}${sec('공고','notice:bid',rows(byDue(items.filter(isBid)).slice(0,4),false))}${sec('공지','notice:ntc',rows(byDate(items.filter(isNtc)).slice(0,4),false))}</div>
+  <div>${sec('우리 회사 · 우주','hanwha:hw-space',rows(byDate(of('hw-space')).slice(0,7),false))}</div>
+  <div>${sec('국내 발사체 소식','news:kr',rows(byDate(of('kr')).slice(0,7),true))}</div>
+  <div>${sec('해외 발사체 소식','news:intl',rows(byDate(of('intl')).slice(0,6),true))}</div>
+ </div><div class="dash">
+  <div>${sec('우리 회사 · 우주 외','hanwha:hw-other',rows(byDate(of('hw-other')).slice(0,5),false))}</div>
+  <div>${sec('다가오는 일정','notice:cal',vl)}${sec('유튜브 최신 영상','news:yt',yt)}</div>
+  <div>${sec('공고','notice:bid',rows(byDue(items.filter(isBid)).slice(0,4),false))}${sec('공지','notice:ntc',rows(byDate(items.filter(isNtc)).slice(0,4),false))}</div>
  </div>`;
 }
 function render(){stats();if(view==='home')renderHome();else if(view==='roadmap')renderRoad();else renderList();setTimeout(kBadge,0)}
@@ -749,7 +754,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-30b';
+const APPV='2026-12-30c';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge();kBadge()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
@@ -784,7 +789,7 @@ go(start);
  .stat{display:flex;align-items:baseline;gap:8px;padding:10px 14px}
  .stat:hover{background:rgba(255,255,255,.26)}
  /* 대시보드 3단 */
- .dash{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1.25fr) minmax(0,1fr);gap:22px;margin-top:20px;align-items:start}
+ .dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:20px;align-items:start}
  .dash .sec{margin-top:0}.dash .sec+.sec{margin-top:22px}
  .dash .sh h2{font-size:17px}
  .dash .row{padding:11px 16px}

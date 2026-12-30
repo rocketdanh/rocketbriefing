@@ -704,19 +704,25 @@ YT_DAYS = 60
 def yt_backfill(cid):
     """채널 '동영상' 탭 첫 화면(약 30개)에서 과거 영상을 읽는다. 날짜는 'N개월 전' 표기로 어림."""
     h = fetch("https://www.youtube.com/channel/%s/videos" % cid).decode("utf-8", "ignore")
-    print("  유튜브진단", len(h), h.count('"videoRenderer":{'), h.count('lockupViewModel'), h.count('"videoId"'), "consent" in h[:3000].lower(), file=sys.stderr)
-    out, unit = [], [("년|year", 365), ("개월|month", 30), ("주|week", 7), ("일|day", 1), ("시간|hour|분|minute", 0)]
-    for ch in h.split('"videoRenderer":{')[1:]:
-        vid = re.search(r'"videoId":"([\w-]{11})"', ch)
-        ti = re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', ch)
-        pt = re.search(r'"publishedTimeText":\{"simpleText":"([^"]*)"', ch)
-        if not (vid and ti and pt):
+    out = []
+    unit = [("년|year", 365), ("개월|month", 30), ("주|week", 7), ("일 전|day", 1), ("시간|hour|분 전|minute", 0)]
+    for ch in re.split(r'"lockupViewModel":\{|"videoRenderer":\{', h)[1:]:
+        vid = re.search(r'"contentId":"([\w-]{11})"', ch) or re.search(r'"videoId":"([\w-]{11})"', ch)
+        ti = re.search(r'"lockupMetadataViewModel":\{"title":\{"content":"((?:[^"\\]|\\.)*)"', ch) \
+            or re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', ch)
+        if not (vid and ti):
             continue
-        n = re.search(r"(\d+)", pt.group(1)); days = None
-        for pat, d in unit:
-            if re.search(pat, pt.group(1)):
-                days = d * int(n.group(1) if n else 1); break
-        if days is None:
+        days = None
+        for txt in re.findall(r'"(?:content|simpleText)":"([^"]{2,24})"', ch[:6000]):
+            if not re.search(r"\d", txt) or not re.search(r"전$|ago$", txt.strip()):
+                continue
+            n = re.search(r"(\d+)", txt)
+            for pat, d in unit:
+                if re.search(pat, txt):
+                    days = d * int(n.group(1)); break
+            if days is not None:
+                break
+        if days is None or days > 730:
             continue
         ts = NOW - dt.timedelta(days=days)
         try:
@@ -769,7 +775,7 @@ def youtube(old_videos, idcache):
         if kr:  # 국내 채널: 예전 영상도 유지 + 채널 영상 목록에서 과거분 보충
             have = {v["vid"] for v in out}
             for v in old_videos:
-                if v["ch"] == name and v["vid"] not in have:
+                if v["ch"] == name and v["vid"] not in have and v["date"] >= (NOW - dt.timedelta(days=730)).date().isoformat():
                     out.append(v); have.add(v["vid"])
             try:
                 for v in yt_backfill(cid):

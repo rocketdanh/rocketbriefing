@@ -42,7 +42,7 @@ a{color:inherit;text-decoration:none}button{font-family:inherit;color:inherit}
 .ib:focus-visible,.tb button:focus-visible,.chip:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 </style>
 <header class="top">
- <div class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#f37321"/><use href="#lv" x="4" y="3" width="20" height="22" style="color:#fff"/></svg>발사체 <span>브리핑</span></div>
+ <div class="logo" role="link" tabindex="0" style="cursor:pointer" onclick="go('home')" onkeydown="if(event.key==='Enter')go('home')"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#f37321"/><use href="#lv" x="4" y="3" width="20" height="22" style="color:#fff"/></svg>발사체 <span>브리핑</span></div>
  <button class="ib" id="searchBtn" aria-label="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
 </header>
 
@@ -83,6 +83,15 @@ main{padding:4px 18px 0}
 .nbox .kt{flex:none;margin-top:1px}.nbox .nm{padding:6px 16px 4px;font-size:12px;color:var(--sub);border-top:1px solid var(--line)}
 .kal{margin:0 0 14px}.kal li{margin:5px 0;line-height:1.4}.kal a{color:var(--ink);text-decoration:none}.kt{display:inline-block;font-size:10.5px;font-weight:700;border-radius:5px;padding:1px 6px;margin-right:2px;background:var(--pri-bg);color:var(--pri)}.kt.ntc{background:#eef0f3;color:#555}.kt.press{background:#e3f5ee;color:#0f7a5c}
 .ralert .ok{all:unset;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--pri)}
+.kmcard{padding:12px 0 10px;overflow:hidden}.kleg{display:flex;gap:8px;align-items:center;padding:0 14px 10px;font-size:12px}.kleg em{margin-left:auto;font-style:normal;color:var(--sub);font-size:11.5px}
+.kmw{overflow-x:auto;-webkit-overflow-scrolling:touch}.km{display:grid;min-width:max-content;--kl:88px;--kw:126px}.ki{word-break:keep-all}
+.ky{position:sticky;top:0;padding:8px 10px;font-weight:800;font-size:15px;border-bottom:2px solid var(--line);color:var(--ink)}.ky.past{color:var(--sub)}.ky.now{color:var(--pri);border-bottom-color:var(--pri)}.ky small{margin-left:6px;font-size:10.5px;font-weight:700;background:var(--pri);color:#fff;border-radius:6px;padding:1px 5px}
+.kmc,.kl{position:sticky;left:0;z-index:2;background:var(--card)}.kmc{border-bottom:2px solid var(--line)}
+.kl{padding:8px 6px 8px 9px;border-right:1px solid var(--line);border-left:4px solid var(--lc);font-size:12px;color:var(--sub);display:flex;flex-direction:column;gap:2px;justify-content:center}.kl b{font-size:13.5px;color:var(--ink)}
+.kc{padding:6px 5px;border-right:1px dashed var(--line);display:flex;flex-direction:column;gap:5px;min-height:44px}.kc.first{border-top:1px solid var(--line)}.kc.now{background:color-mix(in srgb,var(--pri-bg) 55%,transparent)}
+.ki{display:block;font-size:12px;line-height:1.35;padding:5px 8px;border-radius:8px;border:1px solid transparent}
+.ki.done{background:var(--lc,#f37321);color:#fff;font-weight:600}.ki.fail{background:#fdeceb;color:#c0392b;border-color:#f3b9b4;font-weight:600}.ki.plan{background:color-mix(in srgb,var(--lc,#f37321) 9%,var(--card));border:1px dashed color-mix(in srgb,var(--lc,#f37321) 55%,transparent);color:var(--ink)}
+.kleg .ki{display:inline-block;padding:2px 8px}.ksrc{margin:10px 14px 0;font-size:11.5px;color:var(--sub)}
 .rhead{position:sticky;top:var(--toph,60px);z-index:9;background:var(--bg);margin:0 -18px;padding:0 18px 8px}
 .rhead .chips{margin-bottom:8px}.rhead .rchips{gap:6px}.rhead .rchips .chip{padding:7px 11px;font-size:13.5px}
 .rhead #rseg .seg{margin:0}
@@ -416,7 +425,7 @@ function dcard(x){
  return `<a class="dcard" href="${safe(x.url)}" target="_blank" rel="noopener"><div class="dtop">${ddTag(dl(x),x.cat==='conf'&&!x.confirmed)}<span class="k">${kind(x)}</span><svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><use href="#lv"/></svg></div><span class="tt">${esc(title)}</span><span class="when">${when}</span><span class="sub">출처 ${esc(shortSrc(x))}${where?' · '+where:''}</span></a>`;
 }
 const WIDE=matchMedia('(min-width:1000px)');
-try{WIDE.addEventListener('change',()=>{if(view==='home')renderHome()})}catch(e){}
+try{WIDE.addEventListener('change',()=>render())}catch(e){}
 function renderHome(){
  const q=$('q').value.trim().toLowerCase();
  if(!q&&WIDE.matches){renderHomeWide();return}
@@ -472,6 +481,11 @@ function renderList(){
   if(calSel){a=all.filter(x=>calDate(x)===calSel);$('chips').innerHTML=`<button class="chip" aria-pressed="true" onclick="calPick('${calSel}')">${+calSel.slice(5,7)}월 ${+calSel.slice(8)}일 ✕</button>`;
    $('list').innerHTML=a.length?a.map(x=>rowFor(x,false)).join(''):'<div class="empty">이 날짜에는 일정이 없습니다.</div>';return}}
  else $('cal').innerHTML='';
+ const grp=WIDE.matches&&!isN&&a.length;$('list').classList.toggle('grouped',!!grp);
+ if(grp){const iso=n=>{const d=new Date(Date.now()-n*864e5);return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};const t0=iso(0),t1=iso(1),t7=iso(7),t30=iso(30);
+  const G=[['오늘',x=>x.date>=t0],['어제',x=>x.date===t1],['최근 7일',x=>x.date>=t7],['최근 30일',x=>x.date>=t30],['그 이전',x=>true]];const used=new Set();
+  $('list').innerHTML=G.map(([n,f])=>{const g=a.filter(x=>!used.has(x)&&f(x));g.forEach(x=>used.add(x));if(!g.length)return '';const d0=g[0].date,d1=g[g.length-1].date,md=d=>`${+d.slice(5,7)}.${+d.slice(8,10)}`;
+   return `<section class="grp"><h3>${n}<small>${d0===d1?md(d0):md(d1)+' ~ '+md(d0)} · ${g.length}건 · 최신순</small></h3><div class="gl">${g.map(x=>rowFor(x,false)).join('')}</div></section>`}).join('');return}
  $('list').innerHTML=a.length?a.map(x=>rowFor(x,view==='sched')).join(''):`<div class="empty">${q?'검색 결과가 없습니다.':'아직 항목이 없습니다.'}</div>`;
 }
 function stats(){
@@ -483,7 +497,7 @@ function stats(){
 let road={docs:[],milestones:[]},rsub='tl',tmode='dom';
 function setY(k){ytm=k;renderList()}
 function setT(k){tmode=k;rNow=true;renderRoad()}
-let rNow=true;
+let rNow=true;tmode='map';
 function topH(){const t=document.querySelector('.top');return t?t.getBoundingClientRect().height:0}
 function syncTop(){document.documentElement.style.setProperty('--toph',topH()+'px')}
 addEventListener('resize',syncTop);
@@ -503,13 +517,14 @@ function renderRoad(){setTimeout(rBadge,0);
  if(false)$('rdesc').innerHTML=rsub==='intl'?`<b>해외 발사체</b>는 각 기업·기관 발표와 주요 언론 보도를 모아 정리했습니다 (${esc((road.intl||{}).asOf||'')} 기준). 이름 옆 ‘위키백과’를 누르면 발사체 설명이, ‘근거’를 누르면 현황 기사가 열립니다. <span class="tag plan">예정</span>은 아직 궤도에 오르지 않은 개발 중 발사체입니다.`:'<b>우주항공청 공식발표·보도자료에 나온 내용만</b> 담았습니다. 항목 옆 태그를 누르면 원문이 열립니다.';
  if(rsub==='co'){const ns=[...new Set((road.companies||[]).map(x=>x.nat))].sort((a,b)=>(b==='한국')-(a==='한국'));if(!ns.includes(cmode))cmode=ns.includes('한국')?'한국':ns[0];$('rseg').innerHTML=`<div class="chips sysc">${ns.map(c=>`<button class="chip" type="button" onclick="setC('${c}')" aria-pressed="${c===cmode}">${esc(c)}</button>`).join('')}</div>`;$('road').innerHTML=coView();return}
  if(rsub==='sys'){const cats=[...new Set((road.systems||[]).map(x=>x.cat))];if(!cats.includes(smode))smode=cats[0];$('rseg').innerHTML=`<div class="chips sysc">${cats.map(c=>`<button class="chip" type="button" onclick="setS('${c}')" aria-pressed="${c===smode}">${esc(c.replace('궤도수송선(OTV)','궤도수송선').replace('유인 탐사 프로그램','탐사 프로그램'))}</button>`).join('')}</div>`;$('road').innerHTML=sysView();return}
- $('rseg').innerHTML=rsub==='tl'?`<div class="seg">${[['dom','국내'],['intl','해외']].map(([k,n])=>`<button type="button" data-tmode="${k}" onclick="setT('${k}')" aria-pressed="${k===tmode}">${n}</button>`).join('')}</div>`:'';
+ $('rseg').innerHTML=rsub==='tl'?`<div class="seg">${[['map','한눈에'],['dom','국내'],['intl','해외']].map(([k,n])=>`<button type="button" data-tmode="${k}" onclick="setT('${k}')" aria-pressed="${k===tmode}">${n}</button>`).join('')}</div>`:'';
  if(rsub==='sys'){$('road').innerHTML=sysView();return}
  if(rsub==='lv'){$('road').innerHTML=lvView();return}
  if(rsub==='intl'){$('road').innerHTML=intlView();return}
  if(rsub==='mkt'){$('road').innerHTML=mktView();return}
  if(rsub==='tl'){
-  syncTop();$('road').innerHTML=launchGraph(tmode)+(tmode==='intl'?'':`<div class="sh"><h2>국내 주요 계획</h2></div><div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year<=y+1&&+m.year>=y?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(short(d))}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`);
+  syncTop();if(tmode==='map'){$('road').innerHTML=kmapView();rNow=false;requestAnimationFrame(()=>{const w=document.querySelector('.kmw'),c=w&&w.querySelector('.kc.now');if(c)w.scrollLeft=Math.max(0,c.offsetLeft-(WIDE.matches?118+2*118:88))});return}
+  $('road').innerHTML=launchGraph(tmode)+(tmode==='intl'?'':`<div class="sh"><h2>국내 주요 계획</h2></div><div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year<=y+1&&+m.year>=y?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(short(d))}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`);
   if(rNow){rNow=false;requestAnimationFrame(()=>requestAnimationFrame(scrollNow))}
  }else{
   $('road').innerHTML=`<div class="card">${road.docs.map(d=>`<div class="row doc"><div class="meta"><span class="tag">${ymd(d.date)}</span><span>${esc(d.body)}</span></div><a class="tt" href="${safe(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a><ul class="pts">${d.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul><div class="src">출처 <b>${esc(d.org||'우주항공청')}</b><a class="lk" href="${safe(d.url)}" target="_blank" rel="noopener">${esc(d.link||'원문')} ›</a></div></div>`).join('')}</div>`;
@@ -600,6 +615,13 @@ function reuseTag(n){const k=String(n).replace(/\s/g,'');
  if(/시연체|1단회수/.test(k))return '재사용 시험';
  if(/^차세대발사체/.test(k))return '';
  return ((road.intl||{}).vehicles||[]).some(v=>{const vn=String(v.name).replace(/\s|계열/g,'');return vn&&k.startsWith(vn)&&/재사용|회수/.test(v.reuse||'')&&!/^소모성/.test(v.reuse||'')})?'재사용':''}
+function kmapView(){const K=road.kmap;if(!K)return '';const yr=String(new Date().getFullYear());
+ const ys=K.years.map(String),col=y=>ys.indexOf(String(y))+2;
+ let h=`<div class="kmc" style="grid-column:1;grid-row:1"></div>`+ys.map((y,i)=>`<div class="ky${y===yr?' now':''}${y<yr?' past':''}" style="grid-column:${i+2};grid-row:1">${y}${y===yr?'<small>올해</small>':''}</div>`).join('');
+ let row=2;K.lanes.forEach(L=>{L.rows.forEach((R,ri)=>{
+   h+=`<div class="kl" style="grid-column:1;grid-row:${row};--lc:${L.color}">${ri===0?`<b>${esc(L.name)}</b>`:''}<span>${esc(R.name)}</span></div>`;
+   ys.forEach((y,i)=>{const it=R.items.filter(x=>String(x.y)===y);h+=`<div class="kc${y===yr?' now':''}${ri===0?' first':''}" style="grid-column:${i+2};grid-row:${row};--lc:${L.color}">${it.map(x=>`<span class="ki ${x.s||'plan'}">${esc(x.t)}</span>`).join('')}</div>`});row++})});
+ return `<div class="card kmcard"><div class="kleg"><span class="ki done">완료</span><span class="ki fail">실패</span><span class="ki plan">예정</span><em>옆으로 밀어서 보기</em></div><div class="kmw"><div class="km" style="grid-template-columns:var(--kl) repeat(${ys.length},var(--kw))">${h}</div></div><p class="ksrc">우주항공청·항우연 발표와 기업 공개 계획 기준 · 일정은 바뀔 수 있음</p></div>`}
 function launchGraph(m){
  const L=(road.launches||{})[m]||[];const yr=new Date().getFullYear();
  const leg=`<div class="lgd">${[['s','성공'],['f','실패'],['g','지상 사고'],['t','시험'],['p','예정']].map(([k,n])=>`<span>${rkIcon(k)}${n}</span>`).join('')}</div>`;
@@ -725,7 +747,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-29e';
+const APPV='2026-12-30a';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge();kBadge()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
@@ -783,6 +805,11 @@ go(start);
  #list>.row:nth-child(-n+2){border-top:0}
  #list>.row:nth-child(odd){border-right:1px solid var(--line)}
  #list>.empty{grid-column:1/-1}
+ #list.grouped{display:block;background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+ .grp{margin:0 0 22px}.grp h3{display:flex;align-items:baseline;gap:10px;margin:0 2px 10px;font-size:17px;font-weight:800}.grp h3::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--pri);align-self:center}.grp h3 small{font-size:12.5px;font-weight:500;color:var(--sub)}
+ .gl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .gl>.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+ .gl>.row:hover{border-color:#f6c9a6}
  .row:hover{background:var(--pri-bg)}
  .chips{margin:0 0 14px;padding:0}
  .card{box-shadow:0 1px 2px rgba(0,0,0,.04);border:1px solid var(--line)}
@@ -791,6 +818,7 @@ go(start);
  .lvsvg{max-width:430px;margin:0 auto}
  .ch{max-width:none}
  #v-road .seg{max-width:420px}
+ .km{--kl:118px;--kw:118px}
  .rhead{margin:0 -28px;padding:0 28px 8px}
  .card.sysl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .card.sysl>.row{border-top:1px solid var(--line)}

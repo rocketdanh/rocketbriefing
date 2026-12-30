@@ -703,18 +703,16 @@ YT_DAYS = 60
 
 def yt_backfill(cid):
     """채널 '동영상' 탭 첫 화면(약 30개)에서 과거 영상을 읽는다. 날짜는 'N개월 전' 표기로 어림."""
-    h = fetch("https://www.youtube.com/channel/%s/videos" % cid).decode("utf-8", "ignore")
+    rq = urllib.request.Request("https://www.youtube.com/channel/%s/videos?hl=ko&gl=KR" % cid,
+                                headers=dict(UA, **{"Accept-Language": "ko-KR,ko;q=0.9", "Cookie": "PREF=hl=ko&gl=KR"}))
+    h = urllib.request.urlopen(rq, timeout=30).read().decode("utf-8", "ignore")
     out = []
-    unit = [("년|year", 365), ("개월|month", 30), ("주|week", 7), ("일|day", 1), ("시간|hour|분|minute", 0)]
+    unit = [("년|year|yr", 365), ("개월|month|mo ", 30), ("주|week|wk", 7), ("일|day|\\dd ", 1), ("시간|hour|분|min|\\dh ", 0)]
     for ch in re.split(r'"lockupViewModel":\{', h)[1:]:
         vid = re.search(r'/vi/([\w-]{11})/', ch[:400])
         ti = re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', ch)
-        pt = re.search(r'"content":"((?:Streamed )?(\d+) (?:year|month|week|day|hour|minute)s? ago|(?:스트리밍 시간: )?(\d+)(?:년|개월|주|일|시간|분) 전)"', ch)
+        pt = re.search(r'"(?:accessibilityLabel|content)":"((?:Streamed |스트리밍 시간: )?(\d+) ?(?:years?|months?|weeks?|days?|hours?|minutes?|yr|mo|wk|d|h|min) ago|(?:스트리밍 시간: )?(\d+)(?:년|개월|주|일|시간|분) 전)"', ch)
         if not (vid and ti and pt):
-            if not out and not globals().get("_ytd"):
-                globals()["_ytd"] = 1
-                i = ch.find("lockupMetadataViewModel")
-                print("  유튜브진단", bool(vid), bool(ti), bool(pt), repr(ch[i:i + 1800]), file=sys.stderr)
             continue
         n = int(pt.group(2) or pt.group(3)); days = None
         for pat, d in unit:

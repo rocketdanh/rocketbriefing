@@ -702,32 +702,40 @@ YT_DAYS = 60
 
 
 def yt_backfill(cid):
-    """채널 '동영상' 탭 첫 화면(약 30개)에서 과거 영상을 읽는다. 날짜는 'N개월 전' 표기로 어림."""
-    rq = urllib.request.Request("https://www.youtube.com/channel/%s/videos?hl=ko&gl=KR" % cid,
-                                headers=dict(UA, **{"Accept-Language": "ko-KR,ko;q=0.9", "Cookie": "PREF=hl=ko&gl=KR"}))
-    h = urllib.request.urlopen(rq, timeout=30).read().decode("utf-8", "ignore")
-    out = []
-    unit = [("년|year|yr", 365), ("개월|month|mo ", 30), ("주|week|wk", 7), ("일|day|\\dd ", 1), ("시간|hour|분|min|\\dh ", 0)]
-    for ch in re.split(r'"lockupViewModel":\{', h)[1:]:
-        vid = re.search(r'/vi/([\w-]{11})/', ch[:400])
-        ti = re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', ch)
-        pt = re.search(r'"(?:accessibilityLabel|content)":"((?:Streamed |스트리밍 시간: )?(\d+) ?(?:years?|months?|weeks?|days?|hours?|minutes?|yr|mo|wk|d|h|min) ago|(?:스트리밍 시간: )?(\d+)(?:년|개월|주|일|시간|분) 전)"', ch)
-        if not (vid and ti and pt):
-            continue
-        n = int(pt.group(2) or pt.group(3)); days = None
-        for pat, d in unit:
-            if re.search(pat, pt.group(1)):
-                days = d * n; break
-        if days is None or days > 730:
-            continue
-        ts = NOW - dt.timedelta(days=days)
+    """채널 '동영상' 탭(약 30개)과 업로드 재생목록(최대 100개)에서 지난 영상을 읽는다. 날짜는 'N개월 전' 표기로 어림."""
+    hd = dict(UA, **{"Accept-Language": "ko-KR,ko;q=0.9", "Cookie": "PREF=hl=ko&gl=KR"})
+    unit = [("년|year|yr", 365), ("개월|month|mo", 30), ("주|week|wk", 7), ("일|day|d", 1), ("시간|hour|h|분|min", 0)]
+    TP = r'(\d+) ?(years?|months?|weeks?|days?|hours?|minutes?|yr|mo|wk|d|h|min) ago|(\d+)(년|개월|주|일|시간|분) 전'
+    out, seen = [], set()
+    for url in ("https://www.youtube.com/channel/%s/videos?hl=ko&gl=KR" % cid,
+                "https://www.youtube.com/playlist?list=UU%s&hl=ko&gl=KR" % cid[2:]):
         try:
-            title = json.loads('"%s"' % ti.group(1))
-        except Exception:
-            title = ti.group(1)
-        out.append({"title": title.strip(), "vid": vid.group(1), "date": ts.date().isoformat(),
-                    "ts": ts.isoformat(timespec="minutes"), "approx": True})
-    print("  유튜브 과거분", len(out), file=sys.stderr)
+            h = urllib.request.urlopen(urllib.request.Request(url, headers=hd), timeout=30).read().decode("utf-8", "ignore")
+        except Exception as e:
+            print("  ! 유튜브 과거분 실패", url[-40:], e, file=sys.stderr)
+            continue
+        n0 = len(out)
+        for ch in re.split(r'"lockupViewModel":\{|"playlistVideoRenderer":\{', h)[1:]:
+            vid = re.search(r'/vi/([\w-]{11})/', ch[:600]) or re.search(r'"videoId":"([\w-]{11})"', ch[:3000])
+            ti = re.search(r'"title":\{"content":"((?:[^"\\]|\\.)*)"', ch) or re.search(r'"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"', ch)
+            pt = re.search(TP, ch[:20000])
+            if not (vid and ti and pt) or vid.group(1) in seen:
+                continue
+            n = int(pt.group(1) or pt.group(3)); u = pt.group(2) or pt.group(4); days = None
+            for pat, d in unit:
+                if re.fullmatch("(?:%s)s?" % pat, u):
+                    days = d * n; break
+            if days is None or days > 400:
+                continue
+            ts = NOW - dt.timedelta(days=days)
+            try:
+                title = json.loads('"%s"' % ti.group(1))
+            except Exception:
+                title = ti.group(1)
+            seen.add(vid.group(1))
+            out.append({"title": title.strip(), "vid": vid.group(1), "date": ts.date().isoformat(),
+                        "ts": ts.isoformat(timespec="minutes"), "approx": True})
+        print("  유튜브 과거분", "재생목록" if "playlist" in url else "동영상탭", len(out) - n0, len(h), file=sys.stderr)
     return out
 
 
@@ -772,7 +780,7 @@ def youtube(old_videos, idcache):
         if kr:  # 국내 채널: 예전 영상도 유지 + 채널 영상 목록에서 과거분 보충
             have = {v["vid"] for v in out}
             for v in old_videos:
-                if v["ch"] == name and v["vid"] not in have and v["date"] >= (NOW - dt.timedelta(days=730)).date().isoformat():
+                if v["ch"] == name and v["vid"] not in have and v["date"] >= (NOW - dt.timedelta(days=400)).date().isoformat():
                     out.append(v); have.add(v["vid"])
             try:
                 for v in yt_backfill(cid):

@@ -95,6 +95,8 @@ main{padding:4px 18px 0}
 .vn{cursor:pointer;border-bottom:1px dotted color-mix(in srgb,var(--pri) 60%,transparent)}
 #vpop{display:none;position:fixed;z-index:60;width:min(290px,calc(100vw - 16px));background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:12px 14px;font-size:12.5px}
 #vpop b{display:block;font-size:15px}#vpop small{display:block;color:var(--sub);margin:2px 0 8px}#vpop dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:0}#vpop dt{color:var(--sub);white-space:nowrap}#vpop dd{margin:0;font-weight:600;line-height:1.4}
+.km .ky,.km .kmc{transform:translateY(var(--ko,0px));z-index:3}.km .kmc{z-index:4}.km.stuck .ky,.km.stuck .kmc{box-shadow:0 4px 8px -4px rgba(0,0,0,.18)}
+.card.lg{overflow:visible}.ly>b{position:sticky;top:calc(var(--toph,60px) + var(--rhh,0px) + 6px);align-self:flex-start}
 .rhead{position:sticky;top:var(--toph,60px);z-index:9;background:var(--bg);margin:0 -18px;padding:0 18px 8px}
 .rhead .chips{margin-bottom:8px}.rhead .rchips{gap:6px}.rhead .rchips .chip{padding:7px 11px;font-size:13.5px}
 .rhead #rseg .seg{margin:0}
@@ -505,6 +507,9 @@ let rNow=true;tmode='map';
 function topH(){const t=document.querySelector('.top');return t?t.getBoundingClientRect().height:0}
 function syncTop(){document.documentElement.style.setProperty('--toph',topH()+'px')}
 addEventListener('resize',syncTop);
+function kSync(){const rh=document.querySelector('#v-road .rhead');if(!rh)return;const hh=rh.getBoundingClientRect().height;document.documentElement.style.setProperty('--rhh',hh+'px');
+ const k=document.querySelector('.km');if(!k)return;const r=k.getBoundingClientRect(),y=k.querySelector('.ky'),yh=y?y.offsetHeight:0,o=Math.min(Math.max(0,topH()+hh-r.top),Math.max(0,r.height-yh-40));k.style.setProperty('--ko',o+'px');k.classList.toggle('stuck',o>0)}
+addEventListener('scroll',kSync,{passive:true});addEventListener('resize',kSync);
 function scrollNow(){if(rNew().length)return;const el=document.querySelector('#road .ly.now');if(!el)return;const h=topH()+$('v-road').querySelector('.rhead').getBoundingClientRect().height;scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-h-8)})}
 const STC={'운용':'run','진행':'run','개발':'dev','예정':'plan','중단':'stop','완료':'done'};
 let smode='',cmode='';
@@ -527,7 +532,7 @@ function renderRoad(){setTimeout(rBadge,0);
  if(rsub==='intl'){$('road').innerHTML=intlView();return}
  if(rsub==='mkt'){$('road').innerHTML=mktView();return}
  if(rsub==='tl'){
-  syncTop();if(tmode==='map'){$('road').innerHTML=kmapView();rNow=false;requestAnimationFrame(()=>{const w=document.querySelector('.kmw'),c=w&&w.querySelector('.kc.now');if(c)w.scrollLeft=Math.max(0,c.offsetLeft-(WIDE.matches?118+2*118:88))});return}
+  syncTop();requestAnimationFrame(kSync);if(tmode==='map'){$('road').innerHTML=kmapView();rNow=false;requestAnimationFrame(()=>{const w=document.querySelector('.kmw'),c=w&&w.querySelector('.kc.now');if(c)w.scrollLeft=Math.max(0,c.offsetLeft-(WIDE.matches?118+2*118:88))});return}
   $('road').innerHTML=launchGraph(tmode)+(tmode==='intl'?'':`<div class="sh"><h2>국내 주요 계획</h2></div><div class="tl">${road.milestones.map(m=>`<div class="yr${+m.year<=y+1&&+m.year>=y?' now':''}"><h3>${esc(m.year)}</h3><div class="ms">${m.items.map(i=>{const d=D[i.doc];return `<div class="mi"><span>${esc(i.t)}</span>${d?`<a href="${safe(d.url)}" target="_blank" rel="noopener" title="${esc(d.title)}">${esc(short(d))}</a>`:''}</div>`}).join('')}</div></div>`).join('')}</div>`);
   if(rNow){rNow=false;requestAnimationFrame(()=>requestAnimationFrame(scrollNow))}
  }else{
@@ -766,7 +771,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-30d';
+const APPV='2026-12-31a';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge();kBadge()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}

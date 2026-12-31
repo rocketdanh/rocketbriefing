@@ -137,7 +137,7 @@ main{padding:4px 18px 0}
    <button class="stat" data-go="notice"><b id="st-not">0</b><span>공고·공지</span></button>
   </div>
  </div>
- <div id="kalert"></div><div id="home"></div>
+ <div id="kalert"></div><div id="home"></div><div id="fun" class="fun"></div>
 </section>
 
 <style>
@@ -773,7 +773,7 @@ $('searchBtn').addEventListener('click',()=>{$('sbox').classList.toggle('on');if
 $('q').addEventListener('input',render);
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==view)go(h)});
 
-const APPV='2026-12-31b';
+const APPV='2026-12-31c';
 fetch('version.txt',{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(v&&v!==APPV){let k='';try{k=sessionStorage.getItem('rl')||''}catch(e){}if(k!==v){try{sessionStorage.setItem('rl',v)}catch(e){}location.replace(location.pathname+'?v='+encodeURIComponent(v)+location.hash)}}}).catch(()=>{});
 fetch('data.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{items=j.items||[];videos=j.videos||[];updatedAt=j.updatedAt||'';road=j.roadmap||road;render();rBadge();kBadge()}).catch(()=>{});
 let start='home';try{const h=location.hash.slice(1);if(h==='home'||h==='roadmap'||VIEWS[h])start=h}catch(e){}
@@ -859,5 +859,97 @@ go(start);
  #list>.row:not(:nth-child(3n)){border-right:1px solid var(--line)}
 }
 </style>
+<style>
+.fun{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 8px}
+.fun button{display:flex;align-items:center;gap:10px;text-align:left;border:0;border-radius:18px;padding:12px 14px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);font:inherit;cursor:pointer}
+.fun button svg{flex:none;width:40px;height:40px}.fun b{display:block;font-size:14.5px}.fun small{color:var(--sub);font-size:11.5px}
+#fo{position:fixed;inset:0;z-index:100;display:none;background:#0a1030;color:#fff;flex-direction:column;touch-action:none;user-select:none;-webkit-user-select:none}
+#fo.on{display:flex}#fo .fx{position:absolute;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:3;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:20px;cursor:pointer}
+#gcv{flex:1;width:100%;display:block}
+.ghud{position:absolute;left:14px;top:calc(12px + env(safe-area-inset-top));z-index:2;font-weight:800;font-size:17px;line-height:1.35;text-shadow:0 1px 4px #000}.ghud small{display:block;font-size:12px;font-weight:600;color:#ffd9bd}
+.gmsg{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:rgba(6,10,34,.55)}
+.gmsg h3{margin:0;font-size:24px}.gmsg p{margin:0;color:#d5dcf5;font-size:14px;line-height:1.5}.gmsg button,.qz .qn{border:0;border-radius:14px;background:#f37321;color:#fff;font:inherit;font-weight:800;font-size:16px;padding:12px 28px;margin-top:8px;cursor:pointer}
+.qz{flex:1;overflow:auto;touch-action:pan-y;padding:calc(64px + env(safe-area-inset-top)) 20px 32px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+.qz .qp{font-size:12.5px;color:#ffd9bd;font-weight:700}.qz h3{font-size:19px;line-height:1.45;margin:8px 0 16px;word-break:keep-all}
+.qz .qo{display:block;width:100%;text-align:left;border:1.5px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:15px;padding:13px 14px;margin:8px 0;cursor:pointer}
+.qz .qo.ok{border-color:#3ddc97;background:rgba(61,220,151,.18)}.qz .qo.no{border-color:#ff6b6b;background:rgba(255,107,107,.16)}
+.qz .qe{font-size:13.5px;line-height:1.55;color:#d5dcf5;background:rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;margin-top:12px}
+.qz .qr{text-align:center;padding-top:40px}.qz .qr b{display:block;font-size:44px;color:#ffb37e;margin:8px 0}
+</style>
+<div id="fo" role="dialog" aria-modal="true"><button class="fx" onclick="funClose()" aria-label="닫기">✕</button><div id="fbody" style="flex:1;display:flex;flex-direction:column;position:relative;min-height:0"></div></div>
+<script>
+const FRK='<svg viewBox="0 0 40 40"><path d="M20 3c6 5 8 12 8 19v6H12v-6c0-7 2-14 8-19z" fill="#fff" stroke="#e8600f" stroke-width="1.6"/><path d="M20 3c3 2.5 5 5.5 6.3 9H13.7C15 8.5 17 5.5 20 3z" fill="#f37321"/><circle cx="20" cy="18" r="4.2" fill="#bfe6ff" stroke="#e8600f" stroke-width="1.4"/><circle cx="18.6" cy="17.6" r=".8" fill="#223"/><circle cx="21.4" cy="17.6" r=".8" fill="#223"/><path d="M18.5 19.4q1.5 1.300 3 0" stroke="#223" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M12 22l-5 7h5zM28 22l5 7h-5z" fill="#f37321"/><path d="M16 28h8l-4 9z" fill="#ffc94d"/></svg>';
+const FQZ='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#fff1e6" stroke="#e8600f" stroke-width="1.6"/><ellipse cx="20" cy="20" rx="19" ry="5.5" fill="none" stroke="#f37321" stroke-width="1.6" transform="rotate(-18 20 20)"/><text x="20" y="26" text-anchor="middle" font-size="17" font-weight="800" fill="#e8600f">?</text></svg>';
+document.getElementById('fun').innerHTML=`<button onclick="gameOpen()">${FRK}<span><b>로켓 게임</b><small>달까지 날아가기</small></span></button><button onclick="quizOpen()">${FQZ}<span><b>우주 상식 퀴즈</b><small>5문제 도전</small></span></button>`;
+let G=null;
+function funOpen(h){document.getElementById('fbody').innerHTML=h;document.getElementById('fo').classList.add('on');document.body.style.overflow='hidden'}
+function funClose(){if(G){cancelAnimationFrame(G.raf);G=null}document.getElementById('fo').classList.remove('on');document.body.style.overflow=''}
+function gBest(){try{return +localStorage.getItem('gbest')||0}catch(e){return 0}}
+function gZone(a){return a<100?'대기권':a<2000?'저궤도':a<35786?'중궤도':a<60000?'정지궤도 통과':'달로 가는 길'}
+function gKm(a){return a<10000?Math.round(a).toLocaleString()+' km':(a/10000).toFixed(1)+'만 km'}
+function gameOpen(){funOpen('<canvas id="gcv"></canvas><div class="ghud" id="ghud"></div><div class="gmsg" id="gmsg"></div>');
+ const cv=document.getElementById('gcv'),c=cv.getContext('2d');const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=r.width*d;cv.height=r.height*d;c.setTransform(d,0,0,d,0,0);G.w=r.width;G.h=r.height};
+ G={raf:0,on:false,keys:{}};fit();addEventListener('resize',()=>{if(G)fit()});
+ G.stars=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.6+.4}));
+ const mv=e=>{if(!G)return;const r=cv.getBoundingClientRect();G.tx=e.clientX-r.left};cv.onpointerdown=mv;cv.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons||e.pressure>0)mv(e)};
+ onkeydown=e=>{if(G&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){G.keys[e.key]=1;e.preventDefault()}if(G&&e.key==='Escape')funClose()};onkeyup=e=>{if(G)G.keys[e.key]=0};
+ gMsg('로켓 게임','손가락(마우스)이나 ← → 키로 로켓을 움직여요.<br>우주 쓰레기는 피하고 별은 모으세요.<br>달(38만 km)까지 가면 성공!','출발');gDraw(0)}
+function gMsg(t,p,b){const m=document.getElementById('gmsg');m.style.display='flex';m.innerHTML=`<h3>${t}</h3><p>${p}</p><button onclick="gStart()">${b}</button>`}
+function gStart(){if(!G)return;document.getElementById('gmsg').style.display='none';Object.assign(G,{on:true,t:0,alt:0,star:0,x:G.w/2,tx:G.w/2,obs:[],next:.6,last:performance.now()});cancelAnimationFrame(G.raf);G.raf=requestAnimationFrame(gLoop)}
+function gLoop(now){if(!G)return;const dt=Math.min(.05,(now-G.last)/1000);G.last=now;
+ if(G.on){G.t+=dt;G.alt=384400*Math.pow(G.t/80,3);
+  if(G.keys.ArrowLeft)G.tx-=420*dt;if(G.keys.ArrowRight)G.tx+=420*dt;G.tx=Math.max(24,Math.min(G.w-24,G.tx));G.x+=(G.tx-G.x)*Math.min(1,dt*12);
+  const sp=190+G.t*5;G.next-=dt;if(G.next<=0){G.next=Math.max(.24,.75-G.t*.007)*(.6+Math.random()*.8);const st=Math.random()<.3;G.obs.push({x:20+Math.random()*(G.w-40),y:-30,r:st?11:13+Math.random()*12,st,rot:Math.random()*6,vr:(Math.random()-.5)*3})}
+  const ry=G.h-120;for(const o of G.obs){o.y+=sp*dt;o.rot+=o.vr*dt;const dx=o.x-G.x,dy=o.y-ry;if(!o.hit&&dx*dx+dy*dy<Math.pow(o.r+(o.st?20:13),2)){o.hit=1;if(o.st)G.star++;else return gEnd(false)}}
+  G.obs=G.obs.filter(o=>o.y<G.h+40&&!(o.st&&o.hit));if(G.alt>=384400)return gEnd(true)}
+ gDraw(dt);G.raf=requestAnimationFrame(gLoop)}
+function gEnd(win){G.on=false;const sc=Math.round(Math.min(G.alt,384400));let best=gBest();const nb=sc>best;if(nb){best=sc;try{localStorage.setItem('gbest',sc)}catch(e){}}gDraw(0);
+ gMsg(win?'달 도착!':'앗, 부딪혔어요',`${win?'38만 km를 날아 달에 닿았어요.':'도달 고도 <b>'+gKm(sc)+'</b> ('+gZone(sc)+')'}<br>모은 별 ${G.star}개 · 최고 기록 ${gKm(best)}${nb&&!win?' (신기록)':''}`,'다시 하기')}
+function gDraw(dt){const c=document.getElementById('gcv').getContext('2d'),w=G.w,h=G.h,a=G.alt||0,k=Math.min(1,a/120);
+ const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,`rgb(${Math.round(90-84*k)},${Math.round(170-160*k)},${Math.round(240-200*k)})`);g.addColorStop(1,`rgb(${Math.round(190-170*k)},${Math.round(225-200*k)},${Math.round(255-190*k)})`);c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle='#fff';for(const s of G.stars){if(G.on)s.y=(s.y+dt*(.05+s.s*.06))%1;c.globalAlpha=k*(.4+s.s*.35);c.fillRect(s.x*w,s.y*h,s.s,s.s)}c.globalAlpha=1;
+ if(a>200000){const m=(a-200000)/184400;c.fillStyle='#e9e6dc';c.beginPath();c.arc(w/2,-60+m*150,40+m*50,0,7);c.fill();c.fillStyle='#cfcabb';[[-.3,-.1,.18],[.25,.2,.13],[.05,-.35,.1]].forEach(([x,y,r])=>{const R=40+m*50;c.beginPath();c.arc(w/2+x*R,-60+m*150+y*R,r*R,0,7);c.fill()})}
+ if(a<60){c.fillStyle='#5cc27a';c.beginPath();c.ellipse(w/2,h+40+a*4,w*.9,90,0,0,7);c.fill()}
+ for(const o of (G.obs||[])){c.save();c.translate(o.x,o.y);c.rotate(o.rot);if(o.st){c.fillStyle='#ffd24d';c.beginPath();for(let i=0;i<10;i++){const r=i%2?o.r*.45:o.r,t=i*Math.PI/5;c.lineTo(Math.sin(t)*r,-Math.cos(t)*r)}c.closePath();c.fill()}else{c.fillStyle='#8d93a6';c.beginPath();for(let i=0;i<7;i++){const r=o.r*(.78+((i*37)%10)/40),t=i*Math.PI*2/7;c.lineTo(Math.cos(t)*r,Math.sin(t)*r)}c.closePath();c.fill();c.fillStyle='#6d7386';c.beginPath();c.arc(-o.r*.25,-o.r*.2,o.r*.22,0,7);c.fill()}c.restore()}
+ const x=G.x==null?w/2:G.x,y=h-120,f=G.on?18+Math.random()*14:10;c.save();c.translate(x,y);c.rotate(G.on?(G.tx-G.x)*.004:0);
+ c.fillStyle='#ffc94d';c.beginPath();c.moveTo(-7,24);c.lineTo(7,24);c.lineTo(0,24+f);c.fill();c.fillStyle='#ff7a2f';c.beginPath();c.moveTo(-4,24);c.lineTo(4,24);c.lineTo(0,24+f*.6);c.fill();
+ c.fillStyle='#f37321';c.beginPath();c.moveTo(-13,8);c.lineTo(-24,26);c.lineTo(-13,24);c.fill();c.beginPath();c.moveTo(13,8);c.lineTo(24,26);c.lineTo(13,24);c.fill();
+ c.fillStyle='#fff';c.beginPath();c.moveTo(0,-34);c.bezierCurveTo(16,-20,15,6,13,25);c.lineTo(-13,25);c.bezierCurveTo(-15,6,-16,-20,0,-34);c.fill();
+ c.fillStyle='#f37321';c.beginPath();c.moveTo(0,-34);c.bezierCurveTo(6,-29,10,-23,12,-16);c.lineTo(-12,-16);c.bezierCurveTo(-10,-23,-6,-29,0,-34);c.fill();
+ c.fillStyle='#bfe6ff';c.strokeStyle='#f37321';c.lineWidth=2;c.beginPath();c.arc(0,-2,8.5,0,7);c.fill();c.stroke();c.fillStyle='#223';c.beginPath();c.arc(-3,-3,1.5,0,7);c.arc(3,-3,1.5,0,7);c.fill();c.strokeStyle='#223';c.lineWidth=1.3;c.beginPath();c.arc(0,-.5,3,.25,Math.PI-.25);c.stroke();c.restore();
+ document.getElementById('ghud').innerHTML=`${gKm(Math.min(a,384400))}<small>${gZone(a)} · 별 ${G.star||0}</small>`}
+const QUIZ=[
+['인류가 처음 쏘아 올린 인공위성은?',['스푸트니크 1호','익스플로러 1호','보스토크 1호','텔스타 1호'],0,'1957년 소련이 발사했습니다.'],
+['흔히 우주의 시작으로 보는 "카르만 선"의 고도는?',['약 10km','약 50km','약 100km','약 400km'],2,'국제항공연맹이 쓰는 기준으로 고도 100km입니다.'],
+['지구 저궤도(LEO)는 보통 고도 몇 km 이하를 말할까?',['200km','2,000km','20,000km','36,000km'],1,'고도 약 2,000km 이하를 저궤도로 봅니다.'],
+['정지궤도의 고도는 대략 얼마일까?',['약 400km','약 2,000km','약 20,000km','약 36,000km'],3,'적도 상공 약 35,786km에서 지구 자전과 같은 속도로 돕니다.'],
+['누리호가 발사되는 곳은?',['나로우주센터 (전남 고흥)','제주 우주센터','사천 우주항공청','대전 항우연 본원'],0,'전남 고흥 외나로도에 있습니다.'],
+['우리나라 첫 달 궤도선의 이름은?',['천리안','다누리','아리랑','우리별'],1,'2022년 8월에 발사돼 그해 12월 달 궤도에 들어갔습니다.'],
+['사람이 처음 달에 내린 임무는?',['아폴로 8호','아폴로 11호','아폴로 13호','제미니 12호'],1,'1969년 7월 아폴로 11호입니다.'],
+['로켓이 공기가 없는 우주에서도 나아가는 원리는?',['부력','작용·반작용','자기력','원심력'],1,'가스를 뒤로 내뿜는 반작용으로 앞으로 갑니다.'],
+['궤도 발사에 쓴 1단을 착륙시켜 다시 발사한 첫 로켓은?',['팰컨 9','아리안 5','소유즈','델타 IV'],0,'2015년 첫 착륙, 2017년 첫 재발사에 성공했습니다.'],
+['로켓 맨 위에서 위성을 감싸 보호하는 덮개는?',['노즐','페어링','인터스테이지','짐벌'],1,'대기권을 벗어나면 분리해 버립니다.'],
+['태양동기궤도의 특징은?',['항상 같은 지점 위에 머문다','같은 지역을 늘 비슷한 현지 시각에 지난다','달과 같은 주기로 돈다','적도 위만 돈다'],1,'햇빛 조건이 일정해 지구 관측 위성이 많이 씁니다.'],
+['우주항공청은 언제, 어디에 문을 열었을까?',['2022년 대전','2023년 고흥','2024년 사천','2025년 세종'],2,'2024년 5월 경남 사천에서 개청했습니다.'],
+['국제우주정거장(ISS)은 지구를 한 바퀴 도는 데 얼마나 걸릴까?',['약 90분','약 6시간','약 12시간','약 24시간'],0,'하루에 지구를 약 16바퀴 돕니다.'],
+['처음으로 우주에 간 사람은?',['닐 암스트롱','유리 가가린','존 글렌','알렉세이 레오노프'],1,'1961년 보스토크 1호로 지구를 한 바퀴 돌았습니다.'],
+['누리호가 처음으로 위성을 목표 궤도에 올린 해는?',['2013년','2021년','2022년','2023년'],2,'2022년 6월 2차 발사에서 성공했습니다.'],
+['저궤도를 도는 데 필요한 속도는 대략?',['초속 약 1km','초속 약 3km','초속 약 7.8km','초속 약 30km'],2,'시속으로는 약 2만 8천 km입니다.'],
+['지구 중력을 벗어나는 탈출 속도는 대략?',['초속 약 7.8km','초속 약 11.2km','초속 약 20km','초속 약 42km'],1,'지표면 기준 초속 약 11.2km입니다.'],
+['러시아와 함께 개발해 2013년 발사에 성공한 한국 첫 우주발사체는?',['나로호','누리호','과학로켓 3호','천리안'],0,'나로호(KSLV-I)는 세 번째 시도에서 성공했습니다.'],
+['액체 메탄과 액체 산소를 쓰는 추진제 조합을 부르는 말은?',['케로락스','하이드로락스','메탄락스','하이퍼골릭'],2,'그을음이 적어 재사용 엔진에 많이 씁니다.'],
+['발사 중 로켓이 받는 공기 압력이 가장 커지는 순간을 뜻하는 말은?',['MECO','Max-Q','T-0','SECO'],1,'최대 동압 구간으로, 기체에 가장 큰 힘이 걸립니다.'],
+['우리나라 첫 인공위성은?',['우리별 1호','무궁화 1호','아리랑 1호','천리안 1호'],0,'1992년에 발사됐습니다.'],
+['제임스 웹 우주망원경이 있는 곳은?',['지구 저궤도','정지궤도','태양–지구 L2 지점','달 궤도'],2,'지구에서 약 150만 km 떨어진 곳입니다.'],
+['로켓을 여러 단으로 나누는 가장 큰 이유는?',['보기 좋아서','다 쓴 단을 버려 무게를 줄이려고','연료를 섞지 않으려고','소음을 줄이려고'],1,'가벼워질수록 남은 연료로 더 빨라질 수 있습니다.'],
+['지구에서 가장 멀리 가 있는 탐사선은?',['보이저 1호','뉴허라이즌스','파이어니어 10호','카시니'],0,'1977년에 발사돼 지금은 성간 공간을 날고 있습니다.'],
+['한국인 최초의 우주인은?',['이소연','고산','문경수','조니 김'],0,'2008년 소유즈를 타고 국제우주정거장에 다녀왔습니다.']];
+let QS=null;
+function quizOpen(){const a=QUIZ.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,5);QS={a,i:0,ok:0};funOpen('<div class="qz" id="qz"></div>');qShow()}
+function qShow(){const z=document.getElementById('qz');if(QS.i>=QS.a.length){const n=QS.ok;z.innerHTML=`<div class="qr"><div class="qp">결과</div><b>${n} / 5</b><p>${n===5?'완벽해요! 우주 박사님.':n>=3?'잘했어요. 조금만 더!':'괜찮아요, 다시 도전해 봐요.'}</p><button class="qn" onclick="quizOpen()">새 문제 풀기</button></div>`;return}
+ const q=QUIZ[QS.a[QS.i]];QS.o=q[1].map((o,j)=>j).sort(()=>Math.random()-.5);z.innerHTML=`<div class="qp">문제 ${QS.i+1} / 5</div><h3>${q[0]}</h3>${QS.o.map((j,n)=>`<button class="qo" onclick="qPick(${n})">${q[1][j]}</button>`).join('')}<div id="qx"></div>`}
+function qPick(j){const q=QUIZ[QS.a[QS.i]],b=document.querySelectorAll('#qz .qo');if(b[0].disabled)return;b.forEach(x=>x.disabled=true);const k=QS.o.indexOf(q[2]),ok=j===k;b[k].classList.add('ok');if(ok)QS.ok++;else b[j].classList.add('no');
+ document.getElementById('qx').innerHTML=`<div class="qe">${ok?'정답!':'아쉬워요.'} ${q[3]}</div><button class="qn" onclick="QS.i++;qShow()">${QS.i===4?'결과 보기':'다음 문제'}</button>`}
+</script>
 </body>
 </html>
